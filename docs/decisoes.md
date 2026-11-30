@@ -747,6 +747,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Cuidado:** as frases são copiadas à mão e não se atualizam sozinhas. Se o Senado mudar a página, é preciso ler de novo e trocar a data.
 - **Descartado:** escrever como se fosse do Senado uma explicação nossa; deixar sem explicação os termos para os quais não há frase.
 - **Status:** aceita.
+- **Atualização (30/11/2026, a pedido do mantenedor):** os atalhos param com o título **logo abaixo do cabeçalho**, no celular e no computador. Paravam cerca de 90 pontos abaixo, porque a folga do cabeçalho era descontada duas vezes; e o último, "Como citar", não subia por a página acabar antes, o que se resolveu dando ao fim da página a altura da tela. Pelo mesmo motivo, os botões "Entender" do perfil agora param no mesmo ponto (paravam 14 pontos abaixo). O botão que o ambiente de desenvolvimento punha no canto das páginas foi desligado; ele não existe no site gerado.
 
 ## D053: Sem canal para reportar erro nem registro de correções
 

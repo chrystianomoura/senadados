@@ -259,18 +259,20 @@ export default function PaginaSobreOsDados() {
           </li>
         </ul>
 
-        <h2 id="citar">Como citar</h2>
-        <p>O Senado pede que a origem dos dados seja citada. Você pode copiar um destes modelos.</p>
-        <h3>Citando o Senadados</h3>
-        <p className="sobre-citacao">
-          Senadados. Dados do Senado Federal atualizados em {atualizado}. Disponível em: [endereço da página].
-          Acesso em: [dia do acesso].
-        </p>
-        <h3>Citando o dado original</h3>
-        <p className="sobre-citacao">
-          Senado Federal. Portal da Transparência e dados abertos. Disponível em: [endereço da página do Senado].
-          Acesso em: [dia do acesso].
-        </p>
+        <section className="sobre-fim">
+          <h2 id="citar">Como citar</h2>
+          <p>O Senado pede que a origem dos dados seja citada. Você pode copiar um destes modelos.</p>
+          <h3>Citando o Senadados</h3>
+          <p className="sobre-citacao">
+            Senadados. Dados do Senado Federal atualizados em {atualizado}. Disponível em: [endereço da página].
+            Acesso em: [dia do acesso].
+          </p>
+          <h3>Citando o dado original</h3>
+          <p className="sobre-citacao">
+            Senado Federal. Portal da Transparência e dados abertos. Disponível em: [endereço da página do Senado].
+            Acesso em: [dia do acesso].
+          </p>
+        </section>
       </main>
     </>
   );
