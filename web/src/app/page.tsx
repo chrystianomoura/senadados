@@ -25,6 +25,9 @@ export default function Inicio() {
               Tudo vem do próprio Senado Federal, em dados abertos. Cada número diz de onde vem e
               quando foi atualizado.
             </p>
+            <p>
+              <Link href="/sobre-os-dados/">Saiba de onde vêm</Link>
+            </p>
           </li>
           <li>
             <h3>Só o comprovado</h3>

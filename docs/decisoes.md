@@ -34,7 +34,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D019 | Atuação parlamentar na versão 2 | Vale |
 | D020 | O MVP não depende do modelo | Vale |
 | D021 | Comparação lado a lado entra no MVP | Vale |
-| D022 | Ranking nacional com contexto de estado e região | Vale (revisar quando a tabela for localizada) |
+| D022 | Ranking nacional com contexto de estado e região | **Substituída pela D051** (não há ranking) |
 | D023 | Critério para aprovar o modelo | Não se aplica ao MVP |
 | D024 | Sem camada jurídica | Vale |
 | D025 | Só o comprovado (a prova real) | Vale |
@@ -63,6 +63,8 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D048 | Só o ano atual e o anterior, com troca de ano na página do senador | Aceita (implementada em 23/11/2026; altera a D026) |
 | D049 | Moradia do ano anterior, com três fontes | Aceita (implementada em 23/11/2026; completa a D048 e a D039) |
 | D050 | Comparação de dois senadores, lado a lado | Aceita (implementada em 24/11/2026; detalha a D021) |
+| D051 | Sem ranking entre os senadores | Aceita (substitui a D022) |
+| D052 | Página "Sobre os dados": frases do Senado onde existem | Aceita (implementada em 30/11/2026) |
 
 ---
 
@@ -250,6 +252,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** é a opção mais honesta com o que sabemos hoje. O percentual do limite seria o número mais justo, mas a tabela oficial de limites por estado **não foi encontrada** e não vamos supor valores.
 - **Status:** aceita; revisar quando a tabela for localizada.
 - **Atualização (11/11/2026):** o aviso "a verba varia por estado" foi retirado, porque é uma afirmação sobre regra (D024). A justiça da comparação passa a ser mostrada com dados do próprio grupo, e o ranking só compara os senadores em exercício (D026).
+- **Substituída em 30/11/2026** pela [D051](#d051-sem-ranking-entre-os-senadores): o site não terá ranking.
 
 ## D023: Critério para aprovar o modelo
 
@@ -725,3 +728,20 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - **Uma frase por cartão, com o nome dos dois** ("Fulano recebe R$ … a mais que Beltrano"). Saiu a linha "[nome] tem mais", que repetia a frase; quem tem o número maior continua destacado.
   - "Sem dado" passou a **"Sem informação"**, e as frases de falta dizem "informação comprovada". A frase da moradia diz em quantos meses cada benefício foi usado.
   - **Por quê:** o site é para qualquer pessoa entender, e frases repetidas ou abreviadas ("teve notas de 34 empresas a mais", "a maior fatia") soavam estranhas.
+
+## D051: Sem ranking entre os senadores
+
+- **Contexto:** o escopo previa um ranking do uso da verba (D022) e, no perfil, a posição do senador entre os outros em três faixas. Os dois ainda não existiam, e faltava decidir quem entraria no grupo (quem não tem despesa no ano não tem valor para comparar).
+- **Decisão (30/11/2026, do mantenedor):** o Senadados **não terá ranking**. Saem também a posição entre os senadores, que dependia dele, e o endereço `/ranking` previsto para a API. **Substitui a D022.**
+- **Por quê:** decisão do mantenedor. O motivo não foi registrado.
+- **O que continua:** a comparação de dois senadores escolhidos pela pessoa ([D050](#d050-comparação-de-dois-senadores-lado-a-lado)), que não ordena ninguém. A regra "tudo ou nada" para dado que compara o grupo todo ([D037](#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)) continua valendo, mas hoje o site não mostra nenhum dado desse tipo.
+- **Status:** aceita.
+
+## D052: Página "Sobre os dados", frases do Senado onde existem
+
+- **Contexto:** o escopo (§4.4) pedia os termos explicados "sempre nas palavras do próprio Senado, com a fonte". Em 30/11/2026, o catálogo de dados abertos traz a definição de **escritório de apoio** e de **imóvel funcional e auxílio-moradia**, e as perguntas frequentes (textos de 2013 e 2014) falam da cota, do mandato e dos suplentes. Não encontramos, nas páginas consultadas, definição do Senado para salário-base e equipe do gabinete. O glossário legislativo foi consultado e não traz esses termos.
+- **Decisão (30/11/2026):** a página `/sobre-os-dados/` explica cada termo em linguagem simples, como **explicação do Senadados**, e destaca, à parte e sem alteração, a **frase do Senado** quando existe, com o link, o ano do texto quando é antigo e o dia em que foi lida. **Altera** o "sempre nas palavras do Senado" do escopo. A página traz ainda de onde vem cada informação, a frase de que não há auditoria, o que o site não faz, como pesquisar mais e dois modelos de citação. O link para ela está no cartão "Dados oficiais" da home, na página "Verificações" e no fim de cada perfil.
+- **De propósito de fora:** os valores e as regras que as mesmas páginas do Senado citam (D024); a resposta "Quanto ganha um Senador?", de 2013, com um valor que já não é o atual.
+- **Cuidado:** as frases são copiadas à mão e não se atualizam sozinhas. Se o Senado mudar a página, é preciso ler de novo e trocar a data.
+- **Descartado:** escrever como se fosse do Senado uma explicação nossa; deixar sem explicação os termos para os quais não há frase.
+- **Status:** aceita.

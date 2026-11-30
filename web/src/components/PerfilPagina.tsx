@@ -519,6 +519,9 @@ export function PerfilPagina({
               Página de {nome} no portal de transparência do Senado ↗
             </a>
           </p>
+          <p>
+            <Link href="/sobre-os-dados/">Sobre os dados: de onde vêm e o que as palavras significam</Link>
+          </p>
         </div>
       </main>
     </div>

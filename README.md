@@ -10,10 +10,9 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados | Ranking entre os senadores |
-| Banco de dados na nuvem (Neon), com os dados de 30/11 | Página "Sobre os dados" |
-| Site: início, perfil de cada senador, comparação de dois senadores e página "Verificações" | Publicação do site |
-| | Atualização diária automática (hoje é feita à mão) e a API |
+| Coleta, limpeza e verificação dos dados | Publicação do site |
+| Banco de dados na nuvem (Neon), com os dados de 30/11 | Atualização diária automática (hoje é feita à mão) |
+| Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
 O site **ainda não está publicado**. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
 
@@ -44,7 +43,7 @@ A lista de todos os documentos está em [docs/README.md](docs/README.md).
 | **Usa moradia do Senado?** | Imóvel funcional e auxílio-moradia, mês a mês |
 | **Como dois senadores se comparam?** | Os mesmos dados lado a lado, sem dizer quem é melhor ou pior |
 
-*A verba* é a **Cota para o Exercício da Atividade Parlamentar dos Senadores** (CEAPS): o dinheiro que o Senado devolve ao senador por gastos do mandato. Não é salário. A posição de cada senador entre os outros e a atuação parlamentar (votações, projetos e comissões) ficam para depois.
+*A verba* é a **Cota para o Exercício da Atividade Parlamentar dos Senadores** (CEAPS): o dinheiro que o Senado devolve ao senador por gastos do mandato. Não é salário. A atuação parlamentar (votações, projetos e comissões) fica para depois. **Não há ranking** entre os senadores.
 
 ## O que o Senadados **não** é
 
@@ -70,7 +69,7 @@ Todo número tem origem oficial, uma consulta que o reproduz e uma data. Quando 
 | **Diferente e sem explicação** | Não aparece |
 | **Só existe em um lugar** e passou nas checagens | Aparece, e a página diz de onde vem |
 
-- Uma informação que **compara** senadores (ranking, posição) só aparece se todos a tiverem e os dados baterem para todos.
+- Uma informação que **compara** o grupo todo de senadores só aparece se todos a tiverem e os dados baterem para todos.
 - Uma informação **de cada senador** (contato, equipe) aparece para quem foi provado. Se falhar em mais de 5% deles, some para todos, porque o problema provavelmente é nosso ou do serviço do Senado.
 - O que não se comprova **não é mostrado**, sem selos na tela. A página "Verificações" diz quantos casos ficaram de fora.
 
@@ -189,7 +188,7 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 | **Fundação** (feito) | Medir os dados, definir escopo e protótipo |
 | **Pipeline e prova real** (feito) | Coleta, limpeza e verificações automáticas |
 | **Banco na nuvem** (feito) | Dados provados no Neon, com permissões mínimas |
-| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês e "Verificações". Falta: ranking, "Sobre os dados", publicação, atualização diária e API |
+| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês, "Verificações" e "Sobre os dados". Falta: publicação, atualização diária e API |
 | **Versão 2** | Atuação parlamentar e, se fizer sentido, o modelo de anomalias |
 | **Versão 3** (talvez) | Outras fontes públicas, como o TSE |
 
