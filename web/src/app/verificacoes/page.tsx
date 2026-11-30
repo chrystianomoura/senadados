@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Cabecalho } from "@/components/base";
+import { Rodape } from "@/components/Rodape";
 import { LinkComOrigem, Voltar } from "@/components/Voltar";
 import { CAPTURADO_EM, CASOS } from "@/lib/divergencias";
 import { destinos, metadados, verificacoes } from "@/lib/dados";
@@ -143,6 +144,7 @@ export default function PaginaVerificacoes() {
         ))}
         <Voltar destinos={paraVoltar} />
       </main>
+      <Rodape />
     </>
   );
 }

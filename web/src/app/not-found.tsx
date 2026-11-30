@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Cabecalho } from "@/components/base";
+import { Rodape } from "@/components/Rodape";
 
 export default function NaoEncontrada() {
   return (
@@ -13,6 +14,7 @@ export default function NaoEncontrada() {
           mandato sai do site. <Link href="/">Ver a lista de senadores</Link>.
         </p>
       </main>
+      <Rodape />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Cabecalho } from "@/components/base";
+import { Rodape } from "@/components/Rodape";
 import { Comparador } from "@/components/Comparador";
 import { resumir } from "@/lib/comparar";
 import { lista, metadados, perfil } from "@/lib/dados";
@@ -45,6 +46,7 @@ export default function Comparar() {
           inicial={inicial}
         />
       </main>
+      <Rodape />
     </>
   );
 }

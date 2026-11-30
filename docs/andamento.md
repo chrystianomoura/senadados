@@ -103,6 +103,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 | [D051](decisoes.md#d051-sem-ranking-entre-os-senadores) | Sem ranking entre os senadores (30/11) |
 | [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) | Página "Sobre os dados", com as frases do Senado onde existem (30/11) |
 | [D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções) | Sem canal para reportar erro nem registro de correções (30/11) |
+| [D054](decisoes.md#d054-rodapé-com-a-autoria-e-os-perfis-do-mantenedor) | Rodapé com a autoria, o LinkedIn e o GitHub (30/11) |
 
 ## O que aprendemos
 
@@ -272,3 +273,10 @@ Depois do pull request #13:
 | `docs: registra a escolha do Cloudflare Pages antes de publicar` | D003 revista, com os limites lidos nas páginas oficiais |
 | `fix(web): para os atalhos logo abaixo do cabeçalho` | Atalhos de "Sobre os dados" e botões "Entender" |
 | `feat(web): adiciona o botão Voltar em Sobre os dados e Verificações` | Volta ao perfil de origem ou à página inicial |
+
+Depois do pull request #14:
+
+| Título do commit | O quê |
+|---|---|
+| `fix(web): ajusta o "Limpar filtros" e os endereços longos no celular` | Botão centralizado e "Verificações" sem estourar a largura |
+| `feat(web): adiciona o rodapé com a autoria e os perfis (D054)` | Nome, LinkedIn e GitHub no fim de todas as páginas |
