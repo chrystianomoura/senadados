@@ -6,7 +6,7 @@ Resumo do que existe, do que foi provado e do que vem a seguir. É o documento p
 
 ## Em uma frase
 
-O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 30/11/2026) e o site já tem início, perfil, comparação e "Verificações". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: a página "Sobre os dados" ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
+O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 30/11/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: preparar a publicação e a atualização diária ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
 ## O que existe hoje
 
@@ -24,7 +24,7 @@ O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados p
 | Documento público de divergências nos dados do Senado | Pronto; imagens refeitas em 30/11/2026 |
 | Banco no Neon | **No ar** desde 19/11, recarregado em 30/11/2026 com 2025 e 2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)). A atualização ainda é manual |
 | Exportador dos JSON do site | **Pronto**, contra a produção: 84 arquivos, cerca de 560 KB ([contrato](contrato-dos-dados.md), versão 2) |
-| Site (`web/`) | **Início, perfil do senador (com troca de ano), comparação de dois senadores e "Verificações"**, com os dados reais ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)). Falta "Sobre os dados". Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
+| Site (`web/`) | **Início, perfil do senador (com troca de ano), comparação de dois senadores, "Verificações" e "Sobre os dados"**, com os dados reais ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado), [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | API, automação diária | **Não começaram** |
 
 O código está em [pipeline/](../pipeline/README.md), com 430 testes de Python (270 em 18/11, 70 da carga, das migrações, dos papéis e do exportador, 59 da verificação do perfil, das fotos, dos anos e da moradia do ano anterior, e 31 da retirada do CPF dos nomes) e 70 de TypeScript no site (contados em 30/11) e 95% de cobertura nos módulos de verificação (a cobertura é de 18/11 e não foi medida de novo). Os dados ficam em `data/` e **não vão para o git**.
@@ -101,6 +101,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 | [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes) | Moradia do ano anterior com três fontes (23/11) |
 | [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado) | Comparação de dois senadores (24/11), revista em 30/11: os dois anos, volta ao perfil e linguagem simples |
 | [D051](decisoes.md#d051-sem-ranking-entre-os-senadores) | Sem ranking entre os senadores (30/11) |
+| [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) | Página "Sobre os dados", com as frases do Senado onde existem (30/11) |
 
 ## O que aprendemos
 
@@ -119,7 +120,6 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 
 **Telas e infraestrutura que faltam** (a ordem está em [escopo.md](escopo.md#13-ordem-de-construção)):
 
-- **Página "Sobre os dados":** fica para o fim do projeto. Deve repetir a frase "Verificamos se as bases do Senado concordam entre si. Não auditamos os dados" (hoje ela está na página "Verificações").
 - **Página "Verificações":** faltam o canal para reportar um erro e o registro de correções (escopo §4.5).
 - **Rotina diária (GitHub Actions):** o pipeline roda à mão. A rotina deve repetir coleta, limpeza, verificações, carga, exportação, cópias das fotos e build. Fica para o fim.
 - **Publicação no Cloudflare Pages:** a política de conteúdo (`web/public/_headers`) só foi testada servindo o site localmente.
@@ -152,7 +152,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 
 Etapa 3 da ordem de construção, concluída: o projeto `senadados` na Neon (plano gratuito, `aws-us-east-2`, PostgreSQL 18) tem os esquemas `publico` e `interno`, os papéis `sd_carga` (escreve) e `sd_leitura` (só lê o `publico`), as migrações 001 e 002 e os dados provados de 18/11/2026. As decisões estão na [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível) e na [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar); o que foi conferido na produção (permissões, soma das despesas igual à do SQLite, 20 MB) está na D043.
 
-## Próximo passo: "Sobre os dados" (etapa 5)
+## Próximo passo: publicação e atualização diária (etapa 7)
 
 O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). A ordem:
 
@@ -164,7 +164,8 @@ O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-
 6. **Página "Verificações"** (**feita em 23/11/2026**): a tabela de conferências, os motivos, a frase fixa e a seção de divergências com prints (hoje 3 casos; o documento guarda também os 2 de anos que o site deixou de usar).
 7. **Regra de dois anos e moradia de 2025** (**feitas em 23/11/2026**, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador) e [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)): o perfil ganhou o botão para trocar de ano.
 8. **Comparação de dois senadores** (**feita em 24/11/2026**, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): `/comparar/`, lado a lado, com busca, link da escolha, barra fixa com os dois e botão no perfil.
-9. **Depois:** "Sobre os dados". **Sem ranking** desde 30/11/2026 ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
+9. **Página "Sobre os dados"** (**feita em 30/11/2026**, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)): de onde vêm os dados, o que as palavras significam, o que o site não faz, como pesquisar e como citar.
+10. **Sem ranking** desde 30/11/2026 ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 
 **A atualização diária** (etapa 7) é uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga e exportação; as URLs de `sd_carga` e `sd_leitura` viram segredos do repositório. Antes de publicar, reconfirmar os limites do Cloudflare Pages e do GitHub Actions. A API fica depois do site, e a hospedagem dela só precisa ser decidida então (a D004 escolheu a Render, com os limites lidos em 19/11/2026).
 
@@ -249,3 +250,10 @@ Na branch `feat/web-comparar`, depois do commit que criou a comparação:
 | `fix(web): ajusta o perfil e o toque no celular` | Troca de ano sem pular, cartão que cabe na tela e sem efeito de toque |
 | `docs: refaz as imagens de prova com a captura de 30/11/2026` | Prints novos e os números dos casos |
 | `docs: registra a recarga de 30/11 e atualiza o que ficou para trás` | Dados de 30/11, README e documentos revistos |
+
+Depois do pull request #11, mais um pull request com dois commits:
+
+| Título do commit | O quê |
+|---|---|
+| `docs: retira o ranking do projeto (D051)` | Fim do ranking e da posição entre os senadores |
+| `feat(web): adiciona a página Sobre os dados (D052)` | A página, os links para ela e os documentos |

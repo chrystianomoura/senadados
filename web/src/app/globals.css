@@ -198,6 +198,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .como li { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 22px 24px; }
 .como h3 { font: 800 1.4rem/1.15 var(--serif); margin: 0 0 8px; }
 .como p { margin: 0; font-size: 1.1rem; line-height: 1.5; color: var(--ink2); }
+.verif .lead a { color: var(--ink); font-weight: 700; }
 
 @media (max-width: 860px) {
   .como { grid-template-columns: 1fr; }
@@ -282,6 +283,34 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .caso .onde { color: var(--muted); }
 .caso .no-site { background: var(--limesoft); border-radius: 10px; padding: 8px 12px; color: var(--ink); }
 .prova { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0 14px; }
+
+/* Página "Sobre os dados" (escopo.md, tela 4.4): o mesmo desenho da "Verificações", com índice e cartões */
+.sobre a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+.sobre h1 { text-align: center; font-size: clamp(2rem, 5.4vw, 3.2rem); margin: 0 0 18px; }
+.sobre h1 mark { background: var(--lime); padding: 0 0.18em; border-radius: 10px; }
+.sobre h2 { scroll-margin-top: calc(var(--cab) + 14px); }
+.sobre .aviso-verif { text-align: center; }
+.sobre .aviso-verif span { display: block; }
+.sobre h2.centro { text-align: center; }
+.sobre-indice { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; }
+.sobre .sobre-indice a { font-weight: 800; font-size: 0.9rem; text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; }
+.sobre .sobre-indice a:focus-visible { background: var(--limesoft); }
+@media (hover: hover) { .sobre .sobre-indice a:hover { background: var(--limesoft); } }
+.sobre-cartoes { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sobre-cartoes li, .sobre-palavras > div { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 16px 18px; }
+.sobre-cartoes li { display: flex; flex-direction: column; gap: 6px; }
+.sobre-cartoes h3, .sobre-cartoes p { margin: 0; }
+.sobre-cartoes a { margin-top: auto; }
+.sobre-palavras { display: grid; gap: 12px; margin: 16px 0; }
+.sobre-palavras dt { font: 800 1.3rem / 1.25 var(--serif); color: var(--ink); }
+.sobre-palavras dd { margin: 6px 0 0; }
+.sobre-palavras p { margin: 0; }
+.sobre-palavras figure { margin: 12px 0 0; background: var(--limesoft); border-radius: 12px; padding: 12px 14px; color: var(--ink); }
+.sobre-palavras figcaption { font: 800 0.72rem var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink2); }
+.sobre-palavras blockquote { margin: 6px 0; font: 600 1.05rem / 1.45 var(--serif); }
+.sobre-palavras figure a { font-size: 0.9rem; }
+.sobre-citacao { background: var(--card); border: 1.5px dashed var(--ink); border-radius: 12px; padding: 12px 16px; color: var(--ink); overflow-wrap: break-word; user-select: all; }
+@media (max-width: 620px) { .sobre-cartoes { grid-template-columns: 1fr; } }
 
 /* Trocar o ano na página do senador (D048) */
 .anos { display: flex; gap: 8px; flex-wrap: wrap; }

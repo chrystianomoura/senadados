@@ -10,8 +10,9 @@ O site do Senadados: páginas estáticas em Next.js (TypeScript), geradas a part
 | Perfil do senador | `/senador/{endereço}/` e `/senador/{endereço}/{ano}/` | Foto, mandato, resumo do ano, guias que se abrem, botão para trocar de ano e botão para comparar |
 | Comparação | `/comparar/` | Dois senadores escolhidos por busca, no ano atual ou no anterior; a escolha fica no endereço (`?a=...&b=...&ano=...`); quem vem de um perfil vê o link de volta ([D050](../docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
 | Verificações | `/verificacoes/` | O resultado das conferências e as diferenças nos dados do Senado, com prints |
+| Sobre os dados | `/sobre-os-dados/` | De onde vêm os dados, o que as palavras significam, o que o site não faz, como pesquisar e como citar ([D052](../docs/decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) |
 
-O cabeçalho é fixo e não tem menu. A foto aparece quando o JSON a traz (o crédito, ao passar o mouse) e as iniciais quando não. Não há ranking ([D051](../docs/decisoes.md#d051-sem-ranking-entre-os-senadores)); a página "Sobre os dados" ainda não existe.
+O cabeçalho é fixo e não tem menu. A foto aparece quando o JSON a traz (o crédito, ao passar o mouse) e as iniciais quando não. Não há ranking ([D051](../docs/decisoes.md#d051-sem-ranking-entre-os-senadores)).
 
 ## Como rodar
 
@@ -56,7 +57,7 @@ Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formata
 | `public/fotos/` | As cópias reduzidas das fotos, geradas por `python -m senadados_pipeline.fotos` ([D047](../docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)). **Fora do git.** Sem elas o site usa o endereço oficial da foto |
 | `public/evidencias/` | As imagens de prova da página "Verificações", **copiadas de `docs/evidencias/`** a cada `dev` e `build` por `scripts/copiar-evidencias.mjs`. Fora do git ([D038](../docs/decisoes.md#d038-documento-público-de-divergências-com-prova-em-imagem)) |
 | `public/_headers` | Cabeçalhos do Cloudflare Pages, com a política de conteúdo (CSP). Vai para `out/` no build ([D045](../docs/decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
-| `src/app/` | As rotas (`/`, `/senador/{endereço}/`, `/senador/{endereço}/{ano}/` para o outro ano, `/comparar/` e `/verificacoes/`) e o CSS (a identidade da [D029](../docs/decisoes.md#d029-identidade-visual), portada do protótipo em `design/`) |
+| `src/app/` | As rotas (`/`, `/senador/{endereço}/`, `/senador/{endereço}/{ano}/` para o outro ano, `/comparar/`, `/verificacoes/` e `/sobre-os-dados/`) e o CSS (a identidade da [D029](../docs/decisoes.md#d029-identidade-visual), portada do protótipo em `design/`) |
 
 ## Regras
 

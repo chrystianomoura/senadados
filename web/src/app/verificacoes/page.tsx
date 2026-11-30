@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Cabecalho } from "@/components/base";
 import { CAPTURADO_EM, CASOS } from "@/lib/divergencias";
@@ -26,7 +27,8 @@ export default function PaginaVerificacoes() {
         <h1>Verificações</h1>
         <p className="lead">
           O Senadados só mostra um número quando as publicações do Senado concordam entre si. Aqui está o
-          resultado de cada conferência, com os dados de {dataBr(meta.data_referencia)}.
+          resultado de cada conferência, com os dados de {dataBr(meta.data_referencia)}. De onde vêm os dados e
+          o que as palavras significam estão em <Link href="/sobre-os-dados/">Sobre os dados</Link>.
         </p>
         <p className="aviso-verif">
           <b>Verificamos se as bases do Senado concordam entre si. Não auditamos os dados</b> e não dizemos se

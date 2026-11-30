@@ -10,9 +10,9 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados | Página "Sobre os dados" |
-| Banco de dados na nuvem (Neon), com os dados de 30/11 | Publicação do site |
-| Site: início, perfil de cada senador, comparação de dois senadores e página "Verificações" | Atualização diária automática (hoje é feita à mão) e a API |
+| Coleta, limpeza e verificação dos dados | Publicação do site |
+| Banco de dados na nuvem (Neon), com os dados de 30/11 | Atualização diária automática (hoje é feita à mão) |
+| Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
 O site **ainda não está publicado**. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
 
@@ -188,7 +188,7 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 | **Fundação** (feito) | Medir os dados, definir escopo e protótipo |
 | **Pipeline e prova real** (feito) | Coleta, limpeza e verificações automáticas |
 | **Banco na nuvem** (feito) | Dados provados no Neon, com permissões mínimas |
-| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês e "Verificações". Falta: "Sobre os dados", publicação, atualização diária e API |
+| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês, "Verificações" e "Sobre os dados". Falta: publicação, atualização diária e API |
 | **Versão 2** | Atuação parlamentar e, se fizer sentido, o modelo de anomalias |
 | **Versão 3** (talvez) | Outras fontes públicas, como o TSE |
 

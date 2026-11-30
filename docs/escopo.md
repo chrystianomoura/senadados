@@ -2,7 +2,7 @@
 
 O que o Senadados vai entregar, tela por tela, e em que ordem. Este documento se baseia nos dados **medidos** (veja [fontes-de-dados.md](fontes-de-dados.md)) e nas decisões já tomadas (veja [decisoes.md](decisoes.md)). Onde algo ainda não foi verificado, está escrito.
 
-**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link e revisão do que já está pronto). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-30112026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
+**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link, página "Sobre os dados" e fim do ranking). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-30112026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
 
 ---
 
@@ -48,8 +48,8 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Abertura:** o nome "senadados", uma frase sobre o que são os dados ("O que o Senado publica sobre cada senador, de forma simples"), seis pílulas que espelham as guias do perfil e um mosaico de 12 retratos oficiais sorteados a cada visita (quem volta de um perfil vê os mesmos), cada um com link para o perfil do senador. Feita em 20/11/2026; os links são de 30/11/2026.
 - **Como funciona:** três cartões (dados oficiais, só o comprovado, sem julgamento).
 - **Busca** por nome (homem ou mulher, sem exigir acento), com filtro por estado e partido, e o selo "N senadores em exercício".
-- **Link para "Verificações":** no cartão "Só o comprovado".
-- **Ainda não existe:** o link para "Sobre os dados", que depende de a página existir. Não há destaques que comparam o grupo todo, nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
+- **Links:** "Saiba de onde vêm" leva a "Sobre os dados" (cartão "Dados oficiais") e "Veja o que foi conferido", a "Verificações" (cartão "Só o comprovado").
+- **Não há:** destaques que comparam o grupo todo, nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 
 ### 4.2 Perfil do senador (a tela principal)
 Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar.
@@ -90,7 +90,8 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 - Não há aviso sobre "limites por estado": seria uma afirmação sobre regra. A justiça da comparação é mostrada com dados do próprio grupo.
 
 ### 4.4 Sobre os dados e glossário
-- De onde vêm os dados, quando foram atualizados e o que significam os termos (cota, gabinete, escritório de apoio), **sempre nas palavras do próprio Senado, com a fonte**.
+- **Estado:** feita em 30/11/2026 (`/sobre-os-dados/`, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)).
+- De onde vêm os dados, quando foram atualizados e o que significam os termos (cota, gabinete, escritório de apoio), em linguagem simples, **com a frase do próprio Senado e a fonte quando ela existe**.
 - O que o site **não** faz: não julga legalidade, não audita o Senado, não mostra tudo o que o Senado paga.
 - **Como pesquisar mais:** links para o portal oficial de transparência e de normas do Senado, sem dizer qual norma se aplica.
 - Como citar o Senadados e a fonte original.
@@ -215,7 +216,7 @@ Metas a medir, não resultados já obtidos:
 | 2 | **Camada de verificação** (cruzamentos, relatório, falha fechada) | **Feito** para cota, equipe, moradia, contato, salário ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados) a [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) e perfil ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
 | 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11; a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
-| 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Em andamento.** Feitos: perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) e comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)). **Falta "Sobre os dados".** Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
+| 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Telas feitas.** Perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)), comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Sobre os dados" (30/11, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Faltam, em "Verificações", o canal para reportar erro e o registro de correções. Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
 | 7 | Automação diária e publicação | A fazer |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |

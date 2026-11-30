@@ -16,8 +16,8 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 | Pipeline: coleta, validação, limpeza e verificações (cota, equipe, moradia, contato, salário e perfil) | Pronto ([pipeline/README.md](pipeline/README.md)). Processa só o **ano atual e o anterior** ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
 | Banco no Neon | No ar desde 19/11/2026, com os dados provados de 30/11 ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | Exportador dos dados do site | Pronto, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
-| Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Verificações" |
-| Falta | "Sobre os dados"; publicação, atualização diária automática e API. Não há ranking (D051) |
+| Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)), "Verificações" e "Sobre os dados". Não há ranking ([D051](docs/decisoes.md#d051-sem-ranking-entre-os-senadores)) |
+| Falta | Publicação, atualização diária automática e API; em "Verificações", o canal para reportar erro e o registro de correções |
 
 O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
 
@@ -123,7 +123,7 @@ senador fica errada.
 - **O que aparece:** número idêntico nas bases, ou com divergência explicada, ou de fonte única que passou nas checagens. **O que não se comprova não aparece**, sem caixa de aviso e sem selos como "comprovado" ou "fonte única".
 - **"De onde vem este número"** segue sempre o mesmo molde, em linguagem simples (sem "API", "consulta" ou siglas sem explicação): **onde o Senado publica**, **como chegamos neste número** e **atualizado em**, com o link para o portal do Senado.
 - **Tudo ou nada (D025, D031, D037).** Um dado que **compara** o grupo todo (como uma mediana) só aparece se todos em exercício o tiverem e os dados baterem para todos; se um só falhar, ninguém o recebe. Um dado **descritivo por senador** (contato, equipe do gabinete) aparece para quem foi provado, e some para todos se mais de 5% falharem (freio de segurança). Ao criar um dado novo, classifique-o numa das duas classes e registre qual.
-- **Falhe fechado.** Se uma verificação quebrar, o número fica oculto e o motivo vai para o relatório de verificações. A prova real mostra consistência entre bases, não é auditoria; o site deve dizer isso. **Atualização (23/11/2026):** a frase "Verificamos se as bases do Senado concordam entre si. Não auditamos os dados" aparece na página "Verificações"; a página "Sobre os dados" (a criar, no fim do projeto) também deve recebê-la.
+- **Falhe fechado.** Se uma verificação quebrar, o número fica oculto e o motivo vai para o relatório de verificações. A prova real mostra consistência entre bases, não é auditoria; o site deve dizer isso. **Atualização (23/11/2026):** a frase "Verificamos se as bases do Senado concordam entre si. Não auditamos os dados" aparece na página "Verificações"; a página "Sobre os dados" (criada em 30/11/2026) também a traz.
 - **Compare bases na mesma foto dos dados.** Uma conferência entre duas bases do Senado só vale se as duas foram baixadas no mesmo dia, e o resultado registra a data. Números de dias diferentes geram divergências falsas.
 - **Toda informação exibida indica fonte e data de atualização.**
 - **CPF nunca é exibido por inteiro, e pessoas físicas aparecem agrupadas, sem nome** (decisão D008; o mantenedor aceitou o risco de LGPD por serem dados públicos, e as proteções continuam). A coluna `CNPJ_CPF` traz CPFs completos de pessoas físicas. Veja a decisão D008 em [docs/decisoes.md](docs/decisoes.md).
@@ -157,7 +157,7 @@ senadados/
 ├── data/            # README versionado; data/raw/ (dados baixados) fora do git
 ├── pipeline/        # coleta, limpeza, verificações, migrações e carga do banco (Python, uv)
 ├── api/             # (a criar) FastAPI
-├── web/             # site (Next.js, TypeScript): início, perfil, comparação e verificações
+├── web/             # site (Next.js, TypeScript): início, perfil, comparação, verificações e sobre os dados
 ├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados e pesquisas
 └── .github/         # (a criar) automações
 ```
