@@ -11,7 +11,7 @@ O site do Senadados: páginas estáticas em Next.js (TypeScript), geradas a part
 | Comparação | `/comparar/` | Dois senadores escolhidos por busca, no ano atual ou no anterior; a escolha fica no endereço (`?a=...&b=...&ano=...`); quem vem de um perfil vê o link de volta ([D050](../docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
 | Verificações | `/verificacoes/` | O resultado das conferências e as diferenças nos dados do Senado, com prints |
 
-O cabeçalho é fixo e não tem menu. A foto aparece quando o JSON a traz (o crédito, ao passar o mouse) e as iniciais quando não. Ainda não existem a posição entre os senadores, o ranking e a página "Sobre os dados".
+O cabeçalho é fixo e não tem menu. A foto aparece quando o JSON a traz (o crédito, ao passar o mouse) e as iniciais quando não. Não há ranking ([D051](../docs/decisoes.md#d051-sem-ranking-entre-os-senadores)); a página "Sobre os dados" ainda não existe.
 
 ## Como rodar
 

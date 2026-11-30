@@ -17,7 +17,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 | Banco no Neon | No ar desde 19/11/2026, com os dados provados de 30/11 ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | Exportador dos dados do site | Pronto, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
 | Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Verificações" |
-| Falta | Ranking, depois "Sobre os dados"; publicação, atualização diária automática e API |
+| Falta | "Sobre os dados"; publicação, atualização diária automática e API. Não há ranking (D051) |
 
 O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
 
@@ -117,12 +117,12 @@ senador fica errada.
 - **Nenhum segredo no repositório:** senhas, chaves, tokens e strings de conexão ficam em variáveis de ambiente.
 - **Equipe de gabinete: só o número de pessoas**, vindo do resumo oficial. **Nunca nomes** de assessores ou servidores e **nunca custo estimado** (D025).
 - **Linguagem neutra.** Descreva fatos: "o maior mês foi março", "acima da média dele". **Nunca** use "suspeito", "irregular", "fraude", "desvio de dinheiro" ou termos que sugiram culpa.
-- **Referência vinda dos dados.** Ao comparar senadores, use só números do próprio grupo (posição entre os senadores em exercício, histórico do próprio senador). Não cite limites nem regras para justificar uma comparação.
+- **Referência vinda dos dados.** Ao comparar senadores, use só números do próprio grupo (os dois senadores escolhidos, histórico do próprio senador). O site não tem ranking (D051). Não cite limites nem regras para justificar uma comparação.
 - **Diga o que cada número cobre.** A verba mostrada é só o que o Senado reembolsa pela cota; não é tudo o que o Senado paga.
-- **Regra de agregado (D026).** Nenhum total, mediana ou ranking é apresentado como "do Senado". Sempre "entre os senadores em exercício em [data]".
+- **Regra de agregado (D026).** Nenhum total ou mediana é apresentado como "do Senado". Sempre "entre os senadores em exercício em [data]".
 - **O que aparece:** número idêntico nas bases, ou com divergência explicada, ou de fonte única que passou nas checagens. **O que não se comprova não aparece**, sem caixa de aviso e sem selos como "comprovado" ou "fonte única".
 - **"De onde vem este número"** segue sempre o mesmo molde, em linguagem simples (sem "API", "consulta" ou siglas sem explicação): **onde o Senado publica**, **como chegamos neste número** e **atualizado em**, com o link para o portal do Senado.
-- **Tudo ou nada (D025, D031, D037).** Um dado que **compara** senadores (ranking, posição, mediana) só aparece se todos em exercício o tiverem e os dados baterem para todos; se um só falhar, ninguém o recebe. Um dado **descritivo por senador** (contato, equipe do gabinete) aparece para quem foi provado, e some para todos se mais de 5% falharem (freio de segurança). Ao criar um dado novo, classifique-o numa das duas classes e registre qual.
+- **Tudo ou nada (D025, D031, D037).** Um dado que **compara** o grupo todo (como uma mediana) só aparece se todos em exercício o tiverem e os dados baterem para todos; se um só falhar, ninguém o recebe. Um dado **descritivo por senador** (contato, equipe do gabinete) aparece para quem foi provado, e some para todos se mais de 5% falharem (freio de segurança). Ao criar um dado novo, classifique-o numa das duas classes e registre qual.
 - **Falhe fechado.** Se uma verificação quebrar, o número fica oculto e o motivo vai para o relatório de verificações. A prova real mostra consistência entre bases, não é auditoria; o site deve dizer isso. **Atualização (23/11/2026):** a frase "Verificamos se as bases do Senado concordam entre si. Não auditamos os dados" aparece na página "Verificações"; a página "Sobre os dados" (a criar, no fim do projeto) também deve recebê-la.
 - **Compare bases na mesma foto dos dados.** Uma conferência entre duas bases do Senado só vale se as duas foram baixadas no mesmo dia, e o resultado registra a data. Números de dias diferentes geram divergências falsas.
 - **Toda informação exibida indica fonte e data de atualização.**

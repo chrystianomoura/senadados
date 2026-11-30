@@ -16,12 +16,12 @@ Regras que valem para todas as telas:
 2. **Sem estimativas.** Nada calculado por inferência que não se possa provar.
 3. **Sem afirmar legalidade.** Nenhum "dentro da lei", nenhum limite legal, nenhum "quanto pode".
 4. **No máximo uns 6 números em destaque** por tela. O resto fica atrás de um clique.
-5. **Todo número vem com referência tirada dos dados:** comparação com os outros senadores em exercício, histórico do próprio senador, parte do total.
+5. **Todo número vem com referência tirada dos dados:** histórico do próprio senador, parte do total e a comparação com outro senador escolhido pela pessoa.
 6. **Frases antes de tabelas.**
 7. **Linguagem neutra** ([D010](decisoes.md#d010-linguagem-neutra)): descreva o fato ("o maior mês foi março"), nunca "suspeito" ou "irregular".
 8. **Cada número mostra de onde vem:** o dado no Senado e a data ([D009](decisoes.md#d009-citação-da-fonte-em-toda-página)).
 9. **Funciona no celular primeiro.**
-10. **Tudo ou nada, para o que compara senadores:** um dado que compara senadores (ranking, posição) só aparece se todos os senadores em exercício o tiverem e se os dados baterem para todos. **Dados descritivos de cada senador** (contato, equipe do gabinete) aparecem para quem foi provado, e somem para todos se mais de 5% falharem ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)).
+10. **Tudo ou nada, para o que compara senadores:** um dado que compara o grupo todo (como uma posição ou uma mediana; hoje o site não mostra nenhum, [D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) só aparece se todos os senadores em exercício o tiverem e se os dados baterem para todos. **Dados descritivos de cada senador** (contato, equipe do gabinete) aparecem para quem foi provado, e somem para todos se mais de 5% falharem ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)).
 
 ## 2. Quem usa
 
@@ -40,7 +40,7 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Quando sai:** deixa o site e a API no dia em que sai da lista. Em fevereiro de 2027, 54 mandatos terminam, então até 54 páginas podem sair de uma vez, dependendo de quem for reeleito.
 - **Histórico:** só o ano atual e o anterior, com troca de ano na página do senador ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Antes de 23/11/2026 era de 2008 em diante.
 - **Fora:** ex-senadores, aposentados e pensionistas.
-- **Regra de agregado:** nenhum total, mediana ou ranking é apresentado como "do Senado". Toda comparação diz "entre os senadores em exercício em [data]".
+- **Regra de agregado:** nenhum total ou mediana é apresentado como "do Senado". Toda comparação diz "entre os senadores em exercício em [data]".
 
 ## 4. Telas do MVP
 
@@ -49,10 +49,10 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Como funciona:** três cartões (dados oficiais, só o comprovado, sem julgamento).
 - **Busca** por nome (homem ou mulher, sem exigir acento), com filtro por estado e partido, e o selo "N senadores em exercício".
 - **Link para "Verificações":** no cartão "Só o comprovado".
-- **Ainda não existem:** destaques que comparam senadores (seguem o "tudo ou nada" da D037) e o link para "Sobre os dados", que depende de a página existir.
+- **Ainda não existe:** o link para "Sobre os dados", que depende de a página existir. Não há destaques que comparam o grupo todo, nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 
 ### 4.2 Perfil do senador (a tela principal)
-Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar. A "posição entre os senadores" ainda não existe (depende do ranking, 4.3).
+Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar.
 
 **Molde de cada pergunta** (igual em todas, tudo recolhido por padrão):
 
@@ -70,7 +70,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 |---|---|---|
 | **Quem é** | Foto oficial com crédito, partido, estado, mandato, titular ou suplente. | Pronto. Foto e mandato são provados pela verificação "perfil" ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas), 23/11/2026); a foto também aparece na lista da home |
 | **Salário** | Salário-base do último mês da folha e o valor depois dos descontos (o Senado chama o primeiro de "remuneração básica") | Provado senador a senador ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); quem não passa fica sem salário. Números do dia: [andamento.md](andamento.md#o-que-está-provado-hoje-30112026) |
-| **Verba (a cota)** | Total do ano e do mês, mês a mês, por categoria, e a posição entre os outros senadores em três faixas | Provado para o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 a 2024 deixaram de ser processados |
+| **Verba (a cota)** | Total do ano e do mês, mês a mês e por categoria | Provado para o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 a 2024 deixaram de ser processados |
 | **Quem vendeu ou prestou serviço** | Maiores fornecedores (empresas) e "pessoas físicas" agrupadas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | A partir de 2009 |
 | **Gabinete: onde fica, contato e equipe** | **Onde fica** (endereço), **como falar** (telefones completos, um por linha, e e-mail, só para quem tem) e o número de pessoas, do resumo oficial. **Sem custo estimado** ([D031](decisoes.md#d031-onde-fica-o-gabinete-endereço-entra-telefone-e-mail-e-escritório-de-apoio-ficam-fora)) | Endereço, telefones e e-mail provados ([D040](decisoes.md#d040-verificação-automática-do-contato-do-gabinete)); equipe provada gabinete a gabinete ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo)) |
 | **Moradia** | Uso de imóvel funcional e de auxílio-moradia **mês a mês**, no ano atual e no anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) | Provada senador a senador ([D039](decisoes.md#d039-verificação-automática-da-moradia-mês-a-mês)); quem tem divergência entre as fontes fica sem o ano |
@@ -84,8 +84,8 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 | Só existe em um lugar do Senado, e passou nas checagens internas | O número, com "De onde vem este número" |
 | Não se consegue provar, ou há divergência sem explicação | **Não aparece.** Nada de caixa de aviso. Fica na página "Verificações" |
 
-### 4.3 Ranking e comparação
-- **Ranking** do uso da verba no ano, só entre os senadores em exercício, filtrável por estado, região e partido ([D022](decisoes.md#d022-ranking-nacional-com-contexto-de-estado-e-região)). Nunca com o rótulo "do Senado".
+### 4.3 Comparação
+- **Não há ranking** nem posição entre os senadores ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 - **Comparação lado a lado de dois senadores** ([D021](decisoes.md#d021-comparação-lado-a-lado-entra-no-mvp), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): feita em 24/11/2026 em `/comparar/`, com os dois escolhidos por busca (o endereço guarda a escolha) e um cartão por guia do perfil, menos o contato: salário, verba (com o mês a mês), em que usou, quem vendeu ou prestou serviço, equipe e moradia. Desde 30/11/2026 tem o ano atual e o anterior, o mesmo para os dois (salário e gabinete só no ano em que existem); o que um dos dois não tem vira "Sem informação", e o destaque diz só qual número é maior.
 - Não há aviso sobre "limites por estado": seria uma afirmação sobre regra. A justiça da comparação é mostrada com dados do próprio grupo.
 
@@ -136,7 +136,6 @@ Mesma base de dados do site, aberta para quem quiser consumir. Documentação au
 | `GET /senadores/{codigo}` | Perfil e benefícios |
 | `GET /senadores/{codigo}/despesas?ano=` | Total por mês e por categoria, com o mês de maior valor |
 | `GET /senadores/{codigo}/fornecedores?ano=` | Maiores fornecedores (empresas) e total de pessoas físicas |
-| `GET /ranking?ano=&uf=&partido=` | Ranking entre os senadores em exercício |
 | `GET /verificacoes` | O relatório de verificações |
 | `GET /metadados` | Fontes, datas de atualização e limitações |
 
@@ -175,6 +174,7 @@ Fontes de fora do Senado, como o TSE, só para conferir identidade. Aumenta o es
 
 ## 10. Fora do escopo
 
+- **Ranking** e posição entre os senadores ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 - **Qualquer camada jurídica:** limites legais, "quanto pode", "dentro" ou "fora" da lei.
 - **Estimativas:** inclusive o custo do gabinete.
 - **Ex-senadores, aposentados e pensionistas.**
@@ -215,7 +215,7 @@ Metas a medir, não resultados já obtidos:
 | 2 | **Camada de verificação** (cruzamentos, relatório, falha fechada) | **Feito** para cota, equipe, moradia, contato, salário ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados) a [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) e perfil ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
 | 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11; a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
-| 5 | Site: perfil, início, comparação, "Verificações", ranking e "Sobre os dados" | **Em andamento.** Feitos: perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) e comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)). **Faltam o ranking e, por último, "Sobre os dados"** |
+| 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Em andamento.** Feitos: perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) e comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)). **Falta "Sobre os dados".** Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
 | 7 | Automação diária e publicação | A fazer |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |
