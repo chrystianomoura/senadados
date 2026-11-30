@@ -315,6 +315,13 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .sobre-citacao { background: var(--card); border: 1.5px dashed var(--ink); border-radius: 12px; padding: 12px 16px; color: var(--ink); overflow-wrap: break-word; user-select: all; }
 @media (max-width: 620px) { .sobre-cartoes { grid-template-columns: 1fr; } }
 
+/* Botão "Voltar" de "Sobre os dados" e "Verificações" (D052) */
+.volta { text-align: center; margin: 0 0 14px; }
+.sobre-fim .volta, .verif > .volta:last-child { margin: 30px 0 0; }
+.verif .volta a { display: inline-block; font: 800 0.9rem var(--sans); color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 16px; }
+.verif .volta a:focus-visible { background: var(--limesoft); }
+@media (hover: hover) { .verif .volta a:hover { background: var(--limesoft); } }
+
 /* Trocar o ano na página do senador (D048) */
 .anos { display: flex; gap: 8px; flex-wrap: wrap; }
 .ver-ano { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; }

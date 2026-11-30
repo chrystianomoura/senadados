@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Cabecalho } from "@/components/base";
-import { metadados } from "@/lib/dados";
+import { LinkComOrigem, Voltar } from "@/components/Voltar";
+import { destinos, metadados } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
 
 export const metadata: Metadata = {
@@ -137,11 +137,13 @@ export default function PaginaSobreOsDados() {
   const meta = metadados();
   const atualizado = dataBr(meta.data_referencia);
   const [primeiro, ultimo] = meta.anos.split("-");
+  const paraVoltar = destinos();
 
   return (
     <>
       <Cabecalho />
       <main id="conteudo" className="verif sobre">
+        <Voltar destinos={paraVoltar} />
         <h1>
           Sobre os <mark>dados</mark>
         </h1>
@@ -180,7 +182,7 @@ export default function PaginaSobreOsDados() {
           ))}
         </ul>
         <p>
-          Antes de aparecer, cada informação é conferida. <Link href="/verificacoes/">Veja o resultado das conferências</Link>.
+          Antes de aparecer, cada informação é conferida. <LinkComOrigem href="/verificacoes/">Veja o resultado das conferências</LinkComOrigem>.
         </p>
 
         <h2 id="palavras">O que as palavras significam</h2>
@@ -272,6 +274,7 @@ export default function PaginaSobreOsDados() {
             Senado Federal. Portal da Transparência e dados abertos. Disponível em: [endereço da página do Senado].
             Acesso em: [dia do acesso].
           </p>
+          <Voltar destinos={paraVoltar} />
         </section>
       </main>
     </>

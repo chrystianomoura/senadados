@@ -10,6 +10,7 @@ import {
 } from "@/lib/formato";
 import { anoPadrao, anosDisponiveis, enderecoDoAno } from "@/lib/anos";
 import type { Perfil } from "@/lib/types";
+import { comOrigem } from "@/lib/volta";
 
 const maiuscula = (texto: string) => texto.charAt(0).toLocaleUpperCase("pt-BR") + texto.slice(1);
 const pessoas = (n: number) => `${n} ${n === 1 ? "pessoa" : "pessoas"}`;
@@ -520,7 +521,9 @@ export function PerfilPagina({
             </a>
           </p>
           <p>
-            <Link href="/sobre-os-dados/">Sobre os dados: de onde vêm e o que as palavras significam</Link>
+            <Link href={comOrigem("/sobre-os-dados/", { slug: perfil.slug, ano: ano === padrao ? null : ano })}>
+              Sobre os dados: de onde vêm e o que as palavras significam
+            </Link>
           </p>
         </div>
       </main>
