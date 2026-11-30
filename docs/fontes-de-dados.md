@@ -182,6 +182,20 @@ Medido em 11/11/2026 e **fora do site** pela regra de escopo (D026) ou por ficar
 - **Escritórios de apoio:** 81 na lista, em 75 senadores; fora do MVP ([D031](decisoes.md#d031-onde-fica-o-gabinete-endereço-entra-telefone-e-mail-e-escritório-de-apoio-ficam-fora)).
 - A API converte XML em JSON, e itens únicos podem vir como objeto em vez de lista; o pipeline precisa tratar os dois casos.
 
+## Páginas citadas em "Sobre os dados"
+
+Lidas em **30/11/2026** para a página [`/sobre-os-dados/`](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem). Não alimentam o pipeline: as frases são **copiadas à mão** para `web/src/app/sobre-os-dados/page.tsx` e não se atualizam sozinhas.
+
+| Página (em `www12.senado.leg.br`, salvo indicação) | O que a página do site usa |
+|---|---|
+| `/dados-abertos/conjuntos?portal=Administrativo&grupo=senadores` | As definições de escritório de apoio e de imóvel funcional e auxílio-moradia |
+| `/transparencia/perguntas-frequentes-1/sobre-os-senadores/o-que-e-ceaps` | Uma frase sobre a cota (texto de 2013) |
+| `.../sobre-os-senadores/qual-a-duracao-do-mandato-dos-parlamentares` | A duração do mandato (texto de 2013) |
+| `.../sobre-os-senadores/2.-como-os-senadores-sao-eleitos` | Os dois suplentes (texto de 2014) |
+| `/transparencia`, `/transparencia/sen/senadores`, `/transparencia/rh/HP-recursos-humanos`, `/transparencia/formtransparencia`, `/dados-abertos` e `www25.senado.leg.br/web/atividade/legislacao` | Só como links para quem quer pesquisar |
+
+As perguntas frequentes citam valores que já não são os atuais (por exemplo, o do salário, de 2013). **Não são usados.** No glossário legislativo do Senado não achamos os termos que o site precisa.
+
 ## Como conferimos
 
 Os resultados das comparações entre bases, com o que bate, o que divergiu e o que ficou pendente, estão em [verificacoes.md](verificacoes.md).

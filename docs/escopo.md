@@ -2,7 +2,7 @@
 
 O que o Senadados vai entregar, tela por tela, e em que ordem. Este documento se baseia nos dados **medidos** (veja [fontes-de-dados.md](fontes-de-dados.md)) e nas decisões já tomadas (veja [decisoes.md](decisoes.md)). Onde algo ainda não foi verificado, está escrito.
 
-**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link, página "Sobre os dados" e fim do ranking). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-30112026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
+**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link, página "Sobre os dados", fim do ranking e do canal para reportar erro). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-30112026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
 
 ---
 
@@ -97,13 +97,12 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 - Como citar o Senadados e a fonte original.
 
 ### 4.5 Verificações (nova)
-- **Estado:** feita em 23/11/2026 (`/verificacoes/`): a tabela por conferência, os motivos de quem ficou de fora, a frase fixa e a seção de divergências com as imagens. Ainda não tem o canal para reportar erro nem o registro de correções.
+- **Estado:** feita em 23/11/2026 (`/verificacoes/`): a tabela por conferência, os motivos de quem ficou de fora, a frase fixa e a seção de divergências com as imagens. Não há canal para reportar erro nem registro de correções ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)).
 - A lista de checagens feitas e o resultado de cada uma, por exemplo "cota de 2026: 73 idênticos, 7 explicados".
 - Uma seção **“Onde os dados do Senado não batem entre si”**, com cada divergência provada por **prints** das telas e dos arquivos do Senado, sem dizer qual número está certo, nem o motivo, nem o que faremos a respeito ([D038](decisoes.md#d038-documento-público-de-divergências-com-prova-em-imagem)). Só entra o que tem print. O texto está em [divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md).
 - As divergências encontradas nos dados do Senado, **agregadas**, com a explicação quando existe. Os **nomes dos senadores só aparecem na seção de divergências**, onde o print mostra a tela do Senado, que traz o nome ([D038](decisoes.md#d038-documento-público-de-divergências-com-prova-em-imagem)).
 - Os dados **ocultos** aparecem **em contagem**, por verificação, com um motivo de uma lista fechada; **nomes de senadores só na seção de divergências**, onde há prova em imagem ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança), [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)).
 - A frase fixa: "verificamos se as bases do Senado concordam entre si. Não auditamos os dados."
-- Canal para **reportar um erro** e registro público das correções.
 
 ## 5. De onde vem cada informação
 
@@ -175,6 +174,7 @@ Fontes de fora do Senado, como o TSE, só para conferir identidade. Aumenta o es
 
 ## 10. Fora do escopo
 
+- **Canal para reportar erro** e registro público de correções ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)).
 - **Ranking** e posição entre os senadores ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 - **Qualquer camada jurídica:** limites legais, "quanto pode", "dentro" ou "fora" da lei.
 - **Estimativas:** inclusive o custo do gabinete.
@@ -214,13 +214,13 @@ Metas a medir, não resultados já obtidos:
 |---|---|---|
 | 1 | Pipeline de despesas, com validação e testes | **Feito** ([D033](decisoes.md#d033-coleta-local-que-só-grava-quem-está-em-exercício), [D034](decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) |
 | 2 | **Camada de verificação** (cruzamentos, relatório, falha fechada) | **Feito** para cota, equipe, moradia, contato, salário ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados) a [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) e perfil ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
-| 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11; a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
+| 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11, recarregado depois, a última vez em 30/11; a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
-| 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Telas feitas.** Perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)), comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Sobre os dados" (30/11, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Faltam, em "Verificações", o canal para reportar erro e o registro de correções. Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
+| 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Telas feitas.** Perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)), comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Sobre os dados" (30/11, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há canal para reportar erro ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)) nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
 | 7 | Automação diária e publicação | A fazer |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |
-| 9 | Revisão final da documentação | A fazer (revisões parciais em 23 e 30/11/2026) |
+| 9 | Revisão final da documentação | A fazer (revisões parciais em 23 e 30/11/2026, a última antes da publicação) |
 
 A ordem foi alterada em 19/11/2026: o site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
