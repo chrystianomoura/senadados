@@ -5,6 +5,8 @@ const config = {
   trailingSlash: true, // /senador/alan-rick/ vira uma pasta com index.html, como o Cloudflare Pages serve
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Sem o botão "N" que o `next dev` põe no canto: ele cobre o texto no celular. Não existe no site gerado.
+  devIndicators: false,
   // O `next dev` gera por conta própria um AGENTS.md com regras para agentes de código. As regras do
   // projeto estão no AGENTS.md da raiz; um segundo arquivo, escrito por uma dependência, só confunde.
   agentRules: false,

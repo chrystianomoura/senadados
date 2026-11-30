@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Cabecalho } from "@/components/base";
+import { LinkComOrigem, Voltar } from "@/components/Voltar";
 import { CAPTURADO_EM, CASOS } from "@/lib/divergencias";
-import { metadados, verificacoes } from "@/lib/dados";
+import { destinos, metadados, verificacoes } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
 import { historico, motivosOrdenados, nomeConferencia, resumoAtual, senadores } from "@/lib/verificacoes";
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 // (D042), e a seção de divergências, onde só entra o que tem imagem de prova (D038).
 export default function PaginaVerificacoes() {
   const meta = metadados();
+  const paraVoltar = destinos();
   const { resumo, motivos } = verificacoes();
   const linhas = resumoAtual(resumo);
   const anosDaCota = historico(resumo, "cota");
@@ -24,11 +25,12 @@ export default function PaginaVerificacoes() {
     <>
       <Cabecalho />
       <main id="conteudo" className="verif">
+        <Voltar destinos={paraVoltar} />
         <h1>Verificações</h1>
         <p className="lead">
           O Senadados só mostra um número quando as publicações do Senado concordam entre si. Aqui está o
           resultado de cada conferência, com os dados de {dataBr(meta.data_referencia)}. De onde vêm os dados e
-          o que as palavras significam estão em <Link href="/sobre-os-dados/">Sobre os dados</Link>.
+          o que as palavras significam estão em <LinkComOrigem href="/sobre-os-dados/">Sobre os dados</LinkComOrigem>.
         </p>
         <p className="aviso-verif">
           <b>Verificamos se as bases do Senado concordam entre si. Não auditamos os dados</b> e não dizemos se
@@ -139,6 +141,7 @@ export default function PaginaVerificacoes() {
             <p className="no-site"><b>O que aparece no Senadados:</b> {c.noSite}</p>
           </section>
         ))}
+        <Voltar destinos={paraVoltar} />
       </main>
     </>
   );

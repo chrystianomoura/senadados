@@ -3,7 +3,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { anoPadrao, anosDisponiveis } from "./anos";
+import { tituloNome } from "./formato";
 import type { ItemLista, Metadados, Perfil, Verificacoes } from "./types";
+import type { Destino } from "./volta";
 
 const PASTA = path.join(process.cwd(), "dados");
 
@@ -23,3 +26,17 @@ export const lista = (): ItemLista[] => ler<ItemLista[]>("senadores.json");
 export const perfil = (slug: string): Perfil => ler<Perfil>("senadores", `${slug}.json`);
 export const verificacoes = (): Verificacoes => ler<Verificacoes>("verificacoes.json");
 export const slugs = (): string[] => lista().map((s) => s.slug);
+
+/** Para onde o botão "Voltar" pode levar: um item por senador, com os anos que o perfil oferece. */
+export function destinos(): Destino[] {
+  const anoDosDados = Number(metadados().data_referencia.slice(0, 4));
+  return slugs().map((slug) => {
+    const p = perfil(slug);
+    return {
+      slug,
+      nome: tituloNome(p.nome),
+      anoPadrao: anoPadrao(p, anoDosDados),
+      anos: anosDisponiveis(p, anoDosDados),
+    };
+  });
+}

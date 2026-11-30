@@ -97,6 +97,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** os dados mudam uma vez por dia; páginas prontas são rápidas e baratas. O Cloudflare Pages tem plano gratuito sem restrição a uso não comercial.
 - **Descartado:** Streamlit (limita endereço por senador e design) e Vercel (plano gratuito só para uso pessoal e não comercial).
 - **Status:** aceita.
+- **Atualização (30/11/2026), antes de publicar:** a documentação oficial passou a recomendar os **Workers** (arquivos estáticos) para sites novos. O mantenedor **manteve o Pages**. **Por quê:** o endereço do Pages leva o nome do projeto (`<nome>.pages.dev`), enquanto o dos Workers levaria também o nome da conta, que é de outra marca; e não foi encontrada data para o fim do Pages. Limites do plano gratuito lidos nesse dia nas páginas oficiais: 20.000 arquivos por site, 25 MiB por arquivo, 100 regras no `_headers`, 500 builds por mês, e visitas a páginas prontas gratuitas e sem limite. Em 30/11, o site gerado tinha 995 arquivos, o maior com menos de 0,3 MiB. **Descartado:** Workers com arquivos estáticos (também gratuito; fica como caminho de migração se o Pages for descontinuado).
 
 ## D004: FastAPI no Render, e o site não depende dela
 
@@ -746,6 +747,8 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Cuidado:** as frases são copiadas à mão e não se atualizam sozinhas. Se o Senado mudar a página, é preciso ler de novo e trocar a data.
 - **Descartado:** escrever como se fosse do Senado uma explicação nossa; deixar sem explicação os termos para os quais não há frase.
 - **Status:** aceita.
+- **Atualização (30/11/2026, a pedido do mantenedor):** os atalhos param com o título **logo abaixo do cabeçalho**, no celular e no computador. Paravam cerca de 90 pontos abaixo, porque a folga do cabeçalho era descontada duas vezes; e o último, "Como citar", não subia por a página acabar antes, o que se resolveu dando ao fim da página a altura da tela. Pelo mesmo motivo, os botões "Entender" do perfil agora param no mesmo ponto (paravam 14 pontos abaixo). O botão que o ambiente de desenvolvimento punha no canto das páginas foi desligado; ele não existe no site gerado.
+- **Atualização (30/11/2026, a pedido do mantenedor): botão "Voltar".** "Sobre os dados" e "Verificações" ganharam um botão centralizado no alto e no fim da página: **"← Voltar ao perfil"**, para quem chegou por um perfil (no mesmo ano em que estava, mesmo passando de uma página à outra), e **"← Voltar ao início"** para os demais. A origem chega no endereço (`?de=...`), passa para o histórico do navegador e sai do endereço, como na comparação ([D050](#d050-comparação-de-dois-senadores-lado-a-lado)); só um senador que está no site vira destino. **Por quê:** o clique na marca leva à página inicial, e não havia um caminho visível de volta. **Descartado:** o botão misturado aos atalhos da página (confunde) e um botão flutuante (cobre o texto no celular).
 
 ## D053: Sem canal para reportar erro nem registro de correções
 

@@ -70,7 +70,7 @@ aside dd { margin: 0; padding: 11px 0; font: 800 1.12rem/1.2 var(--serif); lette
 @media (max-width: 560px) { .sum { grid-template-columns: 1fr; } }
 
 /* ===== perguntas ===== */
-details.q { background: var(--card); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 10px; scroll-margin-top: 14px; }
+details.q { background: var(--card); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 10px; }
 details.q[open] { box-shadow: 0 14px 34px -22px #14110d55; border-color: #cfc5b2; }
 details.q > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto 22px; gap: 12px; align-items: center; padding: 16px 20px; }
 details.q > summary::-webkit-details-marker { display: none; }
@@ -288,7 +288,10 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .sobre a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
 .sobre h1 { text-align: center; font-size: clamp(2rem, 5.4vw, 3.2rem); margin: 0 0 18px; }
 .sobre h1 mark { background: var(--lime); padding: 0 0.18em; border-radius: 10px; }
-.sobre h2 { scroll-margin-top: calc(var(--cab) + 14px); }
+/* O fim da página tem a altura da tela, para o atalho do último título também parar no alto, como os outros.
+   Os atalhos não pedem folga própria: o `html` já desconta o cabeçalho fixo. */
+.verif.sobre { padding-bottom: 0; }
+.sobre-fim { min-height: calc(100vh - var(--cab) - 13px); min-height: calc(100svh - var(--cab) - 13px); padding-bottom: 24px; }
 .sobre .aviso-verif { text-align: center; }
 .sobre .aviso-verif span { display: block; }
 .sobre h2.centro { text-align: center; }
@@ -311,6 +314,13 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .sobre-palavras figure a { font-size: 0.9rem; }
 .sobre-citacao { background: var(--card); border: 1.5px dashed var(--ink); border-radius: 12px; padding: 12px 16px; color: var(--ink); overflow-wrap: break-word; user-select: all; }
 @media (max-width: 620px) { .sobre-cartoes { grid-template-columns: 1fr; } }
+
+/* Botão "Voltar" de "Sobre os dados" e "Verificações" (D052) */
+.volta { text-align: center; margin: 0 0 14px; }
+.sobre-fim .volta, .verif > .volta:last-child { margin: 30px 0 0; }
+.verif .volta a { display: inline-block; font: 800 0.9rem var(--sans); color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 16px; }
+.verif .volta a:focus-visible { background: var(--limesoft); }
+@media (hover: hover) { .verif .volta a:hover { background: var(--limesoft); } }
 
 /* Trocar o ano na página do senador (D048) */
 .anos { display: flex; gap: 8px; flex-wrap: wrap; }

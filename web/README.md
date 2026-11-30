@@ -38,7 +38,7 @@ Abra `http://localhost:3000`. Para gerar as páginas prontas em `out/`:
 npm run build
 ```
 
-Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formatação, de busca, dos anos, das verificações e da comparação, com Vitest).
+Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formatação, de busca, dos anos, das verificações, da comparação e do botão "Voltar", com Vitest).
 
 ## Como é organizado
 
@@ -51,8 +51,9 @@ Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formata
 | `src/lib/busca.ts` | Busca por nome e filtros da home, com testes |
 | `src/lib/anos.ts` | Quais anos a página do senador oferece e qual abre (o atual, quando a verba dele já tem dois meses), com testes ([D048](../docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
 | `src/lib/comparar.ts` | O resumo de um perfil e as seis guias da comparação de dois senadores (frase, diferença e destaque), com testes ([D050](../docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
+| `src/lib/volta.ts` | Para onde o botão "Voltar" leva e o que diz, com testes ([D052](../docs/decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) |
 | `src/lib/verificacoes.ts`, `src/lib/divergencias.ts` | Os nomes, a ordem e os casos da página "Verificações", com testes |
-| `src/components/` | O perfil e as peças dele (guia que se abre, barras, gráfico mensal, "de onde vem este número"), a comparação (`Comparador`), a troca de ano sem sair do lugar (`TrocarAno`), o cabeçalho fixo (`CabecalhoTopo`) e a busca |
+| `src/components/` | O perfil e as peças dele (guia que se abre, barras, gráfico mensal, "de onde vem este número"), a comparação (`Comparador`), a troca de ano sem sair do lugar (`TrocarAno`), o botão "Voltar" (`Voltar`), o cabeçalho fixo (`CabecalhoTopo`) e a busca |
 | `src/components/abertura/` | A abertura da home: nome, o que é e o mosaico de retratos sorteados no navegador, com link para cada perfil |
 | `public/fotos/` | As cópias reduzidas das fotos, geradas por `python -m senadados_pipeline.fotos` ([D047](../docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)). **Fora do git.** Sem elas o site usa o endereço oficial da foto |
 | `public/evidencias/` | As imagens de prova da página "Verificações", **copiadas de `docs/evidencias/`** a cada `dev` e `build` por `scripts/copiar-evidencias.mjs`. Fora do git ([D038](../docs/decisoes.md#d038-documento-público-de-divergências-com-prova-em-imagem)) |
