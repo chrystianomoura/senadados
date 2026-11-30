@@ -3,7 +3,7 @@
 // estimado (D025). Sem julgamento: a frase diz "a mais", nunca "gastou demais" (D010). Linguagem simples e com
 // as mesmas palavras do perfil do senador, para as duas páginas conversarem (D050).
 import { anoPadrao, anosDisponiveis, enderecoDoAno } from "./anos";
-import { nomeMes, percentual, periodo, reais, reaisMil, tituloNome, usoTexto } from "./formato";
+import { distinguirPorCnpj, nomeMes, percentual, periodo, reais, reaisMil, tituloNome, usoTexto } from "./formato";
 import type { MesTotal, Perfil } from "./types";
 
 export interface Resumo {
@@ -29,7 +29,7 @@ export interface Resumo {
   } | null;
   empresas: number | null;
   /** As três empresas que mais receberam (nome como o Senado publica). */
-  maioresEmpresas: { nome: string; total: number }[];
+  maioresEmpresas: { cnpj: string; nome: string; total: number; detalhe?: string }[];
   equipe: number | null;
   moradia: { texto: string; imovel: number; auxilio: number; usados: number; meses: number } | null;
 }
@@ -101,7 +101,9 @@ export function resumir(p: Perfil, ano: number, anoDosDados: number = ano): Resu
         }
       : null,
     empresas: forn?.total_empresas ?? null,
-    maioresEmpresas: (forn?.empresas ?? []).slice(0, 3).map((e) => ({ nome: e.nome, total: e.total_centavos })),
+    maioresEmpresas: distinguirPorCnpj(forn?.empresas ?? [])
+      .slice(0, 3)
+      .map((e) => ({ cnpj: e.cnpj, nome: e.nome, total: e.total_centavos, detalhe: e.detalhe })),
     equipe: temAno && p.equipe?.ano === ano ? p.equipe.pessoas : null,
     moradia: m
       ? {

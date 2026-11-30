@@ -91,15 +91,19 @@ export function Origem({
 export function Barras({
   itens, total,
 }: {
-  itens: { nome: string; valor: number }[];
+  /** `chave` identifica a linha quando o nome pode se repetir; `detalhe` aparece embaixo do nome. */
+  itens: { nome: string; valor: number; chave?: string; detalhe?: string }[];
   total: number;
 }) {
   const maior = Math.max(...itens.map((i) => i.valor), 1);
   return (
     <div className="hb">
-      {itens.map(({ nome, valor }) => (
-        <div className="r" key={nome}>
-          <span className="n">{nome}</span>
+      {itens.map(({ nome, valor, chave, detalhe }) => (
+        <div className="r" key={chave ?? nome}>
+          <span className="n">
+            {nome}
+            {detalhe ? <small>{detalhe}</small> : null}
+          </span>
           <span className="t">
             <i style={{ width: `${(Math.max(valor, 0) / maior) * 100}%` }} />
           </span>

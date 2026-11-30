@@ -308,8 +308,9 @@ function MaioresEmpresas({ a, b }: { a: Resumo; b: Resumo }) {
           {r.maioresEmpresas.length > 0 ? (
             <ol>
               {r.maioresEmpresas.map((e) => (
-                <li key={e.nome}>
+                <li key={e.cnpj}>
                   {e.nome} <b>{reaisMil(e.total)}</b>
+                  {e.detalhe ? <small>{e.detalhe}</small> : null}
                 </li>
               ))}
             </ol>

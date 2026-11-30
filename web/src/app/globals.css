@@ -116,6 +116,7 @@ mark { background: var(--limesoft); color: inherit; padding: 0 0.14em; border-ra
 /* barras com percentual */
 .hb .r { display: grid; grid-template-columns: minmax(130px, 38%) 1fr auto; gap: 12px; align-items: center; padding: 7px 0; }
 .hb .n { font-size: 0.93rem; line-height: 1.25; }
+.hb .n small, .cmp-emp li small { display: block; font-size: 0.78rem; color: var(--muted); }
 .hb .t { height: 22px; background: var(--track); }
 .hb .t i { display: block; height: 100%; background: var(--ink); }
 .hb .v { text-align: right; font-weight: 800; font-size: 0.95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }

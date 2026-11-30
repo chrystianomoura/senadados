@@ -5,7 +5,7 @@ import { FotoSenador } from "./FotoSenador";
 import { Barras, GraficoMensal, Linha, Origem, Pergunta } from "./perguntas";
 import {
   dataBr, mandatoTexto, mesAno, nomeEstado, nomeMes, nomePartido, periodo, periodoAno, reais, reaisMil, telefone,
-  tituloNome, usoCurto, usoTexto,
+  tituloNome, usoCurto, usoTexto, distinguirPorCnpj,
 } from "@/lib/formato";
 import { anoPadrao, anosDisponiveis, enderecoDoAno } from "@/lib/anos";
 import type { Perfil } from "@/lib/types";
@@ -391,7 +391,12 @@ export function PerfilPagina({
                     : ""}
                   :
                   <Barras
-                    itens={forn.empresas.map((e) => ({ nome: e.nome, valor: e.total_centavos }))}
+                    itens={distinguirPorCnpj(forn.empresas).map((e) => ({
+                      chave: e.cnpj,
+                      nome: e.nome,
+                      detalhe: e.detalhe,
+                      valor: e.total_centavos,
+                    }))}
                     total={cota?.ano === forn.ano ? cota.total_centavos : forn.empresas.reduce((s, e) => s + e.total_centavos, 0)}
                   />
                 </>
@@ -419,7 +424,7 @@ export function PerfilPagina({
             </Linha>
             <Origem
               onde="Nas planilhas de despesas que o Senado publica: cada nota informa quem vendeu o produto ou prestou o serviço, uma empresa ou uma pessoa."
-              como="Somamos o valor das notas de cada empresa, identificada pelo CNPJ (o número de registro da empresa). Os pagamentos a pessoas ficam todos juntos, sem nome nem CPF."
+              como="Somamos o valor das notas de cada empresa, identificada pelo CNPJ (o número de registro da empresa). Cada CNPJ conta como uma empresa e tem a sua linha; quando o mesmo nome se repete, mostramos o final do número. Os pagamentos a pessoas ficam todos juntos, sem nome nem CPF."
               atualizado={atualizado}
               href={portal}
               textoLink="Ver a página do senador no portal do Senado"
