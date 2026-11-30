@@ -16,7 +16,8 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--cab) + 13px); }
+/* sem o retângulo que o celular pinta sobre o que foi tocado; as regras de :hover só valem com mouse, para a cor não ficar presa depois do toque */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--cab) + 13px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 svg.ic { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.15em; }
@@ -36,14 +37,18 @@ header.top .in { max-width: 1140px; margin: 0 auto; height: 62px; box-sizing: bo
    da esquerda (fixa) nunca é empurrada para cima quando a página termina. */
 .lay > main { padding-bottom: 70px; }
 aside { position: sticky; top: calc(var(--cab) + 26px); align-self: start; }
-.av { width: 100%; max-height: calc(100vh - 420px); min-height: 200px; aspect-ratio: 4/5; background: var(--limesoft); border-bottom: 1.5px solid var(--ink); overflow: hidden; display: grid; place-items: center; font: 800 3.2rem/1 var(--serif); color: var(--ink); }
-.ficha { width: 100%; padding-bottom: 4px; overflow: hidden; background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; }
-.ficha .quem { padding: 16px 18px 0; }
-.ficha dl { margin: 14px 18px 0; }
-aside h1 { font: 700 1.6rem/1.15 var(--serif); margin: 0 0 10px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.av { flex: 0 1 auto; width: 100%; min-height: 140px; aspect-ratio: 4/5; background: var(--limesoft); border-bottom: 1.5px solid var(--ink); overflow: hidden; display: grid; place-items: center; font: 800 3.2rem/1 var(--serif); color: var(--ink); }
+/* O cartão é fixo e cabe inteiro na tela, com 16 px de folga embaixo: o nome e os dados ocupam o que
+   precisam, e quem cede espaço é a foto. */
+.ficha { display: flex; flex-direction: column; width: 100%; max-height: calc(100vh - var(--cab) - 42px); padding-bottom: 4px; overflow: hidden; background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; }
+/* Nome e selos centralizados, com o mesmo espaço entre a foto e a primeira linha dos dados. */
+.ficha .quem { flex: none; padding: 16px 18px; text-align: center; }
+.ficha dl { flex: none; margin: 0 18px; }
+/* Janela baixa demais para o cartão inteiro: ele deixa de ser fixo e rola junto com a página. */
+@media (min-width: 861px) and (max-height: 679px) { aside { position: static; } .ficha { max-height: none; } }
+aside h1 { font: 700 1.6rem/1.15 var(--serif); margin: 0 0 14px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .tag { border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 11px; font-size: 0.82rem; font-weight: 700; }
-.tag.fill { background: var(--lime); border-color: var(--lime); }
 aside dl { display: grid; grid-template-columns: auto 1fr; align-items: center; padding: 0; }
 aside dt { font: 800 0.74rem var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink2); padding: 13px 18px 13px 0; border-top: 1px dashed rgba(20, 17, 13, 0.25); }
 aside dd { margin: 0; padding: 11px 0; font: 800 1.12rem/1.2 var(--serif); letter-spacing: -0.01em; text-align: right; color: var(--ink); border-top: 1px dashed rgba(20, 17, 13, 0.25); }
@@ -53,7 +58,7 @@ aside dd { margin: 0; padding: 11px 0; font: 800 1.12rem/1.2 var(--serif); lette
 .sumhead h2 { font: 800 clamp(1.6rem, 3.4vw, 2rem) / 1.1 var(--serif); letter-spacing: -0.02em; margin: 0; padding: 0.06em 0.3em 0.1em; background: var(--lime); border-radius: 10px; }
 .sum { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-bottom: 26px; }
 .sc { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }
-.sc:hover { background: var(--limesoft); }
+@media (hover: hover) { .sc:hover { background: var(--limesoft); } }
 .sc .lb { font: 800 0.74rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .sc .n { font: 800 clamp(1.8rem, 3.6vw, 2.4rem) / 1.05 var(--serif); letter-spacing: -0.02em; }
 .sc .s { font-size: 0.9rem; color: var(--ink2); }
@@ -116,6 +121,7 @@ mark { background: var(--limesoft); color: inherit; padding: 0 0.14em; border-ra
 /* barras com percentual */
 .hb .r { display: grid; grid-template-columns: minmax(130px, 38%) 1fr auto; gap: 12px; align-items: center; padding: 7px 0; }
 .hb .n { font-size: 0.93rem; line-height: 1.25; }
+.hb .n small, .cmp-emp li small { display: block; font-size: 0.78rem; color: var(--muted); }
 .hb .t { height: 22px; background: var(--track); }
 .hb .t i { display: block; height: 100%; background: var(--ink); }
 .hb .v { text-align: right; font-weight: 800; font-size: 0.95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -207,9 +213,10 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
   .sumhead { justify-content: center; }
   /* O cartão do senador é o mesmo do desktop (foto no topo e dados embaixo); só deixa de ser fixo. */
   aside { position: static; max-width: 420px; width: 100%; margin: 0 auto; }
-  .av { max-height: none; min-height: 0; }
-  .ficha .quem { padding: 14px 16px 0; }
-  .ficha dl { margin: 12px 16px 0; }
+  .ficha { max-height: none; }
+  .av { min-height: 0; }
+  .ficha .quem { padding: 14px 16px; }
+  .ficha dl { margin: 0 16px; }
   aside h1 { font-size: 1.45rem; }
   details.q > summary { grid-template-columns: 1fr 20px; padding: 14px 16px; }
   .ans { grid-column: 1; justify-self: start; margin-top: -4px; }
@@ -233,6 +240,12 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .ab-b .mosaico { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ab-b .m { aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--ink); background: var(--limesoft); display: grid; place-items: center; font: 800 1.4rem var(--serif); }
 .ab-b .m img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.ab-b a.m { color: var(--ink); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+@media (hover: hover) { .ab-b a.m:hover { transform: translateY(-3px); box-shadow: 0 10px 22px -12px #14110d99; } }
+@media (prefers-reduced-motion: reduce) { .ab-b a.m { transition: none; } .ab-b a.m:hover { transform: none; } }
+.ab-dica { margin: 12px 0 0; text-align: center; font: 700 0.88rem/1.4 var(--sans); color: var(--ink2); }
+.ab-dica .clique { display: none; }
+@media (hover: hover) { .ab-dica .toque { display: none; } .ab-dica .clique { display: inline; } }
 
 @media (max-width: 900px) {
   .ab-grid2 { grid-template-columns: 1fr; }
@@ -273,4 +286,130 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 /* Trocar o ano na página do senador (D048) */
 .anos { display: flex; gap: 8px; flex-wrap: wrap; }
 .ver-ano { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; }
-.ver-ano:hover, .ver-ano:focus-visible { background: var(--limesoft); }
+.ver-ano:focus-visible { background: var(--limesoft); }
+@media (hover: hover) { .ver-ano:hover { background: var(--limesoft); } }
+/* no celular e no tablet, centralizados como o título do resumo, inclusive quando quebram em duas linhas */
+@media (max-width: 860px) { .anos { justify-content: center; width: 100%; } }
+
+/* ===== comparar dois senadores (D021, D050) ===== */
+/* --cmp-b: a cor do segundo senador. Não é o verde, que aqui já marca o destaque do número maior. */
+.comp { --cmp-b: #7c5ce6; max-width: 900px; margin: 0 auto; padding: 22px 22px 80px; }
+.comp h1 { font: 800 clamp(2rem, 5.4vw, 3.2rem) / 1.12 var(--serif); letter-spacing: -0.02em; text-align: center; margin: 18px 0 22px; text-wrap: balance; }
+.comp h1 mark { white-space: nowrap; background: var(--lime); box-shadow: none; padding: 0 0.18em; border-radius: 10px; }
+
+/* barra com os dois senadores, fixa abaixo do cabeçalho: no celular eles ficam sempre à vista */
+.cmp-bar { position: sticky; top: var(--cab); z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; background: var(--bg); margin: 0 -22px; padding: 10px 22px; }
+/* sem linha: um esmaecido curto faz o conteúdo sumir suavemente por baixo da barra */
+.cmp-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+.cmp-esc { position: relative; min-width: 0; }
+.cmp-pk { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 7px 10px 7px 7px; cursor: pointer; font: inherit; color: var(--ink); min-width: 0; }
+.cmp-pk[aria-expanded="true"] { background: var(--limesoft); }
+@media (hover: hover) { .cmp-pk:hover { background: var(--limesoft); } }
+.cmp-av { flex: none; width: 44px; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--limesoft); border: 1.5px solid var(--ink); display: grid; place-items: center; font: 800 1rem var(--serif); }
+.cmp-av img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.cmp-pt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.cmp-pt b { font: 700 1rem var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-pt small { font-size: 0.78rem; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-pk .cmp-dot { flex: none; width: 20px; height: 20px; margin: 0 0 0 auto; }
+.cmp-pk .ic { flex: none; font-size: 1.1rem; color: var(--ink2); }
+.cmp-troca { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--lime); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 1.15rem; padding: 0; }
+@media (hover: hover) { .cmp-troca:hover { background: var(--limesoft); } }
+.cmp-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin-right: 6px; vertical-align: -1px; }
+.cmp-dot.a { background: var(--ink); }
+.cmp-dot.b { background: var(--cmp-b); }
+
+.cmp-pop { position: absolute; left: 0; top: calc(100% + 6px); width: min(320px, 88vw); background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 10px; box-shadow: 0 14px 34px -18px #14110d99; z-index: 60; }
+.cmp-esc.b .cmp-pop { left: auto; right: 0; }
+.cmp-pop input { width: 100%; font: 500 1rem var(--sans); color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; }
+.cmp-pop ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; }
+.cmp-pop li button { width: 100%; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; text-align: left; background: none; border: 0; border-radius: 8px; padding: 8px 10px; font: 600 0.95rem var(--sans); color: var(--ink); cursor: pointer; }
+.cmp-pop li button small { font-weight: 500; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.cmp-pop li button[aria-selected="true"] { background: var(--limesoft); }
+@media (hover: hover) { .cmp-pop li button:hover:not(:disabled) { background: var(--limesoft); } }
+.cmp-pop li button:disabled { color: var(--muted); cursor: not-allowed; }
+.cmp-pop .nada { padding: 8px 10px; color: var(--ink2); font-size: 0.92rem; }
+
+.cmp-meta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 16px 0 22px; text-align: center; }
+.cmp-data { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin: 0; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 16px 5px 5px; font-size: 0.95rem; font-weight: 700; color: var(--ink2); }
+.cmp-anos { display: flex; gap: 4px; }
+.cmp-anos button { font: 800 0.95rem var(--sans); color: var(--ink); background: transparent; border: 1.5px solid transparent; border-radius: 999px; padding: 3px 14px; cursor: pointer; }
+@media (hover: hover) { .cmp-anos button:hover { background: var(--limesoft); } }
+.cmp-anos button[aria-pressed="true"] { background: var(--lime); border-color: var(--ink); }
+.cmp-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cmp-acao { display: inline-flex; align-items: center; gap: 7px; font: 800 0.85rem var(--sans); color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+@media (hover: hover) { .cmp-acao:hover { background: var(--limesoft); } }
+
+.cmp-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+.cmp-card h3 { font: 700 1.2rem / 1.2 var(--serif); margin: 0 0 14px; }
+.cmp-par { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+/* Nome, número e detalhe dividem as mesmas linhas nos dois lados (subgrid): um nome que quebra em duas linhas
+   empurra os dois números juntos, e eles ficam sempre um ao lado do outro. */
+.cmp-lado { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.cmp-lado .quem, .cmp-emp .quem { font: 800 0.72rem var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.cmp-lado .v { font: 800 clamp(1.3rem, 3.2vw, 1.9rem) / 1.15 var(--serif); letter-spacing: -0.02em; margin-top: 6px; overflow-wrap: break-word; }
+.cmp-lado .v.sem { color: var(--muted); font-size: 1.1rem; font-weight: 600; }
+.cmp-lado .s { font-size: 0.86rem; color: var(--ink2); margin-top: 3px; }
+.cmp-lado .s span { display: block; }
+
+.cmp-barras { margin-top: 14px; }
+.cmp-b { display: grid; grid-template-columns: minmax(64px, 120px) 1fr; gap: 10px; align-items: center; margin: 5px 0; font-size: 0.85rem; }
+.cmp-b .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+.cmp-b .t, .cmp-b2 .t { height: 20px; background: var(--track); }
+.cmp-b .t i, .cmp-b2 .t i { display: block; height: 100%; border: 1.5px solid var(--ink); }
+.cmp-b .t i.a, .cmp-b2 .t i.a { background: var(--ink); }
+.cmp-b .t i.b, .cmp-b2 .t i.b { background: var(--cmp-b); }
+
+.cmp-dif { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed rgba(20, 17, 13, 0.25); font-size: 0.92rem; color: var(--ink2); }
+.cmp-dif .pill { background: var(--limesoft); border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 800; color: var(--ink); }
+.cmp-frase { margin: 12px 0 0; font-size: 1rem; line-height: 1.5; }
+
+.cmp-mes, .cmp-fatias { margin-top: 18px; }
+.cmp-mc { display: flex; gap: 6px; margin-top: 8px; }
+.cmp-mc .g { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.cmp-mc .p { display: flex; align-items: flex-end; justify-content: center; gap: 2px; width: 100%; height: 120px; border-bottom: 1.5px solid var(--ink); }
+.cmp-mc .p i { display: block; width: min(14px, 44%); border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 3px 3px 0 0; }
+.cmp-mc .p i.a { background: var(--ink); }
+.cmp-mc .p i.b { background: var(--cmp-b); }
+.cmp-mc .l { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
+.cmp-maiores { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.9rem; color: var(--ink2); }
+.cmp-maiores li { margin: 3px 0; }
+.cmp-maiores b { color: var(--ink); }
+
+.cmp-fat { margin-top: 12px; }
+.cmp-fat .n { font-size: 0.92rem; line-height: 1.25; margin-bottom: 3px; }
+.cmp-b2 { display: grid; grid-template-columns: 1fr 172px; gap: 8px; align-items: center; margin: 3px 0; }
+.cmp-b2 .t { height: 14px; }
+/* um valor pequeno ainda mostra a cor, e não só o contorno */
+.cmp-b2 .t i { min-width: 6px; }
+.cmp-mc .p i { min-height: 4px; }
+/* a bolinha abre a coluna, sempre no mesmo lugar; o que muda de tamanho é só o texto depois dela */
+.cmp-b2 .v { display: flex; align-items: center; font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink2); }
+.cmp-b2 .v .cmp-dot { flex: none; }
+
+.cmp-emp { margin-top: 16px; }
+.cmp-emp ol { margin: 6px 0 0; padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.3; }
+.cmp-emp li { margin-bottom: 5px; overflow-wrap: break-word; }
+.cmp-emp li b { white-space: nowrap; }
+.cmp-emp .s { font-size: 0.88rem; color: var(--ink2); margin: 6px 0 0; }
+.cmp-chips { margin-top: 14px; }
+.cmp-chips .chip { font-size: 0.8rem; padding: 2px 10px; }
+
+@media (max-width: 560px) {
+  .comp { padding: 16px 16px 70px; }  .cmp-bar { margin: 0 -16px; padding: 8px 16px; gap: 6px; }
+  .cmp-pk { padding: 5px 7px 5px 5px; gap: 6px; border-radius: 14px; }
+  .cmp-av { width: 30px; border-radius: 8px; }
+  /* no celular o nome quebra em até duas linhas, em vez de ser cortado */
+  .cmp-pt b { font-size: 0.85rem; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .cmp-pt small { display: none; }
+  .cmp-pk .cmp-dot { width: 14px; height: 14px; }
+  .cmp-pk .ic { display: none; }
+  .cmp-troca { width: 34px; height: 34px; }
+  .cmp-data { flex-wrap: nowrap; gap: 7px; font-size: 0.8rem; padding: 4px 11px 4px 4px; white-space: nowrap; }
+  .cmp-anos button { font-size: 0.82rem; padding: 3px 10px; }
+  .cmp-card { padding: 16px 14px; }
+  .cmp-par { column-gap: 12px; }
+  .cmp-b { grid-template-columns: 76px 1fr; }
+  .cmp-b2 { grid-template-columns: 1fr 146px; }
+  /* no celular um texto longo ("menos de 1% · R$ 750,00") passa para duas linhas */
+  .cmp-b2 .v { font-size: 0.74rem; white-space: normal; text-wrap: balance; }
+}

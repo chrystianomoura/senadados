@@ -336,3 +336,18 @@ def test_run_nao_mostra_a_senha_e_fecha_a_conexao(monkeypatch, tmp_path):
     texto = "\n".join(linhas)
     assert "ep-x.neon.tech" in texto and "segredo" not in texto
     assert conn.fechada
+
+
+def test_tira_o_cpf_do_nome_da_empresa_que_veio_assim_do_banco():
+    dados = dados_base()
+    dados["fornecedores_anuais"] = [(1, 2026, CNPJ, "MARIA DE TESTE 12345678909", 100, 1)]
+    anos = exportar.montar(dados)["perfis"]["alan-rick"]["fornecedores"]["anos"]
+    nomes = [e["nome"] for ano in anos for e in ano["empresas"]]
+    assert nomes == ["MARIA DE TESTE"]
+
+
+def test_recusa_cpf_sem_pontuacao_em_qualquer_texto():
+    dados = dados_base()
+    dados["contato"] = [(1, "Sala 1, 12345678909", None, None)]
+    with pytest.raises(exportar.ExportacaoError, match="formato de CPF"):
+        exportar.montar(dados)

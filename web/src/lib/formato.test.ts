@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   NBSP, dataBr, iniciais, mandatoTexto, mesAno, mesCurto, periodoAno, milhares, nomeEstado, nomeMes, nomePartido, percentual, periodo, reais,
-  reaisMil, telefone, tituloNome, usoCurto, usoTexto,
+  reaisMil, telefone, tituloNome, usoCurto, usoTexto, distinguirPorCnpj,
 } from "./formato";
 
 describe("dinheiro", () => {
@@ -105,5 +105,26 @@ describe("datas coladas", () => {
   it("não deixa o mês se separar do ano", () => {
     expect(mesAno(10, 2026)).toBe(`outubro${NBSP}de${NBSP}2026`);
     expect(periodoAno("de janeiro a outubro", 2026)).toBe(`de janeiro a${NBSP}outubro${NBSP}de${NBSP}2026`);
+  });
+});
+
+describe("empresas com o mesmo nome", () => {
+  const lista = [
+    { cnpj: "32.864.795/0005-04", nome: "REDE DE POSTOS" },
+    { cnpj: "00.000.000/0001-91", nome: "OUTRA LTDA" },
+    { cnpj: "32.864.795/0001-72", nome: "REDE DE POSTOS" },
+  ];
+
+  it("mostra o final do CNPJ só nas linhas de nome repetido, sem mudar a ordem", () => {
+    expect(distinguirPorCnpj(lista).map((e) => e.detalhe)).toEqual([
+      "Registro (CNPJ) terminado em 0005-04",
+      undefined,
+      "Registro (CNPJ) terminado em 0001-72",
+    ]);
+    expect(distinguirPorCnpj(lista).map((e) => e.cnpj)).toEqual(lista.map((e) => e.cnpj));
+  });
+
+  it("não acrescenta nada quando os nomes são diferentes", () => {
+    expect(distinguirPorCnpj(lista.slice(0, 2))).toEqual(lista.slice(0, 2));
   });
 });

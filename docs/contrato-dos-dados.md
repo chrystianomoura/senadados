@@ -2,7 +2,7 @@
 
 Quais arquivos JSON o site lê e o que cada um traz. É o elo entre o banco e as telas: o pipeline **gera** esses arquivos a partir do esquema `publico` do Neon, e o site só os **lê**. Decisão em [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público).
 
-**Status:** **versão 2** (23/11/2026), **implementada pelo exportador** (`python -m senadados_pipeline.exportar`) e em uso pelo site, com os dados reais da produção. A versão 1 (19/11/2026) definiu o perfil; a 2 acrescentou a foto e o mandato (`quem_e`) e passou a moradia para `anos` ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). Mudança que quebra o site sobe a `versao_contrato`.
+**Status:** **versão 2** (de 23/11/2026; conferida em 30/11/2026), **implementada pelo exportador** (`python -m senadados_pipeline.exportar`) e em uso pelo site, com os dados reais da produção. A versão 1 (19/11/2026) definiu o perfil; a 2 acrescentou a foto e o mandato (`quem_e`) e passou a moradia para `anos` ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). Mudança que quebra o site sobe a `versao_contrato`.
 
 ## Regras gerais
 
@@ -31,7 +31,7 @@ Quais arquivos JSON o site lê e o que cada um traz. É o elo entre o banco e as
 | `versao_contrato` | Número inteiro, começa em 1 (**2** desde 23/11/2026: `moradia` passou a ter `anos`) | O código do exportador |
 | `data_referencia` | Dia da coleta, `AAAA-MM-DD` | `publico.metadados` |
 | `carregado_em` | Quando a carga foi feita | `publico.metadados` |
-| `anos` | Intervalo coletado, por exemplo `2008-2026` | `publico.metadados` |
+| `anos` | Intervalo coletado, por exemplo `2025-2026` | `publico.metadados` |
 | `senadores` | Quantos senadores em exercício | `publico.metadados` |
 | `fonte` | Texto fixo: "Senado Federal, dados abertos" | O código do exportador ([D009](decisoes.md#d009-citação-da-fonte-em-toda-página)) |
 
@@ -98,7 +98,7 @@ Todos os nomes e valores do exemplo são inventados, só mostram o formato. Cada
 | `salario` | `null` se o senador não passou nas cinco provas ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)). `basica` é o valor do salário no mês, antes dos descontos (conferido na folha de outubro; veja a D046) | `publico.salario` |
 | `cota.anos` | Só os anos em que a cota do senador passou na verificação, entre o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). `null` se nenhum. `parcial` é verdadeiro no ano da `data_referencia`, para o site dizer "dados parciais, até [mês]". `maior_mes` é o mês de maior valor da série, **só o fato** ([D030](decisoes.md#d030-destaque-do-maior-mês-no-lugar-do-alerta-fora-do-padrão)) | `publico.despesas_mensais` |
 | `cota.anos[].categorias` | `nome` é o nome curto da tabela de [fontes-de-dados.md](fontes-de-dados.md#nomes-das-categorias-de-despesa); `nome_oficial` fica junto, para a explicação "de onde vem este número". Categoria nova do Senado usa o nome oficial nos dois campos | `publico.despesas_mensais` |
-| `fornecedores.anos` | Os mesmos anos da cota (a regra de exibição é a mesma). `empresas` traz as **10 maiores** por valor, e `total_empresas` diz quantas existem, porque há em média 50 por senador e ano e no máximo 1.503. `agrupados` traz pessoas físicas, documentos fora do padrão e despesas sem documento, **sem nome e sem documento** ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | `publico.fornecedores_anuais` e `publico.fornecedores_agrupados_anuais` |
+| `fornecedores.anos` | Os mesmos anos da cota (a regra de exibição é a mesma). `empresas` traz as **10 maiores** por valor, e `total_empresas` diz quantas existem, porque há em média 47 por senador e ano e no máximo 200 (30/11/2026). O `nome` da empresa sai sem o CPF que o Senado às vezes publica junto. `agrupados` traz pessoas físicas, documentos fora do padrão e despesas sem documento, **sem nome e sem documento** ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | `publico.fornecedores_anuais` e `publico.fornecedores_agrupados_anuais` |
 | `equipe` | `null` se o gabinete não foi provado. Só o número de pessoas | `publico.equipe` |
 | `contato` | `null` se nenhum campo foi provado. Dentro dele, cada campo ausente é `null`. Os telefones vêm um por linha no banco e viram uma lista | `publico.contato` |
 | `moradia` | **Versão 2 do contrato ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)):** `{ "anos": [{ano, meses}] }`, um bloco por ano provado, do mais antigo ao mais recente. `null` se nenhum ano foi provado (inclui os pendentes). Ano provado e sem nenhum mês de uso: `meses` vazio, e então o senador não usou nenhum benefício. Quem foi provado vem de `publico.moradia_verificada` (migração 003), porque `moradia_meses` não tem linha de quem não usou | `publico.moradia_verificada` e `publico.moradia_meses` |
@@ -118,11 +118,11 @@ Falha fechada: se qualquer conferência quebrar, **nenhum arquivo é gravado**.
 
 - `slug` único e não vazio; o número de senadores da lista é igual ao dos metadados.
 - Em cada ano da cota, os meses somam o total e as categorias somam o total.
-- Nada com formato de CPF, inteiro ou mascarado, em nenhum lugar (o CNPJ de empresa tem outro formato, e nomes como "CPFL" não são confundidos com CPF).
+- Nenhum CPF em nenhum texto: com pontuação, inteiro ou mascarado, ou 11 dígitos que passem nos dígitos verificadores (o CNPJ de empresa tem outro formato, e nomes como "CPFL" não são confundidos com CPF).
 - Cada lista é ordenada pelo próprio exportador (por mês, por valor, por tipo), sem depender da ordem que o banco devolve.
 
 ## O que ainda não está neste contrato
 
-- **Posição entre os senadores, ranking e comparação:** comparam senadores, então seguem o "tudo ou nada" da [D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança). Falta definir quem entra no grupo (um senador, sem despesa em 2026, não tem valor para comparar). Ficam para uma fatia própria.
+- **Posição entre os senadores e ranking:** comparam todos os senadores, então seguem o "tudo ou nada" da [D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança). Falta definir quem entra no grupo (um senador sem despesa no ano não tem valor para comparar). Ficam para uma fatia própria. A **comparação de dois senadores** ([D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) já existe e não pede campo novo: usa os arquivos de perfil.
 - **Como o Next.js lê os arquivos:** definido na implementação do site. O exportador grava por padrão em `web/dados/`, que o git ignora, e troca a pasta inteira a cada execução (o arquivo de quem saiu da lista não fica para trás, [D026](decisoes.md#d026-só-senadores-em-exercício)).
-- **Tamanho:** em 19/11/2026, com os 19 anos, 84 arquivos e 1,6 MB no total; em 23/11/2026, com dois anos, 84 arquivos e 648 KB. Cada perfil tem 20 KB em média e 49 KB no máximo. O maior número de empresas num ano é 418, e o perfil leva só as 10 maiores.
+- **Tamanho:** em 30/11/2026, com dois anos, 84 arquivos e cerca de 560 KB; cada perfil tem cerca de 7 KB. O maior número de empresas de um senador num ano é 200, e o perfil leva só as 10 maiores. Com os 19 anos (19/11/2026) eram 1,6 MB.

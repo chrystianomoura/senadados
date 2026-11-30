@@ -1,4 +1,4 @@
-// Tipos do contrato dos dados (docs/contrato-dos-dados.md, versão 1). O exportador do pipeline
+// Tipos do contrato dos dados (docs/contrato-dos-dados.md, versão 2). O exportador do pipeline
 // gera os arquivos; o site só os lê. Bloco `null` = não provado: o site não mostra nada no lugar.
 
 export interface Metadados {

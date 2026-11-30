@@ -23,14 +23,13 @@ from pathlib import Path
 
 from senadados_pipeline.banco import BancoError, conectar, host_de, url_do_ambiente
 from senadados_pipeline.config import ROOT
+from senadados_pipeline.cpf import has_cpf, remove_cpf
 
 VERSAO_CONTRATO = 2  # 2: `moradia` passou a ter `anos` (D049)
 FONTE = "Senado Federal, dados abertos"
 SAIDA_PADRAO = ROOT / "web" / "dados"
 MAX_EMPRESAS = 10
 
-# CPF inteiro (123.456.789-01) ou mascarado (123.***.***-45), como o Senado publica.
-CPF = re.compile(r"\b\d{3}\.(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})-\d{2}\b")
 
 # Nome oficial da categoria -> nome curto para o cidadão (tabela de docs/fontes-de-dados.md).
 # Categoria nova do Senado não está aqui: o nome oficial vale nos dois campos.
@@ -193,7 +192,13 @@ def bloco_fornecedores(empresas: list[tuple], agrupados: list[tuple]) -> dict | 
             {
                 "ano": ano,
                 "empresas": [
-                    {"cnpj": cnpj, "nome": nome, "qtd_despesas": qtd, "total_centavos": valor}
+                    {
+                        "cnpj": cnpj,
+                        # O banco pode ter nomes carregados antes da limpeza tirar o CPF.
+                        "nome": remove_cpf(nome),
+                        "qtd_despesas": qtd,
+                        "total_centavos": valor,
+                    }
                     for _cod, _ano, cnpj, nome, valor, qtd in maiores
                 ],
                 "total_empresas": len(do_ano),
@@ -341,10 +346,23 @@ def conferir(resultado: dict) -> None:
                 raise ExportacaoError(f"{endereco} {ano['ano']}: os meses não somam o total")
             if sum(c["total_centavos"] for c in ano["categorias"]) != ano["total_centavos"]:
                 raise ExportacaoError(f"{endereco} {ano['ano']}: as categorias não somam o total")
-    # Nenhum CPF, inteiro ou mascarado, em lugar nenhum (D008). O CNPJ de empresa tem outro formato.
-    texto = json.dumps(resultado, ensure_ascii=False)
-    if CPF.search(texto):
+    # Nenhum CPF, com ou sem pontuação, inteiro ou mascarado, em nenhum texto (D008). Os números de
+    # dinheiro e de contagem não são textos e ficam de fora.
+    if any(has_cpf(texto) for texto in _textos(resultado)):
         raise ExportacaoError("o resultado tem algo com formato de CPF: o contrato não permite")
+
+
+def _textos(valor):
+    """Todos os textos do resultado, inclusive os nomes dos campos."""
+    if isinstance(valor, str):
+        yield valor
+    elif isinstance(valor, dict):
+        for chave, item in valor.items():
+            yield from _textos(chave)
+            yield from _textos(item)
+    elif isinstance(valor, list):
+        for item in valor:
+            yield from _textos(item)
 
 
 # ---------------------------------------------------------------------------

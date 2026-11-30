@@ -1,6 +1,16 @@
 # Pipeline
 
-Código em Python que coleta, limpa e verifica os dados abertos do Senado. Hoje existem a **coleta**, a **validação e limpeza** e a **verificação da cota**, a **da equipe do gabinete**, a **da moradia**, a **do contato**, a **do salário** e a **do perfil** (foto e mandato); as verificações estão completas, e também as **migrações** e a **carga** para o banco na nuvem ([ordem de construção](../docs/escopo.md#13-ordem-de-construção)).
+Código em Python que leva os dados do Senado até o site, em cinco passos:
+
+| Passo | Comando (módulo) | Precisa do banco na nuvem? |
+|---|---|---|
+| Coletar e limpar | `coleta`, `limpeza` | Não |
+| Verificar (cota, equipe, moradia, contato, salário e perfil) | `verificacao`, `equipe`, `moradia`, `contato`, `salario`, `perfil` | Não |
+| Reduzir as fotos | `fotos` | Não |
+| Levar ao banco | `papeis`, `migrar`, `carga` | Sim |
+| Gerar os arquivos do site | `exportar` | Sim |
+
+A ordem das etapas do projeto está no [escopo](../docs/escopo.md#13-ordem-de-construção).
 
 ## Rodar tudo, na ordem
 
@@ -89,6 +99,7 @@ uv run python -m senadados_pipeline.limpeza
 | Valor guardado em **centavos inteiros** | A soma bate no centavo, sem erro de arredondamento |
 | Fornecedor vira `empresa` (CNPJ com dígitos válidos), `pessoa_fisica`, `sem_documento` ou `outro` | O site trata cada um de um jeito |
 | Pessoa física **perde nome e documento** | D008: nunca expor pessoas comuns |
+| CPF dentro do nome de uma empresa **sai do nome** (`cpf.py`) | D008: o Senado publica empresas de uma pessoa só com o CPF no nome |
 | Documento fora do padrão fica como veio (`outro`) | Corrigir por suposição viola a D025 |
 | Data fora de 2008 até o dia da coleta some e a linha é **marcada**, mas segue na soma | A despesa existe; só a data não se sustenta |
 
@@ -219,9 +230,9 @@ uv run --env-file ../.env python -m senadados_pipeline.exportar
 ```
 
 - Grava em `web/dados/` (o git ignora) ou na pasta de `--saida`. **Troca a pasta inteira** a cada execução, então o arquivo de quem saiu da lista não fica para trás.
-- **Falha fechado:** se uma conferência quebrar (endereço repetido, soma que não fecha, algo com formato de CPF), nenhum arquivo é gravado e a pasta anterior continua.
+- **Falha fechado:** se uma conferência quebrar (endereço repetido, soma que não fecha, um CPF em qualquer texto, com ou sem pontuação), nenhum arquivo é gravado e a pasta anterior continua. O CPF que vier dentro do nome de uma empresa é tirado antes dessa conferência (D008).
 - Dado não provado vem como `null`; o site não mostra nada no lugar.
-- Com os dados de 18/11/2026 (19 anos): 84 arquivos, 1,6 MB, perfis de 20 KB em média. Com dois anos (23/11/2026): 84 arquivos, 648 KB.
+- Com os dados de 18/11/2026 (19 anos): 84 arquivos, 1,6 MB, perfis de 20 KB em média. Com dois anos (30/11/2026): 84 arquivos, cerca de 560 KB.
 
 ## Testes e qualidade
 

@@ -132,3 +132,19 @@ export function dataBr(iso: string): string {
   const [ano, mes, dia] = iso.slice(0, 10).split("-");
   return `${dia}/${mes}/${ano}`;
 }
+
+/**
+ * A mesma empresa pode aparecer com mais de um CNPJ (um por unidade). Cada linha é uma empresa identificada
+ * pelo CNPJ; quando o nome se repete na lista, o final do número mostra que são linhas diferentes.
+ */
+export function distinguirPorCnpj<T extends { cnpj: string; nome: string }>(
+  empresas: T[],
+): (T & { detalhe?: string })[] {
+  const vezes = new Map<string, number>();
+  for (const e of empresas) vezes.set(e.nome, (vezes.get(e.nome) ?? 0) + 1);
+  return empresas.map((e) =>
+    (vezes.get(e.nome) ?? 0) > 1
+      ? { ...e, detalhe: `Registro (CNPJ) terminado em ${e.cnpj.split("/").pop()}` }
+      : e,
+  );
+}

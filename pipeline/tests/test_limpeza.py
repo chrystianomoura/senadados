@@ -382,3 +382,10 @@ def test_load_raw_pede_a_coleta_quando_falta_um_dos_anos_pedidos(tmp_path):
     raw = write_raw(tmp_path, [{"ano": 2024}])
     with pytest.raises(limpeza.LimpezaError, match="faltam ceaps_2023.json"):
         limpeza.load_raw(raw, [2023, 2024])
+
+
+def test_empresa_com_cpf_no_nome_perde_so_o_numero():
+    result = clean(row(fornecedor="MARIA DE TESTE 12345678909"))
+    assert result.loc[0, "fornecedor_tipo"] == "empresa"
+    assert result.loc[0, "fornecedor_nome"] == "MARIA DE TESTE"
+    assert result.loc[0, "fornecedor_doc"] == CNPJ

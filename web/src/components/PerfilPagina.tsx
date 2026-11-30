@@ -3,9 +3,10 @@ import Link from "next/link";
 import { AbreCartao } from "./AbreCartao";
 import { FotoSenador } from "./FotoSenador";
 import { Barras, GraficoMensal, Linha, Origem, Pergunta } from "./perguntas";
+import { TrocarAno } from "./TrocarAno";
 import {
   dataBr, mandatoTexto, mesAno, nomeEstado, nomeMes, nomePartido, periodo, periodoAno, reais, reaisMil, telefone,
-  tituloNome, usoCurto, usoTexto,
+  tituloNome, usoCurto, usoTexto, distinguirPorCnpj,
 } from "@/lib/formato";
 import { anoPadrao, anosDisponiveis, enderecoDoAno } from "@/lib/anos";
 import type { Perfil } from "@/lib/types";
@@ -129,7 +130,7 @@ export function PerfilPagina({
           <div className="quem">
             <h1>{nome}</h1>
             <div className="tags">
-              <span className="tag fill">{nomePartido(perfil.partido)}</span>
+              <span className="tag">{nomePartido(perfil.partido)}</span>
               <span className="tag">
                 {perfil.uf} · {nomeEstado(perfil.uf)}
               </span>
@@ -175,17 +176,21 @@ export function PerfilPagina({
           <>
             <div className="sumhead">
               <h2>Resumo de {anoResumo}</h2>
-              {anos.length > 1 ? (
-                <nav className="anos" aria-label="Trocar o ano dos dados">
-                  {anos
-                    .filter((a) => a !== ano)
-                    .map((a) => (
-                      <Link key={a} href={enderecoDoAno(perfil.slug, a, padrao)} className="ver-ano">
-                        Ver os dados de {a} →
-                      </Link>
-                    ))}
-                </nav>
-              ) : null}
+              <nav className="anos" aria-label="Trocar o ano dos dados ou comparar com outro senador">
+                {anos
+                  .filter((a) => a !== ano)
+                  .map((a) => (
+                    <TrocarAno key={a} href={enderecoDoAno(perfil.slug, a, padrao)} ano={a} />
+                  ))}
+                {/* No ano que não é o padrão, a comparação já abre no ano que a pessoa está vendo. O `de=perfil`
+                    faz a comparação oferecer o caminho de volta. */}
+                <Link
+                  href={`/comparar/?a=${perfil.slug}${ano === padrao ? "" : `&ano=${ano}`}&de=perfil`}
+                  className="ver-ano"
+                >
+                  Comparar com outro senador →
+                </Link>
+              </nav>
             </div>
             <div className="sum">
               {salario ? (
@@ -385,7 +390,12 @@ export function PerfilPagina({
                     : ""}
                   :
                   <Barras
-                    itens={forn.empresas.map((e) => ({ nome: e.nome, valor: e.total_centavos }))}
+                    itens={distinguirPorCnpj(forn.empresas).map((e) => ({
+                      chave: e.cnpj,
+                      nome: e.nome,
+                      detalhe: e.detalhe,
+                      valor: e.total_centavos,
+                    }))}
                     total={cota?.ano === forn.ano ? cota.total_centavos : forn.empresas.reduce((s, e) => s + e.total_centavos, 0)}
                   />
                 </>
@@ -413,7 +423,7 @@ export function PerfilPagina({
             </Linha>
             <Origem
               onde="Nas planilhas de despesas que o Senado publica: cada nota informa quem vendeu o produto ou prestou o serviço, uma empresa ou uma pessoa."
-              como="Somamos o valor das notas de cada empresa, identificada pelo CNPJ (o número de registro da empresa). Os pagamentos a pessoas ficam todos juntos, sem nome nem CPF."
+              como="Somamos o valor das notas de cada empresa, identificada pelo CNPJ (o número de registro da empresa). Cada CNPJ conta como uma empresa e tem a sua linha; quando o mesmo nome se repete, mostramos o final do número. Os pagamentos a pessoas ficam todos juntos, sem nome nem CPF."
               atualizado={atualizado}
               href={portal}
               textoLink="Ver a página do senador no portal do Senado"

@@ -2,11 +2,11 @@
 
 Resumo do que existe, do que foi provado e do que vem a seguir. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md).
 
-**Última atualização:** 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações"; pendências refeitas).
+**Última atualização:** 30/11/2026 (comparação revisada, retratos da home com link, CPF retirado dos nomes de empresa e dados atualizados); antes, 24/11/2026 (comparação de dois senadores, D050) e 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações"; pendências refeitas).
 
 ## Em uma frase
 
-O pipeline que coleta, limpa e **prova** os dados do Senado está pronto e roda do zero em poucos minutos (cerca de 6 com os 19 anos de 18/11/2026; hoje só 2 anos, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e os dados provados já estão no banco da Neon (19/11/2026). O site já tem a home, o perfil do senador (com a troca para o ano anterior) e a página "Verificações", lendo os JSON gerados do banco; ainda não há API nem atualização diária automática. Próximo passo: o ranking e a comparação, depois "Sobre os dados", a rotina diária e a API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
+O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 30/11/2026) e o site já tem início, perfil, comparação e "Verificações". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: o ranking, depois "Sobre os dados" ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
 ## O que existe hoje
 
@@ -21,13 +21,13 @@ O pipeline que coleta, limpa e **prova** os dados do Senado está pronto e roda 
 | Verificação do **contato** (endereço, telefones, e-mail) | Pronta |
 | Verificação do **salário** | Pronta |
 | Verificação do **perfil** (foto e mandato) | **Pronta (23/11/2026, D045):** 81 de 81 idênticos nos dois campos |
-| Documento público de divergências nos dados do Senado | Pronto |
-| Banco no Neon | **No ar, recarregado em 23/11/2026 com os dados provados do ano atual e do anterior (2025 e 2026, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), com a moradia dos dois anos ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) (migração 004 aplicada em 23/11)**. Antes: dados de 18/11/2026 (20 MB, 18 tabelas, permissões testadas). A migração 003 (`moradia_verificada`) foi aplicada na produção em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)). Atualização diária ainda manual |
-| Exportador dos JSON do site | **Pronto e rodando contra a produção** (84 arquivos, 648 KB com os dois anos, contra 1,6 MB com os 19 anos de 18/11; [contrato](contrato-dos-dados.md), versão 2). A saída da produção é igual à do ensaio, exceto pela hora da carga |
-| Site (`web/`) | **Home (abertura, "Como funciona" e busca com filtros), perfil do senador (resumo do ano, seis guias e botão para trocar para o outro ano) e página "Verificações" prontos**, com os dados reais ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)). A foto aparece na lista e no perfil, e o mandato no cartão do perfil, vindos da verificação "perfil". Faltam ranking, comparação e "Sobre os dados" |
+| Documento público de divergências nos dados do Senado | Pronto; imagens refeitas em 30/11/2026 |
+| Banco no Neon | **No ar** desde 19/11, recarregado em 30/11/2026 com 2025 e 2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)). A atualização ainda é manual |
+| Exportador dos JSON do site | **Pronto**, contra a produção: 84 arquivos, cerca de 560 KB ([contrato](contrato-dos-dados.md), versão 2) |
+| Site (`web/`) | **Início, perfil do senador (com troca de ano), comparação de dois senadores e "Verificações"**, com os dados reais ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)). Faltam o ranking e "Sobre os dados" |
 | API, automação diária | **Não começaram** |
 
-O código está em [pipeline/](../pipeline/README.md), com 399 testes de Python (270 em 18/11, 70 da carga, das migrações, dos papéis e do exportador, e 59 da verificação do perfil, das fotos, dos anos e da moradia do ano anterior) e 35 de TypeScript no site e 95% de cobertura nos módulos de verificação (a cobertura é de 18/11 e não foi medida de novo). Os dados ficam em `data/` e **não vão para o git**.
+O código está em [pipeline/](../pipeline/README.md), com 430 testes de Python (270 em 18/11, 70 da carga, das migrações, dos papéis e do exportador, 59 da verificação do perfil, das fotos, dos anos e da moradia do ano anterior, e 31 da retirada do CPF dos nomes) e 70 de TypeScript no site (contados em 30/11) e 95% de cobertura nos módulos de verificação (a cobertura é de 18/11 e não foi medida de novo). Os dados ficam em `data/` e **não vão para o git**.
 
 ## Mudança de 23/11/2026: só o ano atual e o anterior
 
@@ -43,23 +43,23 @@ Detalhes em [pipeline/README.md](../pipeline/README.md#rodar-tudo-na-ordem). Em 
 4. `fotos` (as cópias reduzidas das fotos que o site usa, [D047](decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow))
 5. Para o banco na nuvem (precisa do `.env`): `papeis` (só na primeira vez), `migrar` e `carga`, cada um **primeiro em ensaio** e depois com `--apply`
 
-Uma execução completa, feita em 18/11/2026 numa pasta vazia, **reproduziu todos os números abaixo**. Ocupava 68 MB de dados brutos e 34 MB no banco local, com 19 anos. **Com dois anos (23/11/2026): 17 MB de dados brutos e 9 MB no banco local.**
+Uma execução completa, feita em 18/11/2026 numa pasta vazia, **reproduziu todos os números da medição daquele dia**. Ocupava 68 MB de dados brutos e 34 MB no banco local, com 19 anos. **Com dois anos (23/11/2026): 17 MB de dados brutos e 9 MB no banco local.**
 
-## O que está provado hoje (23/11/2026)
+## O que está provado hoje (30/11/2026)
 
-Com só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) e a moradia dos dois anos ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). Os números mudaram em relação à tabela de 18/11 abaixo porque o Senado continuou publicando e porque Wellington Dias voltou ao exercício em 19/11 (o suplente dele saiu; hoje são 71 titulares e 10 suplentes). A investigação está em [verificacoes.md](verificacoes.md#recarga-de-23112026).
+Com só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) e a moradia dos dois anos ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). São 81 senadores em exercício: 70 titulares e 11 suplentes. O que mudou desde 23/11 está em [verificacoes.md](verificacoes.md#recarga-de-30112026).
 
 | Verificação | Resultado | Aparece no site para |
 |---|---|---|
-| Cota de 2026 | 72 idênticos e 7 explicados | 79 |
-| Cota de 2025 | 67 idênticos e 5 explicados | 72 |
-| Equipe do gabinete | 77 idênticos, 4 sem explicação | 77 |
-| Moradia de 2026 | 77 idênticos, 1 explicado, 3 pendentes | 78 |
+| Cota de 2026 | 73 idênticos e 7 explicados | 80 |
+| Cota de 2025 | 67 idênticos e 6 explicados | 73 |
+| Equipe do gabinete | 78 idênticos, 3 sem explicação | 78 |
+| Moradia de 2026 | 75 idênticos, 1 explicado, 5 pendentes | 76 |
 | Moradia de 2025 | 80 idênticos, 1 explicado (três fontes) | 81, mas só abre a página de 2025 de quem tem a verba de 2025 |
 | Endereço do gabinete | 81 idênticos | 81 |
-| Telefones | 65 idênticos, 15 explicados, 1 sem explicação | 80 |
+| Telefones | 66 idênticos e 15 explicados | 81 |
 | E-mail | 81 idênticos (2 sem e-mail nas duas fontes) | 79 |
-| Salário (folha de outubro) | 79 passam nas cinco provas; 2 sem explicação | 79 |
+| Salário (folha de novembro) | 77 passam nas cinco provas; 4 sem explicação | 77 |
 | Foto e mandato | 81 idênticos em cada um | 81 |
 
 ## O que foi provado (18/11/2026, registro histórico)
@@ -76,9 +76,9 @@ Com só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-an
 | Salário | 79 de 81 passam em cinco provas; 2 sem explicação | 79 |
 | Perfil (foto e mandato), 23/11 | 81 idênticos em cada campo | 81 |
 
-Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. Os dados totais de 18/11: 81 senadores em exercício, 154.298 despesas de 2008 a 2026, R$ 213 milhões. **Em 23/11/2026, com só 2025 e 2026: 38.237 despesas e R$ 60 milhões.**
+Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. Os dados totais de 18/11: 81 senadores em exercício, 154.298 despesas de 2008 a 2026, R$ 213 milhões. **Em 30/11/2026, com só 2025 e 2026: 38.745 despesas e R$ 61,6 milhões.**
 
-## As decisões de 18 a 23/11/2026
+## As decisões de 18 a 30/11/2026
 
 | Decisão | Em uma linha |
 |---|---|
@@ -99,6 +99,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 | [D047](decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow) | Cópias reduzidas das fotos em WebP, de 23 MB para 3,4 MB, com Pillow (23/11) |
 | [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador) | Só o ano atual e o anterior, com botão para trocar de ano no perfil (23/11) |
 | [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes) | Moradia do ano anterior com três fontes (23/11) |
+| [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado) | Comparação de dois senadores (24/11), revista em 30/11: os dois anos, volta ao perfil e linguagem simples |
 
 ## O que aprendemos
 
@@ -117,7 +118,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 
 **Telas e infraestrutura que faltam** (a ordem está em [escopo.md](escopo.md#13-ordem-de-construção)):
 
-- **Ranking e comparação entre senadores:** dependem de decidir quem entra no grupo de comparação (quem não tem despesa no ano, como Wellington Dias e Jorge Kajuru, não tem valor para comparar; D037, tudo ou nada). A "posição entre os senadores" do perfil vem junto.
+- **Ranking entre senadores** (a comparação de dois senadores já existe, D050): depende de decidir quem entra no grupo de comparação (quem não tem despesa no ano, como Jorge Kajuru em 2026, não tem valor para comparar; D037, tudo ou nada). A "posição entre os senadores" do perfil vem junto.
 - **Página "Sobre os dados":** fica para o fim do projeto. Deve repetir a frase "Verificamos se as bases do Senado concordam entre si. Não auditamos os dados" (hoje ela está na página "Verificações").
 - **Página "Verificações":** faltam o canal para reportar um erro e o registro de correções (escopo §4.5).
 - **Rotina diária (GitHub Actions):** o pipeline roda à mão. A rotina deve repetir coleta, limpeza, verificações, carga, exportação, cópias das fotos e build. Fica para o fim.
@@ -129,28 +130,29 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 
 **Decisão do mantenedor, adiada de propósito:**
 
-- **Freio de 5% da equipe:** em 23/11/2026 a equipe aparece para 77 gabinetes, com 4 sem explicação (4,9%); **um quinto caso a esconderia de todos** ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)). A defasagem entre as listas do Senado pode cruzar esse limite sem erro no nosso código. Decidido esperar a rotina diária gerar dados e só então avaliar separar as falhas por causa.
+- **Freio de 5%:** em 30/11/2026 o salário aparece para 77 senadores, com 4 sem explicação (4,9%); **um quinto caso o esconderia de todos**. A equipe aparece para 78 gabinetes, com 3 sem explicação (3,7%) ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)). A defasagem entre as listas do Senado pode cruzar esse limite sem erro no nosso código. Decidido esperar a rotina diária gerar dados e só então avaliar separar as falhas por causa.
 
 **Casos que só o Senado explica, ou que se resolvem sozinhos:**
 
-- **Equipe, 4 gabinetes:** Camilo Santana (o resumo traz 1 efetivo que a lista de servidores não tem), Esperidião Amin e Nelsinho Trad Filho (o resumo e a tela do portal trazem 1 comissionado a mais que a lista de servidores) e Wellington Dias (o exercício começou em 19/11 e a lotação ainda não foi publicada; o telefone dele também não vem).
-- **Moradia, 3 pendentes:** se resolvem quando a página mensal incluir novembro.
-- **Salário, 2 suplentes** que assumiram em outubro: se resolvem com a folha de novembro, que ainda não saiu. Auxílios e gratificação natalina existem na folha (3 e 5 senadores em outubro), mas não são guardados nem mostrados.
+- **Equipe, 3 gabinetes:** Camilo Santana (o resumo traz 1 efetivo que a lista de servidores não tem), Fabiano Contarato (2 comissionados a mais no resumo) e Marcio Bittar (1 comissionado a mais no resumo).
+- **Moradia, 5 pendentes:** se resolvem quando a página mensal incluir novembro.
+- **Salário, 4 sem explicação:** 3 com folha suplementar com valores em novembro e 1 (Jussara Lima, que entrou na lista) que o portal informa como desligado. Auxílios e gratificação natalina existem na folha, mas não são guardados nem mostrados.
 - **Equipe e salário de 2025:** ficam de fora. As provas atuais não passam para o ano anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)).
 - **Anos de 2008 a 2024:** deixaram de ser processados ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); as medições antigas ficam como registro histórico.
 
 **Pontos pequenos:**
 
-- **Prints do documento de divergências:** são de 23/11/2026 e **não se atualizam sozinhos**; se o Senado corrigir um caso, as imagens são refeitas com [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e os números do texto conferidos à mão. Esperidião Amin e Nelsinho Trad Filho ainda não têm print.
+- **Prints do documento de divergências:** são de 30/11/2026 e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão. Fabiano Contarato e Marcio Bittar não têm print.
 - **Foto:** o crédito aparece só ao passar o mouse (não em telas de toque). O piscar das fotos ao rolar não teve a causa confirmada.
-- **Navegadores:** Safari e Firefox não foram verificados no site.
+- **Navegadores e aparelhos:** Safari, Firefox e um celular de verdade não foram verificados (o celular foi simulado no navegador).
+- **Selos na lista da home:** o partido continua com fundo verde; no perfil ele ganhou a borda escura em 30/11. Falta decidir se a lista muda também.
 - **Cópias das fotos:** falta rodar o passo na rotina diária e no build de publicação.
 
 ## O banco no Neon (feito em 19/11/2026)
 
 Etapa 3 da ordem de construção, concluída: o projeto `senadados` na Neon (plano gratuito, `aws-us-east-2`, PostgreSQL 18) tem os esquemas `publico` e `interno`, os papéis `sd_carga` (escreve) e `sd_leitura` (só lê o `publico`), as migrações 001 e 002 e os dados provados de 18/11/2026. As decisões estão na [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível) e na [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar); o que foi conferido na produção (permissões, soma das despesas igual à do SQLite, 20 MB) está na D043.
 
-## Próximo passo: ranking e comparação (etapa 5)
+## Próximo passo: ranking (etapa 5)
 
 O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). A ordem:
 
@@ -159,9 +161,10 @@ O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-
 3. **Primeira página real** (**feita em 19/11/2026**): o perfil do senador, lendo o JSON do passo 1.
 4. **Home** (**feita em 20/11/2026**): abertura, "Como funciona", busca e filtros, e a lista com foto e selos. Perfil e home foram refeitos em 20/11 com textos em linguagem simples.
 5. **Foto e mandato** (**feito em 23/11/2026**, [D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)): verificação "perfil", migração 004, carga, exportador e o site (foto na lista e no perfil, mandato no cartão).
-6. **Página "Verificações"** (**feita em 23/11/2026**): a tabela de conferências, os motivos, a frase fixa e as 5 divergências com as 11 imagens refeitas em 23/11.
+6. **Página "Verificações"** (**feita em 23/11/2026**): a tabela de conferências, os motivos, a frase fixa e a seção de divergências com prints (hoje 3 casos; o documento guarda também os 2 de anos que o site deixou de usar).
 7. **Regra de dois anos e moradia de 2025** (**feitas em 23/11/2026**, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador) e [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)): o perfil ganhou o botão para trocar de ano.
-8. **Depois, em fatias:** o ranking e a comparação (antes, decidir quem entra no grupo) e, por último, "Sobre os dados".
+8. **Comparação de dois senadores** (**feita em 24/11/2026**, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): `/comparar/`, lado a lado, com busca, link da escolha, barra fixa com os dois e botão no perfil.
+9. **Depois, em fatias:** o ranking (antes, decidir quem entra no grupo) e, por último, "Sobre os dados".
 
 **A atualização diária** (etapa 7) é uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga e exportação; as URLs de `sd_carga` e `sd_leitura` viram segredos do repositório. Antes de publicar, reconfirmar os limites do Cloudflare Pages e do GitHub Actions. A API fica depois do site, e a hospedagem dela só precisa ser decidida então (a D004 escolheu a Render, com os limites lidos em 19/11/2026).
 
@@ -233,3 +236,16 @@ Três pull requests, cada um a partir da `main` do anterior:
 | #7, `feat/perfil-foto-mandato` | `feat(pipeline): verifica a foto e o mandato do senador (D045)`; `feat(web): mostra mandato e foto na lista e libera a imagem na CSP`; `feat(pipeline): reduz as fotos para o site carregar mais rápido (D047)`; `docs: registra foto, mandato, CSP, cópias das fotos e a recarga de 23/11` |
 | #8, `feat/pagina-verificacoes` | `docs: refaz as imagens de prova com a captura de 23/11/2026`; `feat(pipeline): processa só o ano atual e o anterior (D048)`; `feat(pipeline): confere a moradia do ano anterior (3 fontes, D049)`; `feat(web): página Verificações, troca de ano e moradia por ano`; `docs: registra dois anos, a moradia de 2025 e a revisão geral` |
 
+## Registro dos commits de 30/11/2026
+
+Na branch `feat/web-comparar`, depois do commit que criou a comparação:
+
+| Título do commit | O quê |
+|---|---|
+| `data(pipeline): retira o CPF dos nomes de empresa (D008)` | Limpeza, exportação e testes contra CPF no nome |
+| `feat(web): revisa a comparação de dois senadores (D050)` | Os dois anos, volta ao perfil, cor, layout no celular e linguagem |
+| `fix(web): distingue empresas de mesmo nome pelo CNPJ` | Linhas identificadas pelo CNPJ no perfil e na comparação |
+| `feat(web): leva os retratos da home ao perfil` | Fotos clicáveis e o mesmo sorteio ao voltar |
+| `fix(web): ajusta o perfil e o toque no celular` | Troca de ano sem pular, cartão que cabe na tela e sem efeito de toque |
+| `docs: refaz as imagens de prova com a captura de 30/11/2026` | Prints novos e os números dos casos |
+| `docs: registra a recarga de 30/11 e atualiza o que ficou para trás` | Dados de 30/11, README e documentos revistos |
