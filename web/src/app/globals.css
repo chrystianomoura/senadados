@@ -204,7 +204,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
   .como { grid-template-columns: 1fr; }
   .busca { grid-template-columns: 1fr 1fr; }
   .campo.grande { grid-column: 1 / -1; }
-  .limpar { grid-column: 1 / -1; justify-self: start; padding-top: 0; }
+  .limpar { grid-column: 1 / -1; justify-self: center; padding-top: 0; }
 }
 @media (max-width: 480px) { .busca { grid-template-columns: 1fr; } }
 
@@ -279,7 +279,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .verif summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 .motivos { padding-left: 1.2rem; }
 .nota-verif { color: var(--muted); font-size: .95rem; }
-.caso { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 20px 22px; margin: 18px 0; }
+.caso { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 20px 22px; margin: 18px 0; overflow-wrap: anywhere; /* os endereços do Senado são longos e estouravam a tela no celular */ }
 .caso .onde { color: var(--muted); }
 .caso .no-site { background: var(--limesoft); border-radius: 10px; padding: 8px 12px; color: var(--ink); }
 .prova { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0 14px; }
