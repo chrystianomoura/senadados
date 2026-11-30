@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AbreCartao } from "./AbreCartao";
 import { FotoSenador } from "./FotoSenador";
 import { Barras, GraficoMensal, Linha, Origem, Pergunta } from "./perguntas";
+import { TrocarAno } from "./TrocarAno";
 import {
   dataBr, mandatoTexto, mesAno, nomeEstado, nomeMes, nomePartido, periodo, periodoAno, reais, reaisMil, telefone,
   tituloNome, usoCurto, usoTexto, distinguirPorCnpj,
@@ -129,7 +130,7 @@ export function PerfilPagina({
           <div className="quem">
             <h1>{nome}</h1>
             <div className="tags">
-              <span className="tag fill">{nomePartido(perfil.partido)}</span>
+              <span className="tag">{nomePartido(perfil.partido)}</span>
               <span className="tag">
                 {perfil.uf} · {nomeEstado(perfil.uf)}
               </span>
@@ -179,9 +180,7 @@ export function PerfilPagina({
                 {anos
                   .filter((a) => a !== ano)
                   .map((a) => (
-                    <Link key={a} href={enderecoDoAno(perfil.slug, a, padrao)} className="ver-ano">
-                      Ver os dados de {a} →
-                    </Link>
+                    <TrocarAno key={a} href={enderecoDoAno(perfil.slug, a, padrao)} ano={a} />
                   ))}
                 {/* No ano que não é o padrão, a comparação já abre no ano que a pessoa está vendo. O `de=perfil`
                     faz a comparação oferecer o caminho de volta. */}
