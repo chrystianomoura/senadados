@@ -45,7 +45,7 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 ## 4. Telas do MVP
 
 ### 4.1 Início
-- **Abertura:** o nome "senadados", uma frase sobre o que são os dados ("O que o Senado publica sobre cada senador, de forma simples"), seis pílulas que espelham as guias do perfil e um mosaico de 12 retratos oficiais sorteados a cada visita. Feita em 20/11/2026.
+- **Abertura:** o nome "senadados", uma frase sobre o que são os dados ("O que o Senado publica sobre cada senador, de forma simples"), seis pílulas que espelham as guias do perfil e um mosaico de 12 retratos oficiais sorteados a cada visita (quem volta de um perfil vê os mesmos), cada um com link para o perfil do senador. Feita em 20/11/2026; os links são de 30/11/2026.
 - **Como funciona:** três cartões (dados oficiais, só o comprovado, sem julgamento).
 - **Busca** por nome (homem ou mulher, sem exigir acento), com filtro por estado e partido, e o selo "N senadores em exercício".
 - **Ainda não existem:** destaques que comparam senadores (seguem o "tudo ou nada" da D037) e os links para "Sobre os dados" e "Verificações", que dependem de as páginas existirem.
