@@ -97,6 +97,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** os dados mudam uma vez por dia; páginas prontas são rápidas e baratas. O Cloudflare Pages tem plano gratuito sem restrição a uso não comercial.
 - **Descartado:** Streamlit (limita endereço por senador e design) e Vercel (plano gratuito só para uso pessoal e não comercial).
 - **Status:** aceita.
+- **Atualização (30/11/2026), antes de publicar:** a documentação oficial passou a recomendar os **Workers** (arquivos estáticos) para sites novos. O mantenedor **manteve o Pages**. **Por quê:** o endereço do Pages leva o nome do projeto (`<nome>.pages.dev`), enquanto o dos Workers levaria também o nome da conta, que é de outra marca; e não foi encontrada data para o fim do Pages. Limites do plano gratuito lidos nesse dia nas páginas oficiais: 20.000 arquivos por site, 25 MiB por arquivo, 100 regras no `_headers`, 500 builds por mês, e visitas a páginas prontas gratuitas e sem limite. Em 30/11, o site gerado tinha 995 arquivos, o maior com menos de 0,3 MiB. **Descartado:** Workers com arquivos estáticos (também gratuito; fica como caminho de migração se o Pages for descontinuado).
 
 ## D004: FastAPI no Render, e o site não depende dela
 
