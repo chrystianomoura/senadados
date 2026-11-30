@@ -2,225 +2,201 @@
 
 > Os valores que o Senado publica sobre os senadores em exercício, explicados para qualquer pessoa.
 
-**Status (23/11/2026):** escopo e protótipo da página fechados, fontes conferidas; **a coleta, a limpeza e as verificações da cota, da equipe, da moradia, do contato, do salário e do perfil (foto e mandato) existem**, e **o banco na Neon já tem os dados provados** (carga de 23/11/2026). **O site já tem a home e o perfil do senador, com a foto oficial.** Ainda faltam as outras telas do site, a atualização diária automática e a API (nessa ordem, [D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Este documento descreve o que o projeto **vai ser** e **vai mudar** conforme aprendermos mais. Cada mudança relevante é registrada com o motivo (veja [Como este projeto é documentado](#como-este-projeto-é-documentado)).
+O Senado Federal publica quanto cada senador usa da verba do mandato e quem recebe esse dinheiro, mas em planilhas enormes, com nomes de colunas técnicos. O **Senadados** pega esses dados oficiais, confere, organiza e mostra em páginas que dá para entender sem saber o que é uma planilha.
 
----
+Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não julga se algo está dentro ou fora da lei, e **só mostra o que se comprova** nos dados do próprio Senado.
 
-## O que é o Senadados?
+## Em que pé está (30/11/2026)
 
-O Senado Federal publica, na internet, quanto cada senador gasta e quem recebe esse dinheiro. Só que esses dados chegam como planilhas enormes, com milhares de linhas, nomes de colunas técnicos e valores misturados. Na prática, quase ninguém consegue ler.
-
-O **Senadados** pega esses dados oficiais, limpa, organiza e mostra de um jeito que qualquer cidadão entende, sem precisar saber o que é um CSV, uma API ou uma planilha.
-
-Pense assim: o Senado entrega uma pilha de notas fiscais. O Senadados arruma essa pilha, soma os valores e conta a história em poucos gráficos e frases.
-
-O projeto faz **duas coisas**: **mostrar os valores** e **ajudar a interpretá-los** (o que é cada número, de onde vem, como se compara). **Não julga se algo está dentro ou fora da lei.** Quem quiser investigar isso pesquisa por conta própria, e o site indica onde começar.
-
-E só aparece o que **se comprova**: se uma informação não tem prova nos dados do Senado, ou duas bases do Senado discordam sem explicação, ela não é mostrada.
-
-## Para que serve?
-
-Para responder, em segundos, perguntas simples sobre cada senador:
-
-| Pergunta | O que o site mostra |
+| Pronto | Ainda falta |
 |---|---|
-| **Quem é?** | Foto, partido, estado, mandato |
-| **Quanto ganha?** | A remuneração, quando a ligação com o senador é comprovada |
-| **Quanto usou da verba (a cota)?** | O total por mês e por categoria, no ano atual e no anterior (um botão troca de ano), e a posição entre os outros senadores (numa fatia futura) |
-| **Para onde vai o dinheiro?** | Os fornecedores que mais recebem, no ano atual e no anterior |
-| **Quem trabalha com ele?** | Quantas pessoas há no gabinete (só o número, sem estimativa de custo) |
-| **Como falar com ele?** | O endereço do gabinete, o telefone e o e-mail oficiais, para quem os tem |
-| **Tem benefício de moradia?** | Imóvel funcional e auxílio-moradia, mês a mês, no ano atual e no anterior |
-| **O que faz no mandato?** | Votações, projetos e comissões (numa versão futura) |
-| **Qual foi o mês de maior valor?** | O mês de maior uso da verba, destacado no gráfico mês a mês (só o fato, sem julgamento) |
+| Coleta, limpeza e verificação dos dados | Ranking entre os senadores |
+| Banco de dados na nuvem (Neon), com os dados de 30/11 | Página "Sobre os dados" |
+| Site: início, perfil de cada senador, comparação de dois senadores e página "Verificações" | Publicação do site |
+| | Atualização diária automática (hoje é feita à mão) e a API |
 
-## Qual é o objetivo?
+O site **ainda não está publicado**. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
 
-1. **Transparência que se entende.** Dado aberto que ninguém consegue ler não ajuda ninguém. O objetivo é fazer o dado ser compreendido, não só publicado.
-2. **Mostrar o que importa, sem ruído.** Poucos números em destaque, comparações claras, detalhes só para quem quiser clicar.
-3. **Funcionar para qualquer pessoa**, inclusive no celular, sem cadastro e sem custo.
-4. **Ser um projeto de portfólio bem feito**, onde cada decisão técnica tem um motivo escrito e verificável.
+## Por onde começar
+
+| Você quer | Leia |
+|---|---|
+| Saber o que o site mostra, tela por tela | [docs/escopo.md](docs/escopo.md) |
+| Saber o que já foi feito e o que vem depois | [docs/andamento.md](docs/andamento.md) |
+| Conferir os números | [docs/verificacoes.md](docs/verificacoes.md) |
+| Ver onde os dados do Senado não batem, com prints | [docs/divergencias-nos-dados-do-senado.md](docs/divergencias-nos-dados-do-senado.md) |
+| Entender por que cada coisa foi decidida | [docs/decisoes.md](docs/decisoes.md) |
+| Rodar o projeto | [Como rodar](#como-rodar) |
+
+A lista de todos os documentos está em [docs/README.md](docs/README.md).
+
+## O que o site responde
+
+| Pergunta | O que ele mostra |
+|---|---|
+| **Quem é?** | Foto, partido, estado e mandato |
+| **Quanto ganha?** | O salário do último mês da folha, quando a ligação com o senador é comprovada |
+| **Quanto usou da verba (a cota)?** | O total, mês a mês, no ano atual e no anterior |
+| **Em que usou a verba?** | O total por tipo de despesa |
+| **Quem vendeu ou prestou serviço?** | As empresas que mais receberam; pagamentos a pessoas aparecem somados, sem nomes |
+| **Quantas pessoas trabalham no gabinete?** | Só o número, sem nomes e sem estimativa de custo |
+| **Como falar com o gabinete?** | Endereço, telefone e e-mail oficiais |
+| **Usa moradia do Senado?** | Imóvel funcional e auxílio-moradia, mês a mês |
+| **Como dois senadores se comparam?** | Os mesmos dados lado a lado, sem dizer quem é melhor ou pior |
+
+*A verba* é a **Cota para o Exercício da Atividade Parlamentar dos Senadores** (CEAPS): o dinheiro que o Senado devolve ao senador por gastos do mandato. Não é salário. A posição de cada senador entre os outros e a atuação parlamentar (votações, projetos e comissões) ficam para depois.
 
 ## O que o Senadados **não** é
 
-- **Não é um acusador nem um intérprete da lei.** O sistema aponta o que é *incomum*, não o que é *irregular*. Um valor alto pode ser legítimo. Nada aqui afirma que alguém fez algo errado, nem que algo está dentro ou fora da lei.
-- **Não é uma fonte oficial.** É uma leitura independente de dados oficiais. Cada informação mostra de onde veio e quando foi atualizada.
-- **Não é uma auditoria do Senado.** Verificamos se as bases do Senado **concordam entre si** e mostramos o resultado, mas não conferimos se os dados do Senado estão certos.
-- **Não mostra tudo o que o Senado paga.** Mostra o que o Senado publica em dados abertos, e diz o que está dentro e o que está fora de cada número.
-- **Não faz estimativas.** Nada é calculado por inferência que não se possa provar.
-- **Não expõe pessoas comuns.** A equipe do gabinete aparece só em número de pessoas. Nomes de assessores não são exibidos.
+- **Não é um acusador nem um intérprete da lei.** Um valor alto pode ser legítimo. Nada aqui afirma que alguém fez algo errado.
+- **Não é uma fonte oficial.** É uma leitura independente de dados oficiais, com a fonte e a data de cada informação.
+- **Não é uma auditoria.** Verificamos se as bases do Senado **concordam entre si**, e não se os dados do Senado estão certos.
+- **Não mostra tudo o que o Senado paga.** Mostra o que o Senado publica em dados abertos, e diz o que cada número cobre.
+- **Não faz estimativas.**
+- **Não expõe pessoas comuns.** Nomes de assessores e CPF não aparecem.
 
 ## Quem aparece no site
 
-Só os **senadores em exercício**, conforme a lista oficial do Senado (em 23/11/2026, 81: 71 titulares e 10 suplentes). Quem deixa o mandato sai do site, e quem assume entra sozinho. Nenhum total ou comparação é apresentado como "do Senado": sempre diz "entre os senadores em exercício".
+Só os **senadores em exercício**, conforme a lista oficial do Senado. Quem deixa o mandato sai do site, e quem assume entra. Nenhum total ou comparação é apresentado como "do Senado".
 
 ## Só o comprovado (a prova real)
 
 Todo número tem origem oficial, uma consulta que o reproduz e uma data. Quando o Senado publica o mesmo número em dois lugares, os dois precisam bater:
 
-- **Idêntico:** o número aparece.
-- **Diferente, mas explicado:** aparece com a explicação.
-- **Diferente e sem explicação:** não aparece.
-- **Só uma fonte:** aparece, e a página explica de onde vem em palavras simples.
-- **Tudo ou nada, para o que compara senadores:** uma informação que compara senadores (ranking, posição) só aparece se todos a tiverem e os dados baterem para todos. Se um só falhar, ninguém a recebe. **Dados descritivos de cada senador** (contato, equipe do gabinete) aparecem para quem foi provado; se falharem em mais de 5% dos senadores, o problema é provavelmente nosso ou da API, e ele some para todos.
-- **Sem selos na tela:** o que não se comprova simplesmente não é mostrado. A lista do que está pendente fica na página de verificações.
-
-O primeiro teste: a cota de 2026, das despesas detalhadas contra o resumo do Senado. **em 2026, 73 de 80 senadores com valores batem no centavo**, e os outros 7 diferem só por linhas sem categoria que o resumo não conta. Em 18/11/2026, de 2010 a 2026 todos os anos bateram e 2008 e 2009 não; desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e os anos antigos ficam só como registro histórico. Os resultados ficam na página pública de verificações.
-
----
-
-## De onde vêm os dados?
-
-Todos vêm do **próprio Senado Federal**, são públicos e **não exigem login nem chave de acesso**. Conferi isso em 11/11/2026.
-
-| Fonte | O que traz |
+| Resultado da conferência | O que acontece |
 |---|---|
-| Arquivos de despesas da cota (CEAPS), do ano atual e do anterior (o Senado publica de 2008 em diante) | Cada nota fiscal reembolsada: senador, categoria, fornecedor, valor, data |
-| API de dados abertos administrativos do Senado | Despesas, perfil dos senadores, resumo de recursos por senador, equipe dos gabinetes, escritórios de apoio, moradia, folha de pagamento |
-| Página de transparência de cada senador | Os mesmos valores por ano (2023 a 2026) e o uso de moradia mês a mês, usados para conferir |
-| API de dados abertos legislativos do Senado | Foto, nome completo, partido, votações, projetos, comissões |
+| **Idêntico** | O número aparece |
+| **Diferente, mas explicado** | Aparece, com a explicação |
+| **Diferente e sem explicação** | Não aparece |
+| **Só existe em um lugar** e passou nas checagens | Aparece, e a página diz de onde vem |
 
-**Limitações conhecidas**
-- Os dados de 2026 estão incompletos, porque o ano ainda está em andamento.
-- Os arquivos têm sujeira (formatos de número misturados, datas fora do ano, valores negativos que parecem estornos). Parte do trabalho do projeto é tratar isso.
-- O Senado pode corrigir dados antigos. Rodar o projeto hoje e daqui a seis meses pode dar valores ligeiramente diferentes.
-- Os anos antigos têm menos informação: em **2008 nenhuma despesa traz o CNPJ/CPF do fornecedor nem a data da nota**. De 2009 em diante o fornecedor existe. A descrição da despesa também falha: está vazia até 2010 e vem preenchida em só cerca de 35 a 40% dos registros recentes.
-- O Senado deixa de fora do resumo algumas linhas de despesa sem categoria (59 linhas em 2026, R$ 162.260,84, entre os senadores em exercício). O site as mostra como "Sem categoria", com a explicação.
-- Os termos de uso exigem, no máximo, **citar a fonte**; a licença não tem nome. Detalhes em [docs/fontes-de-dados.md](docs/fontes-de-dados.md).
-- A página de navegação dos dados abertos do Senado exigiu login quando testei, mas os arquivos e as APIs em si baixaram sem nenhuma autenticação.
+- Uma informação que **compara** senadores (ranking, posição) só aparece se todos a tiverem e os dados baterem para todos.
+- Uma informação **de cada senador** (contato, equipe) aparece para quem foi provado. Se falhar em mais de 5% deles, some para todos, porque o problema provavelmente é nosso ou do serviço do Senado.
+- O que não se comprova **não é mostrado**, sem selos na tela. A página "Verificações" diz quantos casos ficaram de fora.
 
----
+Exemplo, em 30/11/2026: na verba de 2026, 73 senadores com valores batem no centavo, e os outros 7 diferem só por despesas sem categoria, que o resumo do Senado não conta.
 
-## Como funciona (visão simples)
+## Como rodar
+
+Precisa do [uv](https://docs.astral.sh/uv/) (Python 3.12 ou mais novo) e, para o site, do Node 22.12 ou mais novo.
+
+**1. Dados: coleta e verificações.** Não pede conta nem chave. De dentro de `pipeline/`:
+
+```bash
+uv sync
+```
+
+```bash
+uv run python -m senadados_pipeline.coleta --sobrescrever
+```
+
+Depois vêm a limpeza e as verificações, nesta ordem e no mesmo dia: [pipeline/README.md](pipeline/README.md#rodar-tudo-na-ordem).
+
+**2. Testes:**
+
+```bash
+uv run pytest
+```
+
+**3. Site.** O site lê arquivos gerados a partir do banco na nuvem. Para rodá-lo é preciso ter o seu próprio banco no Neon e um arquivo `.env` com as conexões ([como configurar](pipeline/README.md#o-que-as-migrações-e-a-carga-fazem)). Com os arquivos gerados, siga [web/README.md](web/README.md).
+
+Sem rodar nada, dá para ver o protótipo da página abrindo `design/perfil-do-senador.html` no navegador.
+
+## De onde vêm os dados
+
+Todos vêm do **próprio Senado Federal**, são públicos e **não exigem login nem chave de acesso**.
+
+| Fonte | O que o projeto usa |
+|---|---|
+| API de dados abertos administrativos | Despesas da cota, lista de senadores, resumo por senador, equipe, moradia e folha de pagamento |
+| Arquivos de despesas da cota | Conferência e imagens de prova (o Senado publica de 2008 em diante; o site usa o ano atual e o anterior) |
+| API de dados abertos legislativos | Foto e mandato |
+| Página de transparência de cada senador | Conferência, contato do gabinete e moradia mês a mês |
+
+**Limitações**
+
+- O ano atual está incompleto, e o Senado pode corrigir dados antigos: rodar hoje e daqui a meses pode dar valores diferentes.
+- Os arquivos têm sujeira (formatos de número misturados, datas impossíveis, valores negativos). Tratar isso é parte do projeto.
+- O resumo do Senado deixa de fora despesas sem categoria. O site as mostra como "Sem categoria".
+- Os termos de uso pedem, no máximo, **citar a fonte**; a licença não tem nome.
+
+O que foi medido em cada fonte está em [docs/fontes-de-dados.md](docs/fontes-de-dados.md).
+
+## Como funciona
 
 ```
   Senado publica os dados
           │
           ▼
-  1. COLETAR   → baixa os dados oficiais todos os dias
-          │
+  1. COLETAR    baixa os dados oficiais
           ▼
-  2. LIMPAR    → arruma formatos, junta anos, corrige erros
-          │
+  2. LIMPAR     arruma formatos e valida
           ▼
-  3. GUARDAR   → grava num banco de dados organizado
-          │
-          ├──► 4. DESTACAR → marca o mês de maior valor
-          │
+  3. VERIFICAR  compara as bases do Senado entre si
           ▼
-  5. SERVIR    → uma API entrega os dados a quem pedir
-          │
+  4. GUARDAR    leva só o que foi provado para o banco
           ▼
-  6. MOSTRAR   → o site apresenta tudo de forma visual
+  5. EXPORTAR   gera os arquivos que o site lê
+          ▼
+  6. MOSTRAR    o site apresenta tudo em páginas prontas
+
+  (a construir: rodar tudo sozinho, todo dia, e uma API aberta)
 ```
 
----
+## Por que cada tecnologia
 
-## Por que cada tecnologia foi escolhida?
+A regra: **nada entra "porque é moderno"**, e o custo precisa ser **zero**, porque o projeto não tem orçamento.
 
-A regra do projeto: **nenhuma tecnologia entra "porque é moderna"**. Cada uma resolve um problema concreto, e o custo precisa ser **zero**, porque o projeto não tem orçamento.
+| Tecnologia | Para quê | Por quê |
+|---|---|---|
+| **Python** | Coletar, limpar, verificar e, depois, a API | Uma linguagem só para tudo. Os arquivos são pequenos, e a lentidão do Python não pesa |
+| **httpx** | Baixar os dados | Cliente simples para falar com os serviços do Senado |
+| **Pandas** | Limpar os dados | Arruma milhares de linhas com poucas instruções |
+| **Pandera** | Validar os dados | Se o Senado mudar uma coluna, o projeto avisa em vez de gravar dado errado |
+| **SQLite** | Dados limpos, no computador | As despesas linha a linha não precisam ir para a nuvem ([D034](docs/decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) |
+| **PostgreSQL no Neon** | Banco com os dados provados e agregados | Plano gratuito que para de gravar no limite, em vez de cobrar ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
+| **psycopg** | Ligar o Python ao banco | Basta para migrações e carga ([D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) |
+| **Pillow** | Cópias menores das fotos | As fotos oficiais são pesadas para o celular ([D047](docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) |
+| **Next.js com TypeScript** | O site | Um endereço por senador, rápido e bom no celular ([D046](docs/decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)) |
+| **Cloudflare Pages** (ainda não publicado) | Hospedar o site | Páginas prontas, plano gratuito sem a restrição de uso não comercial da Vercel |
+| **FastAPI** (a construir) | A API | Gera sozinha a documentação. O site não depende dela, porque o plano gratuito de hospedagem dorme quando fica parado |
+| **GitHub Actions** (a construir) | Atualização diária | Gratuito para repositórios públicos |
+| **pytest, ruff, uv e Vitest** | Testes e qualidade | Uma correção não quebra outra coisa sem aviso |
 
-### Python: para coletar, limpar e analisar
-**Em uma frase:** é a ferramenta mais usada do mundo para trabalhar com dados.
-**Por quê:** a mesma linguagem faz tudo (baixar, limpar, analisar, criar a API), então o projeto inteiro fica em um só lugar. Os arquivos do Senado são pequenos (algumas dezenas de MB), então a velocidade de execução, ponto fraco do Python, não atrapalha.
-**Descartado:** Excel e Power BI (não mostram código nem decisões), R (bom em estatística, mas fraco para criar a API) e JavaScript para dados (ecossistema de análise bem menor).
+**Descartado:** Excel e Power BI (não mostram código nem decisões), R (fraco para criar a API), JavaScript para tratar os dados (ecossistema menor), ORM e Alembic (complexidade sem ganho para poucas migrações) e Streamlit (limita o endereço por senador, o uso no celular e o visual).
 
-### Pandas: para limpar os dados
-**Em uma frase:** é uma "planilha superpoderosa" dentro do código.
-**Por quê:** os dados chegam bagunçados, e o Pandas arruma milhares de linhas com poucas instruções.
+**De fora, de propósito:** Spark, Airflow, Kafka, Kubernetes, Redis, contas de usuário e vários bancos de dados. Para o tamanho destes dados, cada um traria complexidade sem benefício.
 
-### Pandera: para validar os dados
-**Em uma frase:** é um fiscal que confere os dados antes de guardar.
-**Por quê:** se o Senado mudar o nome de uma coluna, o projeto avisa na hora em vez de gravar dados errados sem ninguém perceber.
+**Adiado:** um modelo que apontaria valores fora do padrão de cada senador (scikit-learn). Hoje o site só destaca o mês de maior uso, um fato que qualquer pessoa confere no gráfico ([D030](docs/decisoes.md#d030-destaque-do-maior-mês-no-lugar-do-alerta-fora-do-padrão)).
 
-### PostgreSQL no Neon: o banco de dados
-**Em uma frase:** é o arquivo organizado onde os dados limpos ficam guardados.
-**Por quê:** o Neon oferece um plano gratuito, e o PostgreSQL é um banco sério usado em empresas. O plano gratuito não cobra por excesso: se o limite estourar, ele para de gravar em vez de gerar fatura. Para um projeto sem orçamento, isso protege.
-**Descartado:** SQLite como banco da API (mais simples, mas guardaria o dado num arquivo que só atualiza a cada nova publicação do site). O pipeline limpa e prova os dados num SQLite local ([D034](docs/decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) e carrega no Neon só os dados **agregados e provados**, em dois esquemas: um público, que a API lê, e um interno, com o detalhe das verificações ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)). As despesas linha a linha ficam só no SQLite local.
-
-### psycopg: a ligação com o banco
-**Em uma frase:** é o driver que conversa com o PostgreSQL a partir do Python.
-**Por quê:** as migrações e a carga precisam falar com o Neon, e este foi o único acréscimo de tecnologia do banco.
-**Descartado:** ORM e Alembic (complexidade sem ganho para duas migrações) e asyncpg (não há necessidade de assincronia). Motivos em [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar).
-
-### FastAPI: a API
-**Em uma frase:** é o "balcão de atendimento" dos dados.
-**Por quê:** qualquer programa, inclusive o site, pede um dado (por exemplo, "gastos do senador X em 2024") e recebe a resposta organizada. A FastAPI gera de graça uma página de documentação que explica cada pedido possível.
-**Observação:** o plano gratuito de hospedagem dorme quando fica parado, então a primeira chamada pode levar até um minuto. Por isso o site **não depende** dela.
-
-### scikit-learn (modelo de anomalias): adiado
-**Status:** fora do MVP ([decisão D030](docs/decisoes.md#d030-destaque-do-maior-mês-no-lugar-do-alerta-fora-do-padrão)).
-**Em uma frase:** um modelo de computador que aprende o que é "normal" para cada senador e destaca o que foge disso.
-**Por que adiado:** o alerta do MVP é só o **destaque do maior mês**, um fato que qualquer pessoa confere no gráfico, sem limite escolhido por nós e sem palavra que sugira culpa. O modelo precisaria de validação antes de ser usado, e só voltaria na versão 2, se ainda fizer sentido.
-
-### Next.js (React) com TypeScript: o site
-**Em uma frase:** é o que o cidadão vê e usa.
-**Por quê:**
-- Cada senador tem **seu próprio endereço** (por exemplo, `/senador/nome`), que dá para compartilhar.
-- O site carrega rápido e funciona bem no celular, onde a maioria das pessoas vai acessar.
-- Permite um design pensado para quem não é técnico.
-- As fontes são hospedadas no próprio site, e não carregadas de terceiros ([D046](docs/decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)).
-**Descartado:** Streamlit. É mais rápido de montar, mas limita justamente o que o projeto quer garantir: endereço por senador, boa experiência no celular e visual cuidadoso.
-
-### Site gerado antecipadamente, hospedado no Cloudflare Pages
-**Em uma frase:** as páginas ficam prontas antes da visita, e não são montadas na hora.
-**Por quê:** os dados do Senado mudam uma vez por dia, então não faz sentido recalcular tudo a cada visitante. Páginas prontas são rápidas e baratas de servir. O Cloudflare Pages tem plano gratuito e não restringe a "uso não comercial", como acontece com a Vercel.
-
-### GitHub Actions: a atualização automática
-**Em uma frase:** é um robô que roda o processo todo dia sozinho.
-**Por quê:** gratuito para repositórios públicos, e mantém os dados atualizados sem ninguém precisar lembrar.
-
-### pytest, ruff e uv: a qualidade do código
-**Em uma frase:** testes automáticos, formatação padronizada e instalação rápida de dependências.
-**Por quê:** garantem que uma correção não quebre outra coisa e que o código tenha o mesmo estilo do começo ao fim.
-
-### O que ficou de fora de propósito
-Spark, Airflow, Kafka, Kubernetes, Redis, contas de usuário e vários bancos de dados. Para o tamanho destes dados, cada um traria complexidade sem trazer benefício. Se um dia o volume justificar, a decisão será registrada com o motivo.
-
-> **Aviso honesto sobre custos:** os limites dos planos gratuitos foram pesquisados em 11/11/2026, em sua maior parte em fontes secundárias. Eles mudam sem aviso e precisam ser reconfirmados nas páginas oficiais antes da publicação.
-
----
+> **Sobre custos:** os limites do Neon foram reconfirmados na página oficial em 19/11/2026. Os dos outros planos gratuitos vêm em sua maior parte de fontes secundárias, mudam sem aviso e precisam ser reconfirmados antes de publicar.
 
 ## Como este projeto é documentado
 
 O diferencial do Senadados é a **coerência documental do início ao fim**:
 
-- **Toda decisão tem um porquê escrito.** Escolha de tecnologia, regra de limpeza, critério de qualidade: nada entra sem justificativa.
-- **A documentação muda junto com o código.** Se o código muda e o texto não, o trabalho não está terminado.
-- **Dúvidas e limitações ficam visíveis.** O que não foi verificado é dito como "não verificado", não escondido.
-- **Cada dado mostrado indica a fonte e a data**, e só se mostra o que passou na prova real.
-- **Nenhum julgamento jurídico.** O projeto descreve valores, não interpreta leis.
-- **O histórico é padronizado.** As mensagens de commit seguem sempre o mesmo formato, descrito em [AGENTS.md](AGENTS.md), para o histórico poder ser lido como um diário do projeto.
+- **Toda decisão tem um porquê escrito.**
+- **A documentação muda junto com o código.**
+- **O que não foi verificado é dito como "não verificado".**
+- **Cada dado mostrado indica a fonte e a data.**
+- **Nenhum julgamento jurídico.**
+- **O histórico é padronizado:** os commits seguem o formato do [AGENTS.md](AGENTS.md), para serem lidos como um diário.
 
-Documentos (índice completo em [docs/README.md](docs/README.md)):
+## Roteiro
 
-- [docs/escopo.md](docs/escopo.md): telas, versões, regras de exibição e ordem de construção.
-- [docs/decisoes.md](docs/decisoes.md): cada decisão do projeto com o seu motivo.
-- [docs/fontes-de-dados.md](docs/fontes-de-dados.md): o que cada fonte entrega, a qualidade e os termos de uso.
-- [docs/verificacoes.md](docs/verificacoes.md): resultado de cada conferência entre bases do Senado.
-- [design/](design/): protótipo da página do senador e identidade visual (abra os `.html` no navegador).
-
----
-
-## Roadmap
-
-| Versão | O que entra |
+| Etapa | O que entra |
 |---|---|
-| **Primeiros passos** (feito) | Baixar os dados, medir o tamanho real, conferir colunas, formatos e a prova real; definir escopo e protótipo |
-| **Pipeline e prova real** (feito em 18/11/2026) | Coleta, limpeza e cinco verificações automáticas (cota, equipe, moradia, contato e salário). Resumo em [docs/andamento.md](docs/andamento.md) |
-| **Banco na nuvem** (feito em 19/11/2026) | Esquemas público e interno, papéis de menor privilégio, migrações e carga repetível dos dados provados no Neon ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) |
-| **MVP (versão 1)** | Perfil do senador, verba por categoria e mês, principais fornecedores (no ano atual e no anterior), número de pessoas na equipe, moradia mês a mês, salário (quando comprovado), ranking e comparação entre os senadores em exercício, destaque do maior mês e a página de verificações |
-| **Versão 2** | Atuação parlamentar (votações, projetos, comissões) e, se fizer sentido, um modelo de anomalias. O histórico desde 2008 saiu do plano em 23/11/2026: o Senadados processa só o ano atual e o anterior ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
-| **Versão 3 (talvez)** | Dados de outras fontes públicas, como o TSE. Aumenta muito o escopo e a responsabilidade |
+| **Fundação** (feito) | Medir os dados, definir escopo e protótipo |
+| **Pipeline e prova real** (feito) | Coleta, limpeza e verificações automáticas |
+| **Banco na nuvem** (feito) | Dados provados no Neon, com permissões mínimas |
+| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês e "Verificações". Falta: ranking, "Sobre os dados", publicação, atualização diária e API |
+| **Versão 2** | Atuação parlamentar e, se fizer sentido, o modelo de anomalias |
+| **Versão 3** (talvez) | Outras fontes públicas, como o TSE |
 
-Este roadmap é uma intenção, não uma promessa, e será revisado conforme os dados reais mostrarem o que é possível.
-
-## Como rodar
-
-Hoje existem a coleta, a limpeza, as verificações da cota, da equipe, da moradia, do contato e do salário, e as migrações e a carga para o banco na nuvem. Instruções em [pipeline/README.md](pipeline/README.md). O site está em [web/README.md](web/README.md). Para ver o protótipo da página, abra `design/perfil-do-senador.html` no navegador.
+É uma intenção, não uma promessa.
 
 ## Licença e citação dos dados
 
-**Dados:** pertencem ao Senado Federal, que os disponibiliza para livre uso exigindo, no máximo, a citação da fonte. O Senadados cita a fonte e a data de atualização em cada página.
+**Dados:** pertencem ao Senado Federal, que permite o uso livre exigindo, no máximo, a citação da fonte. O Senadados cita a fonte e a data em cada informação.
 
 **Código:** licença ainda não escolhida. A escolha será registrada em [docs/decisoes.md](docs/decisoes.md).

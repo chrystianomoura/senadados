@@ -2,7 +2,7 @@
 
 Quais arquivos JSON o site lê e o que cada um traz. É o elo entre o banco e as telas: o pipeline **gera** esses arquivos a partir do esquema `publico` do Neon, e o site só os **lê**. Decisão em [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público).
 
-**Status:** **versão 2** (23/11/2026), **implementada pelo exportador** (`python -m senadados_pipeline.exportar`) e em uso pelo site, com os dados reais da produção. A versão 1 (19/11/2026) definiu o perfil; a 2 acrescentou a foto e o mandato (`quem_e`) e passou a moradia para `anos` ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). Mudança que quebra o site sobe a `versao_contrato`.
+**Status:** **versão 2** (de 23/11/2026; conferida em 30/11/2026), **implementada pelo exportador** (`python -m senadados_pipeline.exportar`) e em uso pelo site, com os dados reais da produção. A versão 1 (19/11/2026) definiu o perfil; a 2 acrescentou a foto e o mandato (`quem_e`) e passou a moradia para `anos` ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). Mudança que quebra o site sobe a `versao_contrato`.
 
 ## Regras gerais
 
@@ -31,7 +31,7 @@ Quais arquivos JSON o site lê e o que cada um traz. É o elo entre o banco e as
 | `versao_contrato` | Número inteiro, começa em 1 (**2** desde 23/11/2026: `moradia` passou a ter `anos`) | O código do exportador |
 | `data_referencia` | Dia da coleta, `AAAA-MM-DD` | `publico.metadados` |
 | `carregado_em` | Quando a carga foi feita | `publico.metadados` |
-| `anos` | Intervalo coletado, por exemplo `2008-2026` | `publico.metadados` |
+| `anos` | Intervalo coletado, por exemplo `2025-2026` | `publico.metadados` |
 | `senadores` | Quantos senadores em exercício | `publico.metadados` |
 | `fonte` | Texto fixo: "Senado Federal, dados abertos" | O código do exportador ([D009](decisoes.md#d009-citação-da-fonte-em-toda-página)) |
 
@@ -123,6 +123,6 @@ Falha fechada: se qualquer conferência quebrar, **nenhum arquivo é gravado**.
 
 ## O que ainda não está neste contrato
 
-- **Posição entre os senadores, ranking e comparação:** comparam senadores, então seguem o "tudo ou nada" da [D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança). Falta definir quem entra no grupo (um senador, sem despesa em 2026, não tem valor para comparar). Ficam para uma fatia própria.
+- **Posição entre os senadores e ranking:** comparam todos os senadores, então seguem o "tudo ou nada" da [D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança). Falta definir quem entra no grupo (um senador sem despesa no ano não tem valor para comparar). Ficam para uma fatia própria. A **comparação de dois senadores** ([D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) já existe e não pede campo novo: usa os arquivos de perfil.
 - **Como o Next.js lê os arquivos:** definido na implementação do site. O exportador grava por padrão em `web/dados/`, que o git ignora, e troca a pasta inteira a cada execução (o arquivo de quem saiu da lista não fica para trás, [D026](decisoes.md#d026-só-senadores-em-exercício)).
-- **Tamanho:** em 19/11/2026, com os 19 anos, 84 arquivos e 1,6 MB no total; em 23/11/2026, com dois anos, 84 arquivos e 648 KB. Cada perfil tem 20 KB em média e 49 KB no máximo. O maior número de empresas num ano é 418, e o perfil leva só as 10 maiores.
+- **Tamanho:** em 30/11/2026, com dois anos, 84 arquivos e cerca de 560 KB; cada perfil tem cerca de 7 KB. O maior número de empresas de um senador num ano é 200, e o perfil leva só as 10 maiores. Com os 19 anos (19/11/2026) eram 1,6 MB.

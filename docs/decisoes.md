@@ -11,7 +11,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 
 ## Índice
 
-| # | Decisão | Situação em 12/11/2026 |
+| # | Decisão | Situação em 30/11/2026 |
 |---|---|---|
 | D001 | Python para pipeline, análise e API | Vale |
 | D002 | PostgreSQL no Neon como banco | Vale |

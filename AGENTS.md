@@ -8,7 +8,18 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 
 **Escopo de pessoas:** só os **senadores em exercício**, pela lista oficial do Senado (D026). Quem sai do mandato sai do site.
 
-**Estado atual (24/11/2026):** escopo, regras e protótipo da página fechados; fontes e conferências documentadas; **a coleta, a validação e a limpeza do pipeline existem** (veja [pipeline/README.md](pipeline/README.md)); a **verificação automática da cota** (D035), a **da equipe do gabinete** (D036), a **da moradia** (D039), a **do contato** (D040) e a **do salário** (D041) e a **do perfil** (foto e mandato, D045) também, e as verificações estão completas; o **banco no Neon está no ar desde 19/11/2026**, com os dados provados de 23/11 (a migração 004, do perfil, foi aplicada nesse dia; desenho na [D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), aceita), e ainda faltam o site, a atualização diária automática e a API. O exportador dos dados do site (contrato em [docs/contrato-dos-dados.md](docs/contrato-dos-dados.md)) está pronto e roda contra a produção (migração 003 aplicada em 19/11/2026). Hoje o pipeline processa só o **ano atual e o anterior** ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e o site tem a home (abertura com retratos sorteados, "Como funciona" e busca com filtros, com a foto oficial de cada senador), a página "Verificações" e o perfil do senador, com a foto, o mandato, o resumo do ano, as guias e um botão para trocar para o outro ano (a verba, os fornecedores e a moradia mudam com o ano, [D049](docs/decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) ([D046](docs/decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)). A comparação de dois senadores (`/comparar/`, [D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) foi feita em 24/11/2026. Próximo passo: o ranking e, por último, "Sobre os dados", que vêm antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); ordem de construção em [docs/escopo.md](docs/escopo.md)). Índice dos documentos em [docs/README.md](docs/README.md).
+**Estado atual (30/11/2026).** Os números do dia ficam em [docs/andamento.md](docs/andamento.md#o-que-está-provado-hoje-30112026).
+
+| Parte | Situação |
+|---|---|
+| Escopo, regras e protótipo da página | Fechados |
+| Pipeline: coleta, validação, limpeza e verificações (cota, equipe, moradia, contato, salário e perfil) | Pronto ([pipeline/README.md](pipeline/README.md)). Processa só o **ano atual e o anterior** ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
+| Banco no Neon | No ar desde 19/11/2026, com os dados provados de 30/11 ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
+| Exportador dos dados do site | Pronto, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
+| Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Verificações" |
+| Falta | Ranking, depois "Sobre os dados"; publicação, atualização diária automática e API |
+
+O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
 
 ## 1.1 Leia tudo antes de começar
 
@@ -121,7 +132,7 @@ senador fica errada.
 
 ## 7. Stack aprovada
 
-Python (httpx, Pandas, Pandera, Pillow para as cópias reduzidas das fotos ([D047](docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) e, para falar com o Neon, psycopg 3: [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) para pipeline, verificação, migrações e carga do banco (scikit-learn só se o modelo voltar na versão 2); SQLite local para os dados limpos por enquanto ([D034](docs/decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) e PostgreSQL no Neon como banco da API; FastAPI para a API; Next.js com TypeScript como site, exportado de forma estática no Cloudflare Pages; GitHub Actions para atualização diária; pytest, ruff e uv para qualidade. O motivo de cada escolha está no [README.md](README.md).
+Python (httpx, Pandas, Pandera, Pillow para as cópias reduzidas das fotos ([D047](docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) e, para falar com o Neon, psycopg 3: [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) para pipeline, verificação, migrações e carga do banco (scikit-learn só se o modelo voltar na versão 2); SQLite local para os dados limpos por enquanto ([D034](docs/decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) e PostgreSQL no Neon como banco da API; FastAPI para a API; Next.js com TypeScript como site, exportado de forma estática no Cloudflare Pages; GitHub Actions para atualização diária; pytest, ruff, uv e Vitest para qualidade. O motivo de cada escolha está no [README.md](README.md).
 
 Não troque nem acrescente tecnologia sem registrar a decisão e o motivo. Os limites dos planos gratuitos foram pesquisados em 11/11/2026, em grande parte em fontes secundárias, e precisam ser reconfirmados nas páginas oficiais antes de publicar.
 
@@ -146,7 +157,7 @@ senadados/
 ├── data/            # README versionado; data/raw/ (dados baixados) fora do git
 ├── pipeline/        # coleta, limpeza, verificações, migrações e carga do banco (Python, uv)
 ├── api/             # (a criar) FastAPI
-├── web/             # site (Next.js, TypeScript): home, perfil do senador e verificações
+├── web/             # site (Next.js, TypeScript): início, perfil, comparação e verificações
 ├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados e pesquisas
 └── .github/         # (a criar) automações
 ```

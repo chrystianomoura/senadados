@@ -2,7 +2,7 @@
 
 O que o Senadados vai entregar, tela por tela, e em que ordem. Este documento se baseia nos dados **medidos** (veja [fontes-de-dados.md](fontes-de-dados.md)) e nas decisões já tomadas (veja [decisoes.md](decisoes.md)). Onde algo ainda não foi verificado, está escrito.
 
-**Status:** escrito em 11/11/2026 e atualizado em 23/11/2026 (regra de dois anos, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador); moradia do ano anterior, [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes); página "Verificações"). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
+**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link e revisão do que já está pronto). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-30112026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
 
 ---
 
@@ -35,7 +35,7 @@ Regras que valem para todas as telas:
 
 Só os **senadores em exercício**, definidos todo dia pela lista oficial do Senado ([D026](decisoes.md#d026-só-senadores-em-exercício)).
 
-- **Em 23/11/2026:** 81 (71 titulares e 10 suplentes). Em 19/11 um titular que estava fora voltou ao exercício e o suplente dele saiu da lista; o suplente saiu do site e do banco, como a D026 manda.
+- **Em 30/11/2026:** 81 (70 titulares e 11 suplentes). Wellington Dias saiu da lista e Jussara Lima entrou; quem sai deixa o site e o banco, como a D026 manda.
 - **Quando entra:** assim que aparece na lista. A página mostra "sem dados ainda" até haver dados.
 - **Quando sai:** deixa o site e a API no dia em que sai da lista. Em fevereiro de 2027, 54 mandatos terminam, então até 54 páginas podem sair de uma vez, dependendo de quem for reeleito.
 - **Histórico:** só o ano atual e o anterior, com troca de ano na página do senador ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Antes de 23/11/2026 era de 2008 em diante.
@@ -48,7 +48,8 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Abertura:** o nome "senadados", uma frase sobre o que são os dados ("O que o Senado publica sobre cada senador, de forma simples"), seis pílulas que espelham as guias do perfil e um mosaico de 12 retratos oficiais sorteados a cada visita (quem volta de um perfil vê os mesmos), cada um com link para o perfil do senador. Feita em 20/11/2026; os links são de 30/11/2026.
 - **Como funciona:** três cartões (dados oficiais, só o comprovado, sem julgamento).
 - **Busca** por nome (homem ou mulher, sem exigir acento), com filtro por estado e partido, e o selo "N senadores em exercício".
-- **Ainda não existem:** destaques que comparam senadores (seguem o "tudo ou nada" da D037) e os links para "Sobre os dados" e "Verificações", que dependem de as páginas existirem.
+- **Link para "Verificações":** no cartão "Só o comprovado".
+- **Ainda não existem:** destaques que comparam senadores (seguem o "tudo ou nada" da D037) e o link para "Sobre os dados", que depende de a página existir.
 
 ### 4.2 Perfil do senador (a tela principal)
 Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar. A "posição entre os senadores" ainda não existe (depende do ranking, 4.3).
@@ -68,11 +69,11 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 | Bloco | Mostra | Estado hoje |
 |---|---|---|
 | **Quem é** | Foto oficial com crédito, partido, estado, mandato, titular ou suplente. | Pronto. Foto e mandato são provados pela verificação "perfil" ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas), 23/11/2026); a foto também aparece na lista da home |
-| **Salário** | Salário-base do último mês da folha e o valor depois dos descontos (o Senado chama o primeiro de "remuneração básica") | Provado para 79 de 81 ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); 2 suplentes ficam sem salário |
-| **Verba (a cota)** | Total do ano e do mês, mês a mês, por categoria, e a posição entre os outros senadores em três faixas | Provado para o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador); em 23/11/2026, 2026: 72 idênticos e 7 explicados, 2025: 67 e 5). Os anos de 2008 a 2024 deixaram de ser processados |
+| **Salário** | Salário-base do último mês da folha e o valor depois dos descontos (o Senado chama o primeiro de "remuneração básica") | Provado senador a senador ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); quem não passa fica sem salário. Números do dia: [andamento.md](andamento.md#o-que-está-provado-hoje-30112026) |
+| **Verba (a cota)** | Total do ano e do mês, mês a mês, por categoria, e a posição entre os outros senadores em três faixas | Provado para o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 a 2024 deixaram de ser processados |
 | **Quem vendeu ou prestou serviço** | Maiores fornecedores (empresas) e "pessoas físicas" agrupadas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | A partir de 2009 |
-| **Gabinete: onde fica, contato e equipe** | **Onde fica** (endereço), **como falar** (telefones completos, um por linha, e e-mail, só para quem tem) e o número de pessoas, do resumo oficial. **Sem custo estimado** ([D031](decisoes.md#d031-onde-fica-o-gabinete-endereço-entra-telefone-e-mail-e-escritório-de-apoio-ficam-fora)) | Endereço, telefones e e-mail provados ([D040](decisoes.md#d040-verificação-automática-do-contato-do-gabinete)); equipe provada em 80 de 81 gabinetes ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo)) |
-| **Moradia** | Uso de imóvel funcional e de auxílio-moradia **mês a mês**, no ano atual e no anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) | Em 18/11/2026: 76 de 81 idênticos, 1 explicado, 4 pendentes ([D039](decisoes.md#d039-verificação-automática-da-moradia-mês-a-mês)); em 23/11/2026, 2026: 77 + 1 explicado + 3 pendentes e 2025: 80 + 1 explicado |
+| **Gabinete: onde fica, contato e equipe** | **Onde fica** (endereço), **como falar** (telefones completos, um por linha, e e-mail, só para quem tem) e o número de pessoas, do resumo oficial. **Sem custo estimado** ([D031](decisoes.md#d031-onde-fica-o-gabinete-endereço-entra-telefone-e-mail-e-escritório-de-apoio-ficam-fora)) | Endereço, telefones e e-mail provados ([D040](decisoes.md#d040-verificação-automática-do-contato-do-gabinete)); equipe provada gabinete a gabinete ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo)) |
+| **Moradia** | Uso de imóvel funcional e de auxílio-moradia **mês a mês**, no ano atual e no anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) | Provada senador a senador ([D039](decisoes.md#d039-verificação-automática-da-moradia-mês-a-mês)); quem tem divergência entre as fontes fica sem o ano |
 | **Mês de maior uso** | O mês de maior valor da verba, destacado no gráfico mês a mês, em um cartão do resumo e em um aviso dentro da guia da verba. **Só aparece com dois meses ou mais.** Só o fato, sem julgamento ([D030](decisoes.md#d030-destaque-do-maior-mês-no-lugar-do-alerta-fora-do-padrão)) | Sai da mesma conta do gráfico |
 
 **O que aparece e o que não aparece:**
@@ -110,8 +111,8 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 | Despesas da cota | API de despesas do Senado (ano atual e anterior), com o CSV e a página de cada senador como conferência | Verificada contra o resumo (em 18/11/2026, 2010 a 2026 batiam e 2008 e 2009 não; hoje só 2025 e 2026 são processados) ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)) |
 | Perfil e foto | APIs administrativa e legislativa | Pronto |
 | Salário | Folha de pagamento mensal; identidade pela página do senador | Fonte única do valor, com cinco provas ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) |
-| Equipe | Resumo oficial por senador | Provada em 80 de 81 gabinetes; aparece para esses 80, e o gabinete sem explicação fica oculto ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo), [D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)) |
-| Moradia | Página mensal de benefícios, resumo da API e lista do mês | 77 provados; 4 pendentes até o mês fechar ([D039](decisoes.md#d039-verificação-automática-da-moradia-mês-a-mês)) |
+| Equipe | Resumo oficial por senador | Provada por gabinete; o gabinete sem explicação fica oculto ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo), [D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)) |
+| Moradia | Página mensal de benefícios, resumo da API e lista do mês | Provada por senador; os pendentes esperam o mês fechar ([D039](decisoes.md#d039-verificação-automática-da-moradia-mês-a-mês)) |
 | Escritórios de apoio | API administrativa | A verificar |
 
 ## 6. Regras de exibição
@@ -120,7 +121,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 2. **Anos sem fornecedor:** o bloco "Quem vendeu ou prestou serviço" só existe nos anos processados, o atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 e 2009, em que o dado não existia, saíram do escopo.
 3. **Pessoas físicas:** nunca com nome nem CPF; sempre agrupadas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
 4. **Equipe:** só números, nunca nomes ([D007](decisoes.md#d007-equipe-do-gabinete-só-em-números)).
-5. **Linhas sem categoria:** aparecem como "Sem categoria". O total da verba inclui essas linhas, e o site explica que o resumo do Senado não as conta (59 linhas, R$ 162.260,84 em 2026, entre os senadores em exercício).
+5. **Linhas sem categoria:** aparecem como "Sem categoria". O total da verba inclui essas linhas, e o site explica que o resumo do Senado não as conta (em 30/11/2026: 65 linhas, R$ 174.640,78 em 2026, entre os senadores em exercício).
 6. **Valores negativos:** somados normalmente, com a nota. A causa não foi confirmada.
 7. **Dado que não se comprova:** não aparece, e nunca é preenchido com estimativa. A página "Verificações" diz o que está pendente.
 8. **Nenhum termo jurídico:** o site não usa "legal", "ilegal", "irregular" nem "teto".
@@ -195,9 +196,9 @@ Metas a medir, não resultados já obtidos:
 
 | Item | Situação | O que fazer |
 |---|---|---|
-| Moradia: 3 casos pendentes (23/11/2026; eram 4 em 18/11) | A lista é de novembro e a página mensal vai até outubro: períodos diferentes, causa provável, **não provada** | A verificação diária reconfere; quando a página mensal incluir novembro, o caso se resolve sozinho |
-| Salário | 2 suplentes que assumiram em outubro: duas matrículas com o mesmo nome e folha suplementar com valores | Ficam sem salário; a verificação diária reconfere com a folha de novembro |
-| Equipe | **Verificada por gabinete**: 77 de 81 idênticos em 23/11/2026 (80 de 81 em 18/11). Sem explicação: Camilo Santana (1 efetivo a mais no resumo), Esperidião Amin e Nelsinho Trad Filho (1 comissionado a mais no resumo e na tela) e Wellington Dias (voltou em 19/11; a lotação ainda não foi publicada). **A 1 caso do freio de 5%** (D037) | Perguntar ao Senado; quando explicarem, o gabinete aparece sozinho na próxima verificação. A regra do freio fica para decidir com os dados da rotina diária |
+| Moradia: 5 casos pendentes (30/11/2026; eram 3 em 23/11) | A lista é de novembro e a página mensal vai até outubro: períodos diferentes, causa provável, **não provada** | A verificação diária reconfere; quando a página mensal incluir novembro, o caso se resolve sozinho |
+| Salário | 4 sem explicação em 30/11/2026: 3 com folha suplementar com valores e 1 que o portal informa como desligado. **A 1 caso do freio de 5%** (D037) | Ficam sem salário; a verificação diária reconfere |
+| Equipe | **Verificada por gabinete**: 78 de 81 idênticos em 30/11/2026 (77 em 23/11; 80 em 18/11). Sem explicação: Camilo Santana (1 efetivo a mais no resumo), Fabiano Contarato e Marcio Bittar (comissionados a mais no resumo) | Perguntar ao Senado; quando explicarem, o gabinete aparece sozinho na próxima verificação. A regra do freio fica para decidir com os dados da rotina diária |
 | Cota de outros anos | **Feito em 18/11/2026** ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)): 2010 a 2026 batiam e 2008 e 2009 não (o resumo de 2008 estava vazio e o de 2009 era menor que as despesas); **desde 23/11/2026 esses anos não são mais processados** (D048) | Nenhuma: os anos antigos saíram do escopo |
 | Linhas sem categoria | O Senado não explica por que o resumo as deixa de fora | Perguntar pelo canal oficial; mostrar com a explicação |
 | Internet Archive | Acusa cópia, mas não consegui listar | Testar de novo |
@@ -208,17 +209,17 @@ Metas a medir, não resultados já obtidos:
 
 ## 13. Ordem de construção
 
-| # | Etapa | Estado em 23/11/2026 |
+| # | Etapa | Estado em 30/11/2026 |
 |---|---|---|
 | 1 | Pipeline de despesas, com validação e testes | **Feito** ([D033](decisoes.md#d033-coleta-local-que-só-grava-quem-está-em-exercício), [D034](decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) |
-| 2 | **Camada de verificação** (cruzamentos, relatório, falha fechada) | **Feito** para cota, equipe, moradia, contato e salário ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados) a [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) |
+| 2 | **Camada de verificação** (cruzamentos, relatório, falha fechada) | **Feito** para cota, equipe, moradia, contato, salário ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados) a [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) e perfil ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
 | 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11; a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
-| 5 | Site: perfil (salário quando provado, equipe e moradia), depois início, ranking, comparação, "Sobre os dados" e "Verificações" | **Em andamento** (comparação de dois senadores feita em 24/11/2026, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): a home (abertura, "Como funciona" e busca) e o perfil estão feitos (20/11/2026, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), com foto e mandato desde 23/11/2026 ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)); a página "Verificações" e o botão para trocar de ano no perfil ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) desde 23/11/2026; faltam ranking, comparação e, por último, "Sobre os dados" |
+| 5 | Site: perfil, início, comparação, "Verificações", ranking e "Sobre os dados" | **Em andamento.** Feitos: perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) e comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)). **Faltam o ranking e, por último, "Sobre os dados"** |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
 | 7 | Automação diária e publicação | A fazer |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |
-| 9 | Revisão final da documentação | A fazer (uma revisão parcial foi feita em 23/11/2026) |
+| 9 | Revisão final da documentação | A fazer (revisões parciais em 23 e 30/11/2026) |
 
 A ordem foi alterada em 19/11/2026: o site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
