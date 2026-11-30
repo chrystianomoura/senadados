@@ -65,6 +65,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D050 | Comparação de dois senadores, lado a lado | Aceita (implementada em 24/11/2026; detalha a D021) |
 | D051 | Sem ranking entre os senadores | Aceita (substitui a D022) |
 | D052 | Página "Sobre os dados": frases do Senado onde existem | Aceita (implementada em 30/11/2026) |
+| D053 | Sem canal para reportar erro nem registro de correções | Aceita (30/11/2026) |
 
 ---
 
@@ -744,4 +745,12 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **De propósito de fora:** os valores e as regras que as mesmas páginas do Senado citam (D024); a resposta "Quanto ganha um Senador?", de 2013, com um valor que já não é o atual.
 - **Cuidado:** as frases são copiadas à mão e não se atualizam sozinhas. Se o Senado mudar a página, é preciso ler de novo e trocar a data.
 - **Descartado:** escrever como se fosse do Senado uma explicação nossa; deixar sem explicação os termos para os quais não há frase.
+- **Status:** aceita.
+
+## D053: Sem canal para reportar erro nem registro de correções
+
+- **Contexto:** o escopo (§4.5) pedia, na página "Verificações", um canal para qualquer pessoa reportar um erro e um registro público das correções. Era o que faltava nas telas do site.
+- **Decisão (30/11/2026, do mantenedor):** os dois **saem do escopo**. Com isso, as telas do site previstas para a versão 1 estão feitas.
+- **Por quê:** decisão do mantenedor. O motivo não foi registrado.
+- **Consequência:** o site não oferece um caminho para o visitante avisar de um erro. As correções continuam visíveis no repositório: nas decisões, no [verificacoes.md](verificacoes.md) e no histórico de commits.
 - **Status:** aceita.

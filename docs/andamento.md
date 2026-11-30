@@ -2,7 +2,7 @@
 
 Resumo do que existe, do que foi provado e do que vem a seguir. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md).
 
-**Última atualização:** 30/11/2026 (comparação revisada, retratos da home com link, CPF retirado dos nomes de empresa e dados atualizados); antes, 24/11/2026 (comparação de dois senadores, D050) e 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações"; pendências refeitas).
+**Última atualização:** 30/11/2026 (revisão antes da publicação: página "Sobre os dados", fim do ranking e do canal para reportar erro; no mesmo dia, comparação revisada, retratos da home com link, CPF retirado dos nomes de empresa e dados atualizados); antes, 24/11/2026 (comparação de dois senadores, D050) e 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações").
 
 ## Em uma frase
 
@@ -102,6 +102,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 | [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado) | Comparação de dois senadores (24/11), revista em 30/11: os dois anos, volta ao perfil e linguagem simples |
 | [D051](decisoes.md#d051-sem-ranking-entre-os-senadores) | Sem ranking entre os senadores (30/11) |
 | [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) | Página "Sobre os dados", com as frases do Senado onde existem (30/11) |
+| [D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções) | Sem canal para reportar erro nem registro de correções (30/11) |
 
 ## O que aprendemos
 
@@ -118,15 +119,14 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 
 ## Pendências conhecidas
 
-**Telas e infraestrutura que faltam** (a ordem está em [escopo.md](escopo.md#13-ordem-de-construção)):
+As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções) tirou o que restava). **Infraestrutura e acabamento que faltam** (a ordem está em [escopo.md](escopo.md#13-ordem-de-construção)):
 
-- **Página "Verificações":** faltam o canal para reportar um erro e o registro de correções (escopo §4.5).
 - **Rotina diária (GitHub Actions):** o pipeline roda à mão. A rotina deve repetir coleta, limpeza, verificações, carga, exportação, cópias das fotos e build. Fica para o fim.
-- **Publicação no Cloudflare Pages:** a política de conteúdo (`web/public/_headers`) só foi testada servindo o site localmente.
+- **Publicação no Cloudflare Pages:** é o próximo passo. A política de conteúdo (`web/public/_headers`) só foi testada servindo o site localmente, e o build precisa dos arquivos de dados e das cópias das fotos, que não vão para o git.
 - **API:** depois do site.
 - **Limites dos planos gratuitos:** os da **Neon** foram reconfirmados na página oficial em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)). Os da Render, do Cloudflare Pages e do GitHub Actions seguem de fonte secundária e precisam ser reconfirmados.
 - **Licença do código:** ainda não escolhida.
-- **Revisão final dos documentos.**
+- **Revisão final dos documentos**, no fim (houve uma antes da publicação, em 30/11).
 
 **Decisão do mantenedor, adiada de propósito:**
 
@@ -165,7 +165,8 @@ O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-
 7. **Regra de dois anos e moradia de 2025** (**feitas em 23/11/2026**, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador) e [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)): o perfil ganhou o botão para trocar de ano.
 8. **Comparação de dois senadores** (**feita em 24/11/2026**, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): `/comparar/`, lado a lado, com busca, link da escolha, barra fixa com os dois e botão no perfil.
 9. **Página "Sobre os dados"** (**feita em 30/11/2026**, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)): de onde vêm os dados, o que as palavras significam, o que o site não faz, como pesquisar e como citar.
-10. **Sem ranking** desde 30/11/2026 ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
+10. **Sem ranking** ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) **e sem canal para reportar erro** ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)), desde 30/11/2026.
+11. **A fazer, nesta ordem:** publicação no Cloudflare Pages, rotina diária e API.
 
 **A atualização diária** (etapa 7) é uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga e exportação; as URLs de `sd_carga` e `sd_leitura` viram segredos do repositório. Antes de publicar, reconfirmar os limites do Cloudflare Pages e do GitHub Actions. A API fica depois do site, e a hospedagem dela só precisa ser decidida então (a D004 escolheu a Render, com os limites lidos em 19/11/2026).
 
@@ -251,9 +252,15 @@ Na branch `feat/web-comparar`, depois do commit que criou a comparação:
 | `docs: refaz as imagens de prova com a captura de 30/11/2026` | Prints novos e os números dos casos |
 | `docs: registra a recarga de 30/11 e atualiza o que ficou para trás` | Dados de 30/11, README e documentos revistos |
 
-Depois do pull request #11, mais um pull request com dois commits:
+No pull request #12, na mesma branch, depois do #11:
 
 | Título do commit | O quê |
 |---|---|
 | `docs: retira o ranking do projeto (D051)` | Fim do ranking e da posição entre os senadores |
 | `feat(web): adiciona a página Sobre os dados (D052)` | A página, os links para ela e os documentos |
+
+Depois do pull request #12:
+
+| Título do commit | O quê |
+|---|---|
+| `docs: retira o canal de erro e revisa os documentos antes de publicar` | D053, fontes citadas na página "Sobre os dados" e estados atualizados |
