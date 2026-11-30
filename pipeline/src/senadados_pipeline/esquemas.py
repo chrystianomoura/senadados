@@ -13,6 +13,7 @@ from datetime import date
 from pandera.pandas import Check, Column, DataFrameSchema
 
 from senadados_pipeline.config import FIRST_YEAR
+from senadados_pipeline.cpf import has_cpf
 
 FIRST_DATE = f"{FIRST_YEAR}-01-01"
 SUPPLIER_TYPES = ["empresa", "pessoa_fisica", "outro", "sem_documento"]
@@ -87,6 +88,11 @@ def _no_personal_document(values) -> bool:
     return True
 
 
+def _no_cpf_in_name(values) -> bool:
+    """Nenhum CPF dentro do nome do fornecedor (D008)."""
+    return not any(has_cpf(value) for value in values.dropna())
+
+
 def clean_despesas_schema(reference_date: date) -> DataFrameSchema:
     """Esquema das despesas limpas. `reference_date` é o dia da coleta."""
     last_date = reference_date.isoformat()
@@ -100,7 +106,7 @@ def clean_despesas_schema(reference_date: date) -> DataFrameSchema:
             "tipo_documento": Column(str, nullable=True),
             "fornecedor_tipo": Column(str, Check.isin(SUPPLIER_TYPES)),
             "fornecedor_doc": Column(str, Check(_no_personal_document), nullable=True),
-            "fornecedor_nome": Column(str, nullable=True),
+            "fornecedor_nome": Column(str, Check(_no_cpf_in_name), nullable=True),
             "data": Column(
                 str,
                 [

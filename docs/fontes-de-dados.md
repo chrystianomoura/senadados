@@ -116,6 +116,8 @@ Baixei a API de despesas de **todos os anos** (174 MB em JSON, fora do git). Os 
 
 Na API, o CPF de pessoa física vem mascarado (padrão `123.***.***-45`). No CSV, vem completo (44 de 1.692 linhas nos primeiros registros de 2024). Isso reforça a escolha da API como fonte principal ([D005](decisoes.md#d005-api-como-fonte-principal-csv-para-conferência)): o pipeline nunca recebe o CPF inteiro.
 
+**Mas o nome do fornecedor pode trazer o CPF inteiro, mesmo na API** (constatado em 30/11/2026, nos dados de 23/11): empresas de uma pessoa só, com CNPJ, aparecem como o nome da pessoa seguido de 11 dígitos sem pontuação (31 nomes distintos no banco local, todos com os dígitos verificadores de um CPF). A limpeza e a exportação tiram o número ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
+
 Há também uns 60 registros recentes com o documento em formato fora do padrão (12 ou 13 dígitos, sem pontuação), que não são nem CNPJ nem CPF. Precisam de tratamento à parte. (Contagem de 11/11, da API inteira. Só entre os senadores em exercício, em 18/11/2026: 56 registros de 2023 a 2026, sendo 30 com 13 dígitos, 24 com 12 e 2 com 6 ou 7.)
 
 ## Quem está no escopo (senadores em exercício)

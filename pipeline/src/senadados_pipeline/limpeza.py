@@ -23,6 +23,7 @@ from pandera.errors import SchemaError, SchemaErrors
 
 from senadados_pipeline.coleta import read_manifest
 from senadados_pipeline.config import CLEAN_DB, FIRST_YEAR, RAW_DIR, anos_do_projeto
+from senadados_pipeline.cpf import remove_cpf
 from senadados_pipeline.esquemas import (
     CLEAN_SENADORES,
     RAW_DESPESAS,
@@ -140,7 +141,11 @@ def clean_despesas(raw: pd.DataFrame, codes: set[int], reference_date: date) -> 
             "fornecedor_tipo": kinds,
             # Pessoa física: nem nome nem documento seguem adiante (D008).
             "fornecedor_doc": raw["cpfCnpj"].mask(is_person),
-            "fornecedor_nome": raw["fornecedor"].mask(is_person),
+            # Empresa de uma pessoa só pode trazer o CPF no nome: o número sai (D008).
+            "fornecedor_nome": raw["fornecedor"]
+            .map(remove_cpf, na_action="ignore")
+            .astype(raw["fornecedor"].dtype)
+            .mask(is_person),
             "data": dates.map(lambda pair: pair[0]),
             "data_fora_do_esperado": dates.map(lambda pair: pair[1]).astype(bool),
             # Em centavos inteiros, para a soma bater no centavo sem erro de arredondamento.
