@@ -276,12 +276,15 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .ver-ano:hover, .ver-ano:focus-visible { background: var(--limesoft); }
 
 /* ===== comparar dois senadores (D021, D050) ===== */
-.comp { max-width: 900px; margin: 0 auto; padding: 22px 22px 80px; }
-.comp h1 { font: 800 clamp(1.8rem, 4vw, 2.6rem) / 1.1 var(--serif); margin: 0 0 8px; }
-.comp .lead { color: var(--ink2); max-width: 62ch; margin: 0 0 18px; }
+/* --cmp-b: a cor do segundo senador. Não é o verde, que aqui já marca o destaque do número maior. */
+.comp { --cmp-b: #7c5ce6; max-width: 900px; margin: 0 auto; padding: 22px 22px 80px; }
+.comp h1 { font: 800 clamp(2rem, 5.4vw, 3.2rem) / 1.12 var(--serif); letter-spacing: -0.02em; text-align: center; margin: 18px 0 22px; text-wrap: balance; }
+.comp h1 mark { white-space: nowrap; background: var(--lime); box-shadow: none; padding: 0 0.18em; border-radius: 10px; }
 
 /* barra com os dois senadores, fixa abaixo do cabeçalho: no celular eles ficam sempre à vista */
-.cmp-bar { position: sticky; top: var(--cab); z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; background: var(--bg); margin: 0 -22px; padding: 10px 22px; border-bottom: 1.5px solid var(--ink); }
+.cmp-bar { position: sticky; top: var(--cab); z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; background: var(--bg); margin: 0 -22px; padding: 10px 22px; }
+/* sem linha: um esmaecido curto faz o conteúdo sumir suavemente por baixo da barra */
+.cmp-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
 .cmp-esc { position: relative; min-width: 0; }
 .cmp-pk { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 7px 10px 7px 7px; cursor: pointer; font: inherit; color: var(--ink); min-width: 0; }
 .cmp-pk:hover, .cmp-pk[aria-expanded="true"] { background: var(--limesoft); }
@@ -290,13 +293,13 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-pt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .cmp-pt b { font: 700 1rem var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cmp-pt small { font-size: 0.78rem; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cmp-rot { font: 800 0.66rem var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-.cmp-pk .ic { flex: none; margin-left: auto; font-size: 1.1rem; color: var(--ink2); }
+.cmp-pk .cmp-dot { flex: none; width: 20px; height: 20px; margin: 0 0 0 auto; }
+.cmp-pk .ic { flex: none; font-size: 1.1rem; color: var(--ink2); }
 .cmp-troca { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--lime); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 1.15rem; padding: 0; }
 .cmp-troca:hover { background: var(--limesoft); }
 .cmp-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin-right: 6px; vertical-align: -1px; }
 .cmp-dot.a { background: var(--ink); }
-.cmp-dot.b { background: var(--lime); }
+.cmp-dot.b { background: var(--cmp-b); }
 
 .cmp-pop { position: absolute; left: 0; top: calc(100% + 6px); width: min(320px, 88vw); background: var(--card); border: 1.5px solid var(--ink); border-radius: 16px; padding: 10px; box-shadow: 0 14px 34px -18px #14110d99; z-index: 60; }
 .cmp-esc.b .cmp-pop { left: auto; right: 0; }
@@ -308,18 +311,27 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-pop li button:disabled { color: var(--muted); cursor: not-allowed; }
 .cmp-pop .nada { padding: 8px 10px; color: var(--ink2); font-size: 0.92rem; }
 
-.cmp-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin: 14px 0; font-size: 0.9rem; color: var(--ink2); }
-.cmp-copiar { font: 800 0.85rem var(--sans); color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-.cmp-copiar:hover { background: var(--limesoft); }
+.cmp-meta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 16px 0 22px; text-align: center; }
+.cmp-data { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin: 0; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 16px 5px 5px; font-size: 0.95rem; font-weight: 700; color: var(--ink2); }
+.cmp-anos { display: flex; gap: 4px; }
+.cmp-anos button { font: 800 0.95rem var(--sans); color: var(--ink); background: transparent; border: 1.5px solid transparent; border-radius: 999px; padding: 3px 14px; cursor: pointer; }
+.cmp-anos button:hover { background: var(--limesoft); }
+.cmp-anos button[aria-pressed="true"] { background: var(--lime); border-color: var(--ink); }
+.cmp-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cmp-acao { display: inline-flex; align-items: center; gap: 7px; font: 800 0.85rem var(--sans); color: var(--ink); text-decoration: none; background: var(--card); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.cmp-acao:hover { background: var(--limesoft); }
 
 .cmp-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
 .cmp-card h3 { font: 700 1.2rem / 1.2 var(--serif); margin: 0 0 14px; }
-.cmp-par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.cmp-lado { min-width: 0; }
+.cmp-par { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+/* Nome, número e detalhe dividem as mesmas linhas nos dois lados (subgrid): um nome que quebra em duas linhas
+   empurra os dois números juntos, e eles ficam sempre um ao lado do outro. */
+.cmp-lado { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
 .cmp-lado .quem, .cmp-emp .quem { font: 800 0.72rem var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .cmp-lado .v { font: 800 clamp(1.3rem, 3.2vw, 1.9rem) / 1.15 var(--serif); letter-spacing: -0.02em; margin-top: 6px; overflow-wrap: break-word; }
 .cmp-lado .v.sem { color: var(--muted); font-size: 1.1rem; font-weight: 600; }
 .cmp-lado .s { font-size: 0.86rem; color: var(--ink2); margin-top: 3px; }
+.cmp-lado .s span { display: block; }
 
 .cmp-barras { margin-top: 14px; }
 .cmp-b { display: grid; grid-template-columns: minmax(64px, 120px) 1fr; gap: 10px; align-items: center; margin: 5px 0; font-size: 0.85rem; }
@@ -327,7 +339,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-b .t, .cmp-b2 .t { height: 20px; background: var(--track); }
 .cmp-b .t i, .cmp-b2 .t i { display: block; height: 100%; border: 1.5px solid var(--ink); }
 .cmp-b .t i.a, .cmp-b2 .t i.a { background: var(--ink); }
-.cmp-b .t i.b, .cmp-b2 .t i.b { background: var(--lime); }
+.cmp-b .t i.b, .cmp-b2 .t i.b { background: var(--cmp-b); }
 
 .cmp-dif { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed rgba(20, 17, 13, 0.25); font-size: 0.92rem; color: var(--ink2); }
 .cmp-dif .pill { background: var(--limesoft); border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 800; color: var(--ink); }
@@ -339,7 +351,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-mc .p { display: flex; align-items: flex-end; justify-content: center; gap: 2px; width: 100%; height: 120px; border-bottom: 1.5px solid var(--ink); }
 .cmp-mc .p i { display: block; width: min(14px, 44%); border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 3px 3px 0 0; }
 .cmp-mc .p i.a { background: var(--ink); }
-.cmp-mc .p i.b { background: var(--lime); }
+.cmp-mc .p i.b { background: var(--cmp-b); }
 .cmp-mc .l { font-size: 0.68rem; color: var(--muted); margin-top: 4px; }
 .cmp-maiores { list-style: none; margin: 12px 0 0; padding: 0; font-size: 0.9rem; color: var(--ink2); }
 .cmp-maiores li { margin: 3px 0; }
@@ -347,9 +359,14 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 
 .cmp-fat { margin-top: 12px; }
 .cmp-fat .n { font-size: 0.92rem; line-height: 1.25; margin-bottom: 3px; }
-.cmp-b2 { display: grid; grid-template-columns: 1fr 132px; gap: 8px; align-items: center; margin: 3px 0; }
+.cmp-b2 { display: grid; grid-template-columns: 1fr 172px; gap: 8px; align-items: center; margin: 3px 0; }
 .cmp-b2 .t { height: 14px; }
-.cmp-b2 .v { font-size: 0.8rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink2); }
+/* um valor pequeno ainda mostra a cor, e não só o contorno */
+.cmp-b2 .t i { min-width: 6px; }
+.cmp-mc .p i { min-height: 4px; }
+/* a bolinha abre a coluna, sempre no mesmo lugar; o que muda de tamanho é só o texto depois dela */
+.cmp-b2 .v { display: flex; align-items: center; font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink2); }
+.cmp-b2 .v .cmp-dot { flex: none; }
 
 .cmp-emp { margin-top: 16px; }
 .cmp-emp ol { margin: 6px 0 0; padding-left: 1.2rem; font-size: 0.88rem; line-height: 1.3; }
@@ -360,17 +377,21 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-chips .chip { font-size: 0.8rem; padding: 2px 10px; }
 
 @media (max-width: 560px) {
-  .comp { padding: 16px 16px 70px; }
-  .cmp-bar { margin: 0 -16px; padding: 8px 16px; gap: 6px; }
-  .cmp-pk { padding: 5px 8px 5px 5px; gap: 7px; border-radius: 14px; }
-  .cmp-av { width: 34px; border-radius: 8px; }
-  .cmp-pt b { font-size: 0.88rem; }
-  .cmp-pt small, .cmp-rot { display: none; }
+  .comp { padding: 16px 16px 70px; }  .cmp-bar { margin: 0 -16px; padding: 8px 16px; gap: 6px; }
+  .cmp-pk { padding: 5px 7px 5px 5px; gap: 6px; border-radius: 14px; }
+  .cmp-av { width: 30px; border-radius: 8px; }
+  /* no celular o nome quebra em até duas linhas, em vez de ser cortado */
+  .cmp-pt b { font-size: 0.85rem; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .cmp-pt small { display: none; }
+  .cmp-pk .cmp-dot { width: 14px; height: 14px; }
   .cmp-pk .ic { display: none; }
   .cmp-troca { width: 34px; height: 34px; }
+  .cmp-data { flex-wrap: nowrap; gap: 7px; font-size: 0.8rem; padding: 4px 11px 4px 4px; white-space: nowrap; }
+  .cmp-anos button { font-size: 0.82rem; padding: 3px 10px; }
   .cmp-card { padding: 16px 14px; }
-  .cmp-par { gap: 12px; }
+  .cmp-par { column-gap: 12px; }
   .cmp-b { grid-template-columns: 76px 1fr; }
-  .cmp-b2 { grid-template-columns: 1fr 108px; }
-  .cmp-b2 .v { font-size: 0.74rem; }
+  .cmp-b2 { grid-template-columns: 1fr 146px; }
+  /* no celular um texto longo ("menos de 1% · R$ 750,00") passa para duas linhas */
+  .cmp-b2 .v { font-size: 0.74rem; white-space: normal; text-wrap: balance; }
 }

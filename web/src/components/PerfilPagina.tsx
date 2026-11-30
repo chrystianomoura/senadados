@@ -183,7 +183,12 @@ export function PerfilPagina({
                       Ver os dados de {a} →
                     </Link>
                   ))}
-                <Link href={`/comparar/?a=${perfil.slug}`} className="ver-ano">
+                {/* No ano que não é o padrão, a comparação já abre no ano que a pessoa está vendo. O `de=perfil`
+                    faz a comparação oferecer o caminho de volta. */}
+                <Link
+                  href={`/comparar/?a=${perfil.slug}${ano === padrao ? "" : `&ano=${ano}`}&de=perfil`}
+                  className="ver-ano"
+                >
                   Comparar com outro senador →
                 </Link>
               </nav>

@@ -40,7 +40,7 @@ Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formata
 | `src/lib/formato.ts` | Dinheiro, meses, nomes, partido e datas em português do Brasil, com os testes ao lado |
 | `src/lib/busca.ts` | Busca por nome e filtros da home, com testes |
 | `src/lib/anos.ts` | Quais anos a página do senador oferece e qual abre (o atual, quando a verba dele já tem dois meses), com testes ([D048](../docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
-| `src/lib/comparar.ts` | O resumo de um perfil e as seis guias da comparação de dois senadores (frase, diferença e quem tem mais), com testes ([D050](../docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
+| `src/lib/comparar.ts` | O resumo de um perfil e as seis guias da comparação de dois senadores (frase, diferença e destaque), com testes ([D050](../docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
 | `src/lib/verificacoes.ts`, `src/lib/divergencias.ts` | Os nomes, a ordem e os casos da página "Verificações", com testes |
 | `src/components/` | O perfil e as peças dele (guia que se abre, barras, gráfico mensal, "de onde vem este número"), o cabeçalho fixo (`CabecalhoTopo`) e a busca |
 | `src/components/abertura/` | A abertura da home: nome, o que é e o mosaico de retratos sorteados no navegador |

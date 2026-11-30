@@ -1,7 +1,9 @@
 // Comparação de dois senadores (D021, D050): funções puras que resumem o perfil de um ano e montam, guia a
-// guia, o que a tela mostra. Só usa dado provado: o que um dos dois não tem vira "sem dado" e nunca é
-// estimado (D025). Sem julgamento: a frase diz "a mais" e "a menos", nunca "gastou demais" (D010).
-import { percentual, periodo, reais, reaisMil, tituloNome } from "./formato";
+// guia, o que a tela mostra. Só usa dado provado: o que um dos dois não tem vira "sem informação" e nunca é
+// estimado (D025). Sem julgamento: a frase diz "a mais", nunca "gastou demais" (D010). Linguagem simples e com
+// as mesmas palavras do perfil do senador, para as duas páginas conversarem (D050).
+import { anoPadrao, anosDisponiveis, enderecoDoAno } from "./anos";
+import { nomeMes, percentual, periodo, reais, reaisMil, tituloNome, usoTexto } from "./formato";
 import type { MesTotal, Perfil } from "./types";
 
 export interface Resumo {
@@ -11,7 +13,11 @@ export interface Resumo {
   uf: string;
   partido: string;
   foto_url: string | null;
-  salario: { base: number; liquida: number } | null;
+  /** O ano que o perfil deste senador abre (D048). */
+  anoPadrao: number;
+  /** O perfil dele tem este ano. Sem isso, nada deste ano aparece. */
+  temAno: boolean;
+  salario: { base: number; liquida: number; mes: number } | null;
   verba: {
     total: number;
     media: number;
@@ -31,6 +37,8 @@ export interface Resumo {
 export interface Lado {
   principal: string;
   sub: string;
+  /** Uma segunda informação, em linha própria. */
+  extra?: string;
   /** Número para a barra, na mesma escala do outro senador. `null` quando não há barra. */
   num: number | null;
 }
@@ -48,13 +56,20 @@ export interface Guia {
 }
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+const empresas = (n: number) => (n === 0 ? "nenhuma empresa" : plural(n, "empresa", "empresas"));
 
-/** O que a comparação precisa de um perfil, para um ano. Dado que não vale para o ano fica `null`. */
-export function resumir(p: Perfil, ano: number): Resumo {
+/**
+ * O que a comparação precisa de um perfil, para um ano. Dado que não vale para o ano fica `null`.
+ *
+ * Vale a mesma regra do perfil (D048): o ano anterior só existe para quem tem a verba dele comprovada.
+ * Sem isso, quem talvez nem estivesse no mandato apareceria como "não usou" a moradia.
+ */
+export function resumir(p: Perfil, ano: number, anoDosDados: number = ano): Resumo {
+  const temAno = anosDisponiveis(p, anoDosDados).includes(ano);
   const cota = p.cota?.anos.find((a) => a.ano === ano) ?? null;
   const meses = cota?.meses.map((m) => m.mes) ?? [];
   const nMeses = meses.length ? Math.max(...meses) - Math.min(...meses) + 1 : 1;
-  const m = p.moradia?.anos.find((a) => a.ano === ano) ?? null;
+  const m = temAno ? (p.moradia?.anos.find((a) => a.ano === ano) ?? null) : null;
   const imovel = m?.meses.filter((x) => x.imovel_funcional).length ?? 0;
   const auxilio = m?.meses.filter((x) => x.auxilio_moradia).length ?? 0;
   const forn = p.fornecedores?.anos.find((a) => a.ano === ano) ?? null;
@@ -65,9 +80,11 @@ export function resumir(p: Perfil, ano: number): Resumo {
     uf: p.uf,
     partido: p.partido,
     foto_url: p.quem_e?.foto?.url ?? null,
+    anoPadrao: anoPadrao(p, anoDosDados),
+    temAno,
     salario:
-      p.salario?.ano === ano
-        ? { base: p.salario.basica_centavos, liquida: p.salario.liquida_centavos }
+      temAno && p.salario?.ano === ano
+        ? { base: p.salario.basica_centavos, liquida: p.salario.liquida_centavos, mes: p.salario.mes }
         : null,
     verba: cota
       ? {
@@ -85,7 +102,7 @@ export function resumir(p: Perfil, ano: number): Resumo {
       : null,
     empresas: forn?.total_empresas ?? null,
     maioresEmpresas: (forn?.empresas ?? []).slice(0, 3).map((e) => ({ nome: e.nome, total: e.total_centavos })),
-    equipe: p.equipe?.ano === ano ? p.equipe.pessoas : null,
+    equipe: temAno && p.equipe?.ano === ano ? p.equipe.pessoas : null,
     moradia: m
       ? {
           texto:
@@ -112,7 +129,7 @@ interface Textos {
   igual: string;
 }
 
-/** Diferença, frase e quem tem mais, numa guia em que os dois têm um número comparável. */
+/** Diferença, frase e quem tem o número maior, numa guia em que os dois têm um número comparável. */
 function numerica(
   na: number,
   nb: number,
@@ -128,13 +145,60 @@ function numerica(
 }
 
 function semDado(nomeA: string, nomeB: string, temA: boolean, temB: boolean): string {
-  if (!temA && !temB) return "Nenhum dos dois tem dado comprovado nesta pergunta.";
+  if (!temA && !temB) return "Não há informação comprovada sobre nenhum dos dois aqui.";
   const quem = temA ? nomeB : nomeA;
-  return `Não há dado comprovado de ${quem} nesta pergunta, então não dá para comparar.`;
+  return `Não há informação comprovada sobre ${quem} aqui, por isso não dá para comparar.`;
 }
 
-/** As seis guias do perfil, lado a lado. Cada uma traz só o que foi provado para os dois. */
-export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
+/**
+ * O ano que a comparação abre: o dos dados, quando é o que o perfil dos dois abre; senão o anterior,
+ * para os dois (nunca se compara um ano de um com outro ano do outro).
+ */
+export function anoDaComparacao(a: Resumo, b: Resumo, anoDosDados: number): number {
+  return a.anoPadrao === anoDosDados && b.anoPadrao === anoDosDados ? anoDosDados : anoDosDados - 1;
+}
+
+/** O texto ao lado da barra de uma categoria. Um valor pequeno não vira "0%". */
+export function textoFatia(c?: { total: number; pct: number }): string {
+  if (!c) return "nenhuma nota";
+  const parte = c.pct === 0 && c.total > 0 ? "menos de 1%" : `${c.pct}%`;
+  return `${parte} · ${reaisMil(c.total)}`;
+}
+
+/** De qual perfil a pessoa veio. `ano` é `null` quando veio do ano que o perfil abre. */
+export interface Origem {
+  slug: string;
+  ano: number | null;
+}
+
+/** Lê a origem no endereço de chegada (`?a=...&de=perfil`). Link compartilhado não tem origem. */
+export function lerOrigem(busca: string, anoDosDados: number): Origem | null {
+  const p = new URLSearchParams(busca);
+  const slug = p.get("a");
+  if (p.get("de") !== "perfil" || !slug) return null;
+  const ano = Number(p.get("ano"));
+  return { slug, ano: ano === anoDosDados || ano === anoDosDados - 1 ? ano : null };
+}
+
+/** O link de volta ao perfil de origem, no ano em que a pessoa estava. `null` se não há para onde voltar. */
+export function linkDeVolta(
+  origem: Origem | null,
+  resumos: Record<number, Resumo[]>,
+  anoDosDados: number,
+): { nome: string; href: string } | null {
+  if (!origem) return null;
+  const r = resumos[origem.ano ?? anoDosDados]?.find((x) => x.slug === origem.slug);
+  if (!r) return null;
+  const href =
+    origem.ano !== null && r.temAno ? enderecoDoAno(r.slug, origem.ano, r.anoPadrao) : `/senador/${r.slug}/`;
+  return { nome: tituloNome(r.nome), href };
+}
+
+/**
+ * As guias do perfil, lado a lado. Cada uma traz só o que foi provado para os dois. São seis no ano dos
+ * dados; no anterior, salário e gabinete saem quando nenhum dos dois os tem, porque valem para um instante.
+ */
+export function guias(a: Resumo, b: Resumo, ano: number, anoDosDados: number = ano): Guia[] {
   const A = tituloNome(a.nome);
   const B = tituloNome(b.nome);
   const vazio = { diferenca: null, maior: null } as const;
@@ -144,21 +208,22 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
     const lado = (r: Resumo): Lado | null =>
       r.salario && {
         principal: reais(r.salario.liquida),
-        sub: `depois dos descontos · salário-base ${reais(r.salario.base)}`,
+        sub: `depois dos descontos, em ${nomeMes(r.salario.mes)}`,
+        extra: `Salário-base: ${reais(r.salario.base)}`,
         num: r.salario.liquida,
       };
     if (!a.salario || !b.salario) {
       return { ...base, a: lado(a), b: lado(b), ...vazio, frase: semDado(A, B, !!a.salario, !!b.salario) };
     }
     const n = numerica(a.salario.liquida, b.salario.liquida, reais, {
-      maisA: `Depois dos descontos, ${A} fica com {dif} a mais.`,
-      maisB: `Depois dos descontos, ${B} fica com {dif} a mais.`,
-      igual: "Os dois ficam com o mesmo valor depois dos descontos.",
+      maisA: `Depois dos descontos, ${A} recebe {dif} a mais que ${B}.`,
+      maisB: `Depois dos descontos, ${B} recebe {dif} a mais que ${A}.`,
+      igual: "Depois dos descontos, os dois recebem o mesmo valor.",
     });
     const complemento =
       a.salario.base === b.salario.base
-        ? ` O salário-base dos dois é igual: ${reais(a.salario.base)}.`
-        : ` O salário-base é ${reais(a.salario.base)} para ${A} e ${reais(b.salario.base)} para ${B}.`;
+        ? ` O salário-base é o mesmo para os dois: ${reais(a.salario.base)}.`
+        : ` O salário-base de ${A} é ${reais(a.salario.base)}, e o de ${B}, ${reais(b.salario.base)}.`;
     return { ...base, a: lado(a), b: lado(b), ...n, frase: n.frase + complemento };
   };
 
@@ -167,21 +232,26 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
     const lado = (r: Resumo): Lado | null =>
       r.verba && {
         principal: reaisMil(r.verba.total),
-        sub: `${r.verba.periodo}, média de ${reaisMil(r.verba.media)} por mês`,
+        sub:
+          r.verba.meses.length > 1
+            ? `Média de ${reaisMil(r.verba.media)} por mês, ${r.verba.periodo}`
+            : `Valor registrado ${r.verba.periodo}`,
         num: r.verba.total,
       };
     if (!a.verba || !b.verba) {
       return { ...base, a: lado(a), b: lado(b), ...vazio, frase: semDado(A, B, !!a.verba, !!b.verba) };
     }
     const n = numerica(a.verba.total, b.verba.total, reaisMil, {
-      maisA: `${A} usou {dif} a mais da verba em ${ano}.`,
-      maisB: `${B} usou {dif} a mais da verba em ${ano}.`,
-      igual: `Os dois usaram o mesmo valor da verba em ${ano}.`,
+      maisA: `Em ${ano}, ${A} usou {dif} a mais da verba do mandato que ${B}.`,
+      maisB: `Em ${ano}, ${B} usou {dif} a mais da verba do mandato que ${A}.`,
+      igual: `Em ${ano}, os dois usaram o mesmo valor da verba do mandato.`,
     });
+    // Quando os totais são de meses diferentes, a frase só diz quais são. A média já aparece em cada lado.
+    const cobre = (periodo: string) => (periodo.startsWith("em ") ? `são só de ${periodo.slice(3)}` : `vão ${periodo}`);
     const aviso =
       a.verba.periodo === b.verba.periodo
         ? ""
-        : " Os períodos com notas não são os mesmos; a média por mês ajuda a comparar.";
+        : ` Repare que os meses não são os mesmos: as notas de ${A} ${cobre(a.verba.periodo)}, e as de ${B} ${cobre(b.verba.periodo)}.`;
     return { ...base, a: lado(a), b: lado(b), ...n, frase: n.frase + aviso };
   };
 
@@ -189,7 +259,7 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
     const base = { id: "categorias", titulo: "Em que usou a verba?" } as const;
     const lado = (r: Resumo): Lado | null => {
       const maior = r.verba?.categorias[0];
-      return maior ? { principal: maior.nome, sub: `${maior.pct}% da verba`, num: maior.pct } : null;
+      return maior ? { principal: maior.nome, sub: `${maior.pct}% do total`, num: maior.pct } : null;
     };
     const ma = a.verba?.categorias[0];
     const mb = b.verba?.categorias[0];
@@ -204,8 +274,8 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
       maior: null,
       diferenca: null,
       frase: mesma
-        ? `A maior fatia dos dois é ${ma.nome}: ${ma.pct}% da verba de ${A} e ${mb.pct}% da de ${B}.`
-        : `A maior fatia de ${A} foi ${ma.nome} (${ma.pct}%). A de ${B} foi ${mb.nome} (${mb.pct}%).`,
+        ? `A categoria em que os dois mais usaram a verba foi ${ma.nome}: ${ma.pct}% do total de ${A} e ${mb.pct}% do total de ${B}.`
+        : `A categoria em que ${A} mais usou a verba foi ${ma.nome} (${ma.pct}% do total). Já ${B} usou mais em ${mb.nome} (${mb.pct}% do total).`,
     };
   };
 
@@ -215,20 +285,17 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
     na: number | null,
     nb: number | null,
     [um, varios]: [string, string],
-    sub: string,
-    mais: (quem: string) => string,
-    igual: string,
+    [subUm, subVarios]: [string, string],
+    frases: { diferentes: (na: number, nb: number, dif: string) => string; iguais: (n: number) => string },
   ): Guia => {
-    const lado = (n: number | null): Lado | null => (n !== null ? { principal: plural(n, um, varios), sub, num: n } : null);
+    const lado = (n: number | null): Lado | null =>
+      n !== null ? { principal: plural(n, um, varios), sub: n === 1 ? subUm : subVarios, num: n } : null;
     if (na === null || nb === null) {
       return { id, titulo, a: lado(na), b: lado(nb), ...vazio, frase: semDado(A, B, na !== null, nb !== null) };
     }
-    const n = numerica(na, nb, (d) => plural(d, um, varios), {
-      maisA: mais(A),
-      maisB: mais(B),
-      igual,
-    });
-    return { id, titulo, a: lado(na), b: lado(nb), ...n };
+    const n = numerica(na, nb, (d) => plural(d, um, varios), { maisA: "", maisB: "", igual: "" });
+    const frase = na === nb ? frases.iguais(na) : frases.diferentes(na, nb, n.diferenca!);
+    return { id, titulo, a: lado(na), b: lado(nb), ...n, frase };
   };
 
   const moradia = (): Guia => {
@@ -236,13 +303,28 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
     const lado = (r: Resumo): Lado | null =>
       r.moradia && {
         principal: r.moradia.texto,
-        sub: r.moradia.usados === 0 ? "nenhum mês do ano" : `em ${r.moradia.usados} de ${r.moradia.meses} meses`,
+        sub: r.moradia.usados === 0 ? "em nenhum mês do ano" : usoTexto(r.moradia.usados, r.moradia.meses),
         num: r.moradia.usados,
       };
-    const descreve = (r: Resumo) =>
-      !r.moradia || r.moradia.usados === 0
-        ? "não usou nenhum benefício"
-        : `${r.moradia.texto.toLowerCase()} em ${r.moradia.usados} de ${r.moradia.meses} meses`;
+    const quantos = (n: number, total: number) => {
+      if (n !== total) return `${n} de ${plural(total, "mês", "meses")}`;
+      return total === 1 ? "1 mês" : `todos os ${total} meses`;
+    };
+    /** "imóvel funcional em todos os 10 meses", ou "" para quem não usou nada. */
+    const usos = (m: NonNullable<Resumo["moradia"]>) =>
+      [
+        m.imovel > 0 ? `imóvel funcional em ${quantos(m.imovel, m.meses)}` : "",
+        m.auxilio > 0 ? `auxílio-moradia em ${quantos(m.auxilio, m.meses)}` : "",
+      ]
+        .filter(Boolean)
+        .join(" e ");
+    const descreve = (nome: string, uso: string) =>
+      uso ? `${nome} usou ${uso}.` : `${nome} não usou nenhum benefício de moradia.`;
+    /** Quando os dois têm o mesmo uso, uma frase só, sem repetir. */
+    const frase = (ua: string, ub: string) => {
+      if (ua !== ub) return `${descreve(A, ua)} ${descreve(B, ub)}`;
+      return ua ? `Os dois usaram ${ua}.` : "Nenhum dos dois usou benefício de moradia.";
+    };
     if (!a.moradia || !b.moradia) {
       return { ...base, a: lado(a), b: lado(b), ...vazio, frase: semDado(A, B, !!a.moradia, !!b.moradia) };
     }
@@ -252,8 +334,8 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
       a: lado(a),
       b: lado(b),
       maior: null,
-      diferenca: dif === 0 ? null : plural(dif, "mês", "meses"),
-      frase: `${A}: ${descreve(a)}. ${B}: ${descreve(b)}.`,
+      diferenca: dif === 0 ? null : `${plural(dif, "mês", "meses")} de uso`,
+      frase: frase(usos(a.moradia), usos(b.moradia)),
     };
   };
 
@@ -263,14 +345,26 @@ export function guias(a: Resumo, b: Resumo, ano: number): Guia[] {
     categorias(),
     contagem(
       "fornecedores", "Quem vendeu ou prestou serviço?", a.empresas, b.empresas, ["empresa", "empresas"],
-      "tiveram notas reembolsadas", (q) => `${q} teve notas de {dif} a mais.`,
-      "Os dois tiveram notas do mesmo número de empresas.",
+      ["teve notas reembolsadas", "tiveram notas reembolsadas"],
+      {
+        diferentes: (na, nb) => `${A} teve notas reembolsadas de ${empresas(na)}, e ${B}, de ${empresas(nb)}.`,
+        iguais: (n) =>
+          n === 0
+            ? "Nenhum dos dois teve notas reembolsadas de empresas."
+            : `Os dois tiveram notas reembolsadas de ${empresas(n)}.`,
+      },
     ),
     contagem(
-      "equipe", "Quantas pessoas no gabinete?", a.equipe, b.equipe, ["pessoa", "pessoas"],
-      "segundo o Senado", (q) => `O gabinete de ${q} tem {dif} a mais.`,
-      "Os dois gabinetes têm o mesmo número de pessoas.",
+      "equipe", "Quantas pessoas trabalham no gabinete?", a.equipe, b.equipe, ["pessoa", "pessoas"],
+      ["trabalha no gabinete, segundo o Senado", "trabalham no gabinete, segundo o Senado"],
+      {
+        diferentes: (na, nb, dif) =>
+          na > nb
+            ? `O gabinete de ${A} tem ${dif} a mais que o de ${B}.`
+            : `O gabinete de ${B} tem ${dif} a mais que o de ${A}.`,
+        iguais: () => "Os dois gabinetes têm o mesmo número de pessoas.",
+      },
     ),
     moradia(),
-  ];
+  ].filter((g) => ano === anoDosDados || (g.id !== "salario" && g.id !== "equipe") || g.a || g.b);
 }

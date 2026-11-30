@@ -5,7 +5,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FotoSenador } from "./FotoSenador";
 import { normaliza } from "@/lib/busca";
-import { guias, type Guia, type Lado, type Resumo } from "@/lib/comparar";
+import { enderecoDoAno } from "@/lib/anos";
+import {
+  anoDaComparacao, guias, lerOrigem, linkDeVolta, textoFatia, type Guia, type Lado, type Origem, type Resumo,
+} from "@/lib/comparar";
 import { mesCurto, nomeMes, nomePartido, reaisMil, tituloNome, usoCurto } from "@/lib/formato";
 
 type Lugar = "a" | "b";
@@ -21,6 +24,18 @@ const Seta = () => (
 const Troca = () => (
   <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
+  </svg>
+);
+
+const Voltar = () => (
+  <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M19 12H5M11 18l-6-6 6-6" />
+  </svg>
+);
+
+const Copiar = () => (
+  <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
   </svg>
 );
 
@@ -77,18 +92,22 @@ function Escolha({
         }}
       >
         <span className="cmp-av">
-          <FotoSenador codigo={r.codigo} url={r.foto_url} nome={r.nome} rotulo={`Foto oficial de ${tituloNome(r.nome)}`} />
+          {/* A chave faz a foto recomeçar a cada senador: uma falha de um não passa para o seguinte. */}
+          <FotoSenador
+            key={r.codigo}
+            codigo={r.codigo}
+            url={r.foto_url}
+            nome={r.nome}
+            rotulo={`Foto oficial de ${tituloNome(r.nome)}`}
+          />
         </span>
         <span className="cmp-pt">
-          <span className="cmp-rot">
-            <Ponto lado={lado} />
-            {lado === "a" ? "Primeiro" : "Segundo"}
-          </span>
           <b>{tituloNome(r.nome)}</b>
           <small>
             {nomePartido(r.partido)} · {r.uf}
           </small>
         </span>
+        <Ponto lado={lado} />
         <Seta />
       </button>
       {aberto ? (
@@ -144,10 +163,13 @@ function Metade({ r, lado, l, maior }: { r: Resumo; lado: Lugar; l: Lado | null;
       {l ? (
         <>
           <div className="v">{maior ? <mark>{l.principal}</mark> : l.principal}</div>
-          <div className="s">{l.sub}</div>
+          <div className="s">
+            {l.sub}
+            {l.extra ? <span>{l.extra}</span> : null}
+          </div>
         </>
       ) : (
-        <div className="v sem">Sem dado</div>
+        <div className="v sem">Sem informação</div>
       )}
     </div>
   );
@@ -168,7 +190,10 @@ function BarrasPar({ g, a, b }: { g: Guia; a: Resumo; b: Resumo }) {
         <div className="cmp-b" key={lado}>
           <span className="nm">{tituloNome(r.nome)}</span>
           <span className="t">
-            <i className={lado} style={{ width: `${Math.max((l.num ?? 0) / topo, 0.015) * 100}%` }} />
+            {/* Sem valor, sem barra: o contorno desenharia um risco mesmo com largura zero. */}
+            {(l.num ?? 0) > 0 ? (
+              <i className={lado} style={{ width: `${Math.max((l.num ?? 0) / topo, 0.015) * 100}%` }} />
+            ) : null}
           </span>
         </div>
       ))}
@@ -191,13 +216,24 @@ function MesAMes({ a, b }: { a: Resumo; b: Resumo }) {
   ).filter(([, r]) => r.verba?.maiorMes);
   return (
     <div className="cmp-mes">
-      <p className="cap">Mês a mês: cada par de barras é um mês, com os dois senadores na mesma escala.</p>
+      <p className="cap">Cada mês tem duas barras: quanto o Senado reembolsou a cada senador.</p>
       <div className="cmp-mc" role="img" aria-label="Quanto foi reembolsado em cada mês, os dois senadores no mesmo gráfico">
         {meses.map((m) => (
           <div className="g" key={m}>
             <span className="p">
-              <i className="a" style={{ height: `${((va.get(m) ?? 0) / topo) * 100}%` }} />
-              <i className="b" style={{ height: `${((vb.get(m) ?? 0) / topo) * 100}%` }} />
+              {/* Mês sem valor fica invisível, mas guarda o lugar, para o par não sair do alinhamento. */}
+              {(
+                [
+                  ["a", va.get(m) ?? 0],
+                  ["b", vb.get(m) ?? 0],
+                ] as const
+              ).map(([lado, v]) => (
+                <i
+                  key={lado}
+                  className={lado}
+                  style={v > 0 ? { height: `${(v / topo) * 100}%` } : { visibility: "hidden" }}
+                />
+              ))}
             </span>
             <span className="l">{mesCurto(m)}</span>
           </div>
@@ -208,7 +244,7 @@ function MesAMes({ a, b }: { a: Resumo; b: Resumo }) {
           {maiores.map(([lado, r]) => (
             <li key={lado}>
               <Ponto lado={lado} />
-              <b>{tituloNome(r.nome)}:</b> mês de maior uso foi {nomeMes(r.verba!.maiorMes!.mes)},{" "}
+              <b>Mês de maior uso de {tituloNome(r.nome)}:</b> {nomeMes(r.verba!.maiorMes!.mes)},{" "}
               {reaisMil(r.verba!.maiorMes!.total_centavos)}.
             </li>
           ))}
@@ -229,7 +265,7 @@ function Fatias({ a, b }: { a: Resumo; b: Resumo }) {
   const topo = Math.max(...nomes.map((n) => Math.max(pa.get(n)?.pct ?? 0, pb.get(n)?.pct ?? 0)), 1);
   return (
     <div className="cmp-fatias">
-      <p className="cap">Cada barra é a parte da verba daquele senador. O tamanho das barras vale para as duas.</p>
+      <p className="cap">As barras mostram que parte da verba de cada senador foi para cada categoria de despesa.</p>
       {nomes.map((n) => (
         <div className="cmp-fat" key={n}>
           <div className="n">{n}</div>
@@ -241,11 +277,11 @@ function Fatias({ a, b }: { a: Resumo; b: Resumo }) {
           ).map(([lado, c]) => (
             <div className="cmp-b2" key={lado}>
               <span className="t" aria-hidden="true">
-                <i className={lado} style={{ width: `${((c?.pct ?? 0) / topo) * 100}%` }} />
+                {c && c.total > 0 ? <i className={lado} style={{ width: `${(c.pct / topo) * 100}%` }} /> : null}
               </span>
               <span className="v">
                 <Ponto lado={lado} />
-                {c ? `${c.pct}% · ${reaisMil(c.total)}` : "nenhuma nota"}
+                <span>{textoFatia(c)}</span>
               </span>
             </div>
           ))}
@@ -267,7 +303,7 @@ function MaioresEmpresas({ a, b }: { a: Resumo; b: Resumo }) {
         <div key={lado}>
           <div className="quem">
             <Ponto lado={lado} />
-            As que mais receberam
+            Empresas que mais receberam
           </div>
           {r.maioresEmpresas.length > 0 ? (
             <ol>
@@ -278,7 +314,7 @@ function MaioresEmpresas({ a, b }: { a: Resumo; b: Resumo }) {
               ))}
             </ol>
           ) : (
-            <p className="s">Nenhuma empresa.</p>
+            <p className="s">Nenhuma empresa recebeu reembolso.</p>
           )}
         </div>
       ))}
@@ -314,7 +350,6 @@ function ChipsMoradia({ a, b }: { a: Resumo; b: Resumo }) {
 
 function Cartao({ g, a, b }: { g: Guia; a: Resumo; b: Resumo }) {
   const comBarras = g.id !== "categorias" && g.id !== "moradia";
-  const quemTemMais = g.maior === "a" ? a : g.maior === "b" ? b : null;
   return (
     <section className="cmp-card" aria-labelledby={`cmp-${g.id}`}>
       <h3 id={`cmp-${g.id}`}>{g.titulo}</h3>
@@ -330,12 +365,6 @@ function Cartao({ g, a, b }: { g: Guia; a: Resumo; b: Resumo }) {
       {g.diferenca ? (
         <p className="cmp-dif">
           <span className="pill">Diferença: {g.diferenca}</span>
-          {quemTemMais && g.maior ? (
-            <span>
-              <Ponto lado={g.maior} />
-              {tituloNome(quemTemMais.nome)} tem mais
-            </span>
-          ) : null}
         </p>
       ) : null}
       <p className="cmp-frase">{g.frase}</p>
@@ -346,39 +375,59 @@ function Cartao({ g, a, b }: { g: Guia; a: Resumo; b: Resumo }) {
 // ---------------------------------------------------------------------------
 // A tela
 // ---------------------------------------------------------------------------
-/** Compara dois senadores guia a guia, lado a lado (D050). */
+/** Compara dois senadores guia a guia, lado a lado, num mesmo ano (D050). */
 export function Comparador({
-  resumos, ano, atualizadoEm, inicial,
+  resumos, anoDosDados, atualizadoEm, inicial,
 }: {
-  resumos: Resumo[];
-  ano: number;
+  /** Ano -> um resumo por senador, para o ano dos dados e o anterior. */
+  resumos: Record<number, Resumo[]>;
+  anoDosDados: number;
   atualizadoEm: string;
   inicial: [string, string];
 }) {
   const [sa, setSa] = useState(inicial[0]);
   const [sb, setSb] = useState(inicial[1]);
+  /** O ano que a pessoa escolheu (ou que veio no link). `null`: vale o ano padrão da dupla. */
+  const [escolhido, setEscolhido] = useState<number | null>(null);
+  /** O perfil de onde a pessoa veio, para o link de volta. */
+  const [origem, setOrigem] = useState<Origem | null>(null);
   const [pronto, setPronto] = useState(false);
   const [copia, setCopia] = useState<"" | "ok" | "erro">("");
+  const anos = [anoDosDados, anoDosDados - 1];
 
-  // O endereço guarda a escolha (?a=...&b=...), para o link da comparação poder ser compartilhado.
+  // O endereço guarda a escolha (?a=...&b=...&ano=...), para o link da comparação poder ser compartilhado.
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    const existe = (s: string | null) => (s && resumos.some((r) => r.slug === s) ? s : null);
+    const todos = resumos[anoDosDados];
+    const existe = (s: string | null) => (s && todos.some((r) => r.slug === s) ? s : null);
     const x = existe(p.get("a")) ?? inicial[0];
     let y = existe(p.get("b")) ?? inicial[1];
-    if (x === y) y = [inicial[0], inicial[1]].find((s) => s !== x) ?? resumos.find((r) => r.slug !== x)!.slug;
+    if (x === y) y = [inicial[0], inicial[1]].find((s) => s !== x) ?? todos.find((r) => r.slug !== x)!.slug;
+    const pedido = Number(p.get("ano"));
     setSa(x);
     setSb(y);
+    setEscolhido(pedido === anoDosDados || pedido === anoDosDados - 1 ? pedido : null);
+    // A origem chega no endereço e passa para o histórico do navegador: assim sobrevive a recarregar a
+    // página, sem ir junto no link que a pessoa copia.
+    const guardada = (window.history.state as { origem?: Origem } | null)?.origem;
+    setOrigem(lerOrigem(window.location.search, anoDosDados) ?? guardada ?? null);
     setPronto(true);
-  }, [resumos, inicial]);
+  }, [resumos, anoDosDados, inicial]);
+
+  const achar = (ano: number, slug: string, reserva: number) =>
+    resumos[ano].find((r) => r.slug === slug) ?? resumos[ano][reserva];
+  const ano = escolhido ?? anoDaComparacao(achar(anoDosDados, sa, 0), achar(anoDosDados, sb, 1), anoDosDados);
 
   useEffect(() => {
-    if (pronto) window.history.replaceState(null, "", `${window.location.pathname}?a=${sa}&b=${sb}`);
-  }, [pronto, sa, sb]);
+    if (pronto) window.history.replaceState({ origem }, "", `${window.location.pathname}?a=${sa}&b=${sb}&ano=${ano}`);
+  }, [pronto, sa, sb, ano, origem]);
 
-  const a = resumos.find((r) => r.slug === sa) ?? resumos[0];
-  const b = resumos.find((r) => r.slug === sb) ?? resumos[1];
-  const lista = useMemo(() => guias(a, b, ano), [a, b, ano]);
+  const a = achar(ano, sa, 0);
+  const b = achar(ano, sb, 1);
+  const lista = useMemo(() => guias(a, b, ano, anoDosDados), [a, b, ano, anoDosDados]);
+  const perfilDe = (r: Resumo) =>
+    r.temAno ? enderecoDoAno(r.slug, ano, r.anoPadrao) : `/senador/${r.slug}/`;
+  const volta = linkDeVolta(origem, resumos, anoDosDados);
 
   const copiar = async () => {
     try {
@@ -393,7 +442,7 @@ export function Comparador({
   return (
     <>
       <div className="cmp-bar">
-        <Escolha lado="a" r={a} outro={b} resumos={resumos} aoEscolher={setSa} />
+        <Escolha lado="a" r={a} outro={b} resumos={resumos[ano]} aoEscolher={setSa} />
         <button
           type="button"
           className="cmp-troca"
@@ -406,14 +455,37 @@ export function Comparador({
         >
           <Troca />
         </button>
-        <Escolha lado="b" r={b} outro={a} resumos={resumos} aoEscolher={setSb} />
+        <Escolha lado="b" r={b} outro={a} resumos={resumos[ano]} aoEscolher={setSb} />
       </div>
 
       <div className="cmp-meta">
-        <span>Dados de {ano}, atualizados em {atualizadoEm}.</span>
-        <button type="button" className="cmp-copiar" onClick={copiar}>
-          {copia === "ok" ? "Link copiado" : copia === "erro" ? "Não foi possível copiar" : "Copiar o link desta comparação"}
-        </button>
+        <div className="cmp-data">
+          <div className="cmp-anos" role="group" aria-label="Ano dos números">
+            {anos.map((y) => (
+              <button key={y} type="button" aria-pressed={y === ano} onClick={() => setEscolhido(y)}>
+                <span className="sr">Números de </span>
+                {y}
+              </button>
+            ))}
+          </div>
+          <span>atualizados em {atualizadoEm}</span>
+        </div>
+        <div className="cmp-acoes">
+          {volta ? (
+            <Link
+              href={volta.href}
+              className="cmp-acao"
+              title={`Voltar ao perfil de ${volta.nome}`}
+              aria-label={`Voltar ao perfil de ${volta.nome}`}
+            >
+              <Voltar /> Voltar ao perfil
+            </Link>
+          ) : null}
+          <button type="button" className="cmp-acao" onClick={copiar}>
+            <Copiar />{" "}
+            {copia === "ok" ? "Link copiado" : copia === "erro" ? "Não foi possível copiar" : "Copiar o link"}
+          </button>
+        </div>
       </div>
 
       {lista.map((g) => (
@@ -423,14 +495,14 @@ export function Comparador({
       <div className="more">
         <h3>De onde vêm estes números</h3>
         <p>
-          São os mesmos números do perfil de cada senador, de {ano}, com a mesma conferência entre as
-          publicações do Senado. Onde um dos dois não tem dado comprovado, a tela diz “sem dado” e não
-          estima nada. As barras e os destaques mostram só qual número é maior: não dizem se é melhor ou pior.
+          São os mesmos números do perfil de cada senador, de {ano}, conferidos entre as publicações do Senado.
+          Quando não há informação comprovada de um dos dois, aparece “Sem informação”: não fazemos estimativas. O
+          destaque em verde mostra só qual número é maior, e não se isso é melhor ou pior.
         </p>
         <p>
           Mostramos valores, não dizemos se algo está dentro ou fora da lei.{" "}
-          <Link href={`/senador/${a.slug}/`}>Perfil de {tituloNome(a.nome)}</Link> ·{" "}
-          <Link href={`/senador/${b.slug}/`}>Perfil de {tituloNome(b.nome)}</Link>
+          <Link href={perfilDe(a)}>Perfil de {tituloNome(a.nome)}</Link> ·{" "}
+          <Link href={perfilDe(b)}>Perfil de {tituloNome(b.nome)}</Link>
         </p>
       </div>
     </>

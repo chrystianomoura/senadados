@@ -85,7 +85,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 
 ### 4.3 Ranking e comparação
 - **Ranking** do uso da verba no ano, só entre os senadores em exercício, filtrável por estado, região e partido ([D022](decisoes.md#d022-ranking-nacional-com-contexto-de-estado-e-região)). Nunca com o rótulo "do Senado".
-- **Comparação lado a lado de dois senadores** ([D021](decisoes.md#d021-comparação-lado-a-lado-entra-no-mvp), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): feita em 24/11/2026 em `/comparar/`, com os dois escolhidos por busca (o endereço guarda a escolha) e um cartão por guia do perfil, menos o contato: salário, verba (com o mês a mês), em que usou, quem vendeu ou prestou serviço, equipe e moradia. Mostra só o ano dos dados, o que um dos dois não tem vira "sem dado", e o destaque diz só qual número é maior.
+- **Comparação lado a lado de dois senadores** ([D021](decisoes.md#d021-comparação-lado-a-lado-entra-no-mvp), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): feita em 24/11/2026 em `/comparar/`, com os dois escolhidos por busca (o endereço guarda a escolha) e um cartão por guia do perfil, menos o contato: salário, verba (com o mês a mês), em que usou, quem vendeu ou prestou serviço, equipe e moradia. Desde 30/11/2026 tem o ano atual e o anterior, o mesmo para os dois (salário e gabinete só no ano em que existem); o que um dos dois não tem vira "Sem informação", e o destaque diz só qual número é maior.
 - Não há aviso sobre "limites por estado": seria uma afirmação sobre regra. A justiça da comparação é mostrada com dados do próprio grupo.
 
 ### 4.4 Sobre os dados e glossário
