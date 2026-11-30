@@ -8,6 +8,7 @@
   --line: #e2dacb;
   --track: #e9e2d6;
   --cab: 63px; /* altura do cabeçalho fixo: 62 px + 1 px de linha */
+  --rodape: 84px;
   --lime: #c8f53a;
   --limesoft: #eef8c2;
   --serif: "Fraunces Variable", Georgia, serif;
@@ -35,7 +36,6 @@ header.top .in { max-width: 1140px; margin: 0 auto; height: 62px; box-sizing: bo
 .lay { max-width: 1140px; margin: 0 auto; padding: 26px 22px 0; display: grid; grid-template-columns: 290px 1fr; gap: 38px; }
 /* O espaço do fim da página fica dentro da coluna da direita, e não no padding da grade: assim a coluna
    da esquerda (fixa) nunca é empurrada para cima quando a página termina. */
-.lay > main { padding-bottom: 70px; }
 aside { position: sticky; top: calc(var(--cab) + 26px); align-self: start; }
 .av { flex: 0 1 auto; width: 100%; min-height: 140px; aspect-ratio: 4/5; background: var(--limesoft); border-bottom: 1.5px solid var(--ink); overflow: hidden; display: grid; place-items: center; font: 800 3.2rem/1 var(--serif); color: var(--ink); }
 /* O cartão é fixo e cabe inteiro na tela, com 16 px de folga embaixo: o nome e os dados ocupam o que
@@ -52,6 +52,16 @@ aside h1 { font: 700 1.6rem/1.15 var(--serif); margin: 0 0 14px; text-decoration
 aside dl { display: grid; grid-template-columns: auto 1fr; align-items: center; padding: 0; }
 aside dt { font: 800 0.74rem var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink2); padding: 13px 18px 13px 0; border-top: 1px dashed rgba(20, 17, 13, 0.25); }
 aside dd { margin: 0; padding: 11px 0; font: 800 1.12rem/1.2 var(--serif); letter-spacing: -0.01em; text-align: right; color: var(--ink); border-top: 1px dashed rgba(20, 17, 13, 0.25); }
+
+/* ===== rodapé: autoria e perfis (D054) ===== */
+.rodape { height: var(--rodape); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 6px 14px; padding: 0 16px; border-top: 1px solid rgba(20, 17, 13, 0.3); }
+.rodape p { margin: 0; font: 700 0.95rem var(--sans); color: var(--ink); }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.rodape a { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--card); color: var(--ink); }
+.rodape a:focus-visible { background: var(--limesoft); }
+@media (hover: hover) { .rodape a:hover { background: var(--limesoft); } }
+.rodape svg { width: 20px; height: 20px; fill: currentColor; }
+.lay .rodape { margin-top: 26px; } /* no perfil, o rodapé fica na coluna da direita */
 
 /* ===== resumo ===== */
 .sumhead { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; }
@@ -155,7 +165,7 @@ h1, h2, h3, h4, .qt, .lb, .tag, .sum .s { text-wrap: balance; }
 dd, .v, .hb .n { overflow-wrap: break-word; }
 
 /* ===== página de erro (404) ===== */
-.erro { max-width: 1140px; margin: 0 auto; padding: 26px 22px 70px; }
+.erro { max-width: 1140px; margin: 0 auto; padding: 26px 22px 40px; }
 .erro h1 { font: 800 clamp(1.8rem, 4vw, 2.6rem) / 1.1 var(--serif); margin: 0 0 8px; }
 .erro > p { color: var(--ink2); max-width: 62ch; }
 .erro a { color: var(--ink); font-weight: 700; }
@@ -179,7 +189,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 
 /* ===== home ===== */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.home { max-width: 1140px; margin: 0 auto; padding: 22px 22px 70px; }
+.home { max-width: 1140px; margin: 0 auto; padding: 22px 22px 40px; }
 .secao-titulo { display: table; margin: 48px auto 20px; padding: 0.06em 0.3em 0.1em; font: 800 clamp(1.8rem, 4.4vw, 2.6rem) / 1.1 var(--serif); letter-spacing: -0.02em; text-align: center; background: var(--lime); border-radius: 10px; }
 
 .busca { display: grid; gap: 12px; grid-template-columns: 2fr 1fr 1fr auto; align-items: end; margin-top: 16px; }
@@ -260,7 +270,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 }
 
 /* Página "Verificações" (escopo.md, tela 4.5) */
-.verif { max-width: 900px; margin: 0 auto; padding: 26px 22px 80px; color: var(--ink2); }
+.verif { max-width: 900px; margin: 0 auto; padding: 26px 22px 40px; color: var(--ink2); }
 .verif h1 { font: 800 clamp(1.9rem, 4vw, 2.8rem) / 1.1 var(--serif); color: var(--ink); margin: 0 0 10px; }
 .verif h2 { font: 800 1.6rem / 1.2 var(--serif); color: var(--ink); margin: 38px 0 12px; }
 .verif h3 { font: 800 1.3rem / 1.25 var(--serif); color: var(--ink); margin: 0 0 8px; }
@@ -291,7 +301,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 /* O fim da página tem a altura da tela, para o atalho do último título também parar no alto, como os outros.
    Os atalhos não pedem folga própria: o `html` já desconta o cabeçalho fixo. */
 .verif.sobre { padding-bottom: 0; }
-.sobre-fim { min-height: calc(100vh - var(--cab) - 13px); min-height: calc(100svh - var(--cab) - 13px); padding-bottom: 24px; }
+.sobre-fim { min-height: calc(100vh - var(--cab) - 13px - var(--rodape)); min-height: calc(100svh - var(--cab) - 13px - var(--rodape)); padding-bottom: 24px; }
 .sobre .aviso-verif { text-align: center; }
 .sobre .aviso-verif span { display: block; }
 .sobre h2.centro { text-align: center; }
@@ -332,7 +342,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 
 /* ===== comparar dois senadores (D021, D050) ===== */
 /* --cmp-b: a cor do segundo senador. Não é o verde, que aqui já marca o destaque do número maior. */
-.comp { --cmp-b: #7c5ce6; max-width: 900px; margin: 0 auto; padding: 22px 22px 80px; }
+.comp { --cmp-b: #7c5ce6; max-width: 900px; margin: 0 auto; padding: 22px 22px 40px; }
 .comp h1 { font: 800 clamp(2rem, 5.4vw, 3.2rem) / 1.12 var(--serif); letter-spacing: -0.02em; text-align: center; margin: 18px 0 22px; text-wrap: balance; }
 .comp h1 mark { white-space: nowrap; background: var(--lime); box-shadow: none; padding: 0 0.18em; border-radius: 10px; }
 
@@ -434,7 +444,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-chips .chip { font-size: 0.8rem; padding: 2px 10px; }
 
 @media (max-width: 560px) {
-  .comp { padding: 16px 16px 70px; }  .cmp-bar { margin: 0 -16px; padding: 8px 16px; gap: 6px; }
+  .comp { padding: 16px 16px 40px; }  .cmp-bar { margin: 0 -16px; padding: 8px 16px; gap: 6px; }
   .cmp-pk { padding: 5px 7px 5px 5px; gap: 6px; border-radius: 14px; }
   .cmp-av { width: 30px; border-radius: 8px; }
   /* no celular o nome quebra em até duas linhas, em vez de ser cortado */

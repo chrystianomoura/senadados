@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Cabecalho } from "@/components/base";
+import { Rodape } from "@/components/Rodape";
 import { LinkComOrigem, Voltar } from "@/components/Voltar";
 import { destinos, metadados } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
@@ -277,6 +278,7 @@ export default function PaginaSobreOsDados() {
           <Voltar destinos={paraVoltar} />
         </section>
       </main>
+      <Rodape />
     </>
   );
 }

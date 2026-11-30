@@ -50,6 +50,7 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Busca** por nome (homem ou mulher, sem exigir acento), com filtro por estado e partido, e o selo "N senadores em exercício".
 - **Links:** "Saiba de onde vêm" leva a "Sobre os dados" (cartão "Dados oficiais") e "Veja o que foi conferido", a "Verificações" (cartão "Só o comprovado").
 - **Não há:** destaques que comparam o grupo todo, nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
+- **Rodapé em todas as telas:** a autoria, com o LinkedIn e o GitHub de quem mantém o projeto ([D054](decisoes.md#d054-rodapé-com-a-autoria-e-os-perfis-do-mantenedor)).
 
 ### 4.2 Perfil do senador (a tela principal)
 Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar.

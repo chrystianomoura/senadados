@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { BuscaSenadores } from "@/components/BuscaSenadores";
 import { Cabecalho } from "@/components/base";
+import { Rodape } from "@/components/Rodape";
 import { AberturaMosaico } from "@/components/abertura/Mosaico";
 import { lista } from "@/lib/dados";
 
@@ -51,6 +52,7 @@ export default function Inicio() {
         <h2 className="secao-titulo">Encontre um senador</h2>
         <BuscaSenadores senadores={senadores} />
       </main>
+      <Rodape />
     </>
   );
 }

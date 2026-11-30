@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AbreCartao } from "./AbreCartao";
 import { FotoSenador } from "./FotoSenador";
 import { Barras, GraficoMensal, Linha, Origem, Pergunta } from "./perguntas";
+import { Rodape } from "./Rodape";
 import { TrocarAno } from "./TrocarAno";
 import {
   dataBr, mandatoTexto, mesAno, nomeEstado, nomeMes, nomePartido, periodo, periodoAno, reais, reaisMil, telefone,
@@ -526,6 +527,7 @@ export function PerfilPagina({
             </Link>
           </p>
         </div>
+        <Rodape />
       </main>
     </div>
   );

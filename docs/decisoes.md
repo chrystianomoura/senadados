@@ -66,6 +66,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D051 | Sem ranking entre os senadores | Aceita (substitui a D022) |
 | D052 | Página "Sobre os dados": frases do Senado onde existem | Aceita (implementada em 30/11/2026) |
 | D053 | Sem canal para reportar erro nem registro de correções | Aceita (30/11/2026) |
+| D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
 
 ---
 
@@ -756,4 +757,12 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Decisão (30/11/2026, do mantenedor):** os dois **saem do escopo**. Com isso, as telas do site previstas para a versão 1 estão feitas.
 - **Por quê:** decisão do mantenedor. O motivo não foi registrado.
 - **Consequência:** o site não oferece um caminho para o visitante avisar de um erro. As correções continuam visíveis no repositório: nas decisões, no [verificacoes.md](verificacoes.md) e no histórico de commits.
+- **Status:** aceita.
+
+## D054: Rodapé com a autoria e os perfis do mantenedor
+
+- **Contexto:** o rodapé foi removido em 20/11/2026 ([D046](#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)). Antes de publicar, o mantenedor pediu um rodapé com o nome dele.
+- **Decisão (30/11/2026):** todas as páginas terminam com **"© Chrystiano Moura"** e dois ícones, com os links para o **LinkedIn** e o **GitHub** dele. No perfil do senador, o rodapé fica dentro da coluna da direita, para o cartão da esquerda continuar sem se mover. Na mesma revisão, no celular o "Limpar filtros" da página inicial passou a ficar centralizado, e os endereços longos do Senado na página "Verificações" passaram a quebrar a linha (estouravam a largura da tela).
+- **Por quê:** o projeto é de portfólio, e o rodapé diz quem o fez.
+- **De fora:** o rodapé não traz outros dados pessoais, nem repete a fonte dos dados, que continua em cada guia e em "Sobre os dados" ([D009](#d009-citação-da-fonte-em-toda-página)).
 - **Status:** aceita.
