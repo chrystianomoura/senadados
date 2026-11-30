@@ -22,7 +22,7 @@ Todos gratuitos e **sem chave**.
 
 **Como o Senado descreve a moradia** (página de transparência): o auxílio-moradia é para quem "não ocupa apartamentos funcionais", "com a finalidade de cobrir despesas com aluguel ou diária de hotel". A página **não diz** que o imóvel fica em Brasília.
 
-**Desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)).** Os resultados desta seção são **de 18/11/2026**, e os de 2008 a 2024 são **registro histórico** que não é mais refeito. Os números mais recentes (23/11/2026, só 2025 e 2026) estão no fim, em [Recarga de 23/11/2026](#recarga-de-23112026).
+**Desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)).** Os resultados desta seção são **de 18/11/2026**, e os de 2008 a 2024 são **registro histórico** que não é mais refeito. Os números mais recentes (30/11/2026, só 2025 e 2026) estão no fim, em [Recarga de 30/11/2026](#recarga-de-30112026).
 
 ## Resultados
 
@@ -153,9 +153,9 @@ Comparei endereço do gabinete, telefones e e-mail da API (`senadores`) com a se
 
 ## Pendências de prova
 
-- Moradia: os **4 casos** pendentes (a lista de hoje difere do último mês da página mensal; reconferir quando ela incluir novembro). A verificação diária faz isso sozinha.
-- Salário: 2 suplentes que assumiram em outubro, um com duas matrículas de mesmo nome e outro com folha suplementar com valores. Ficam sem salário; a verificação reconfere quando a folha de novembro sair.
-- Equipe: 1 efetivo a mais no resumo do gabinete de Camilo Santana, sem explicação. A equipe desse gabinete fica oculta; os outros 80 aparecem.
+- Moradia: os **5 casos** pendentes de [30/11/2026](#recarga-de-30112026) (a lista de hoje difere do último mês da página mensal, que ainda vai até outubro). A verificação diária reconfere.
+- Salário: os **4 casos** sem explicação de [30/11/2026](#recarga-de-30112026) (3 com folha suplementar com valores e 1 que o portal informa como desligado). Ficam sem salário.
+- Equipe: os **3 gabinetes** sem explicação de [30/11/2026](#recarga-de-30112026). A equipe deles fica oculta; os outros 78 aparecem.
 - Cota de 2008 e 2009: o resumo de 2008 está vazio e o de 2009 é menor que as despesas; só o Senado pode explicar. Ficam ocultos.
 - Escritórios de apoio: contagem contra a página de cada senador (hoje fora do MVP).
 - Entender: por que o resumo deixa de fora as linhas sem categoria (276 entre 2023 e 2026, só em exercício, em 18/11/2026); o que são os valores negativos, os 56 documentos em formato fora do padrão e as 4 despesas com data no futuro; até que ano a API de recursos (`?ano=`) devolve dados.
@@ -179,3 +179,18 @@ Coleta, limpeza e verificações refeitas do zero em 23/11/2026, cinco dias depo
 - **Salário:** 79 de 81, com os mesmos 2 suplentes sem explicação (folha de outubro).
 - **Cota:** pequenas diferenças entre 18 e 23/11 (por exemplo, 2025 passou de 6 para 5 explicados) acompanham o que o Senado continua publicando e a troca de suplente. 2008 e 2009 seguem com 5 sem explicação cada.
 - **Perfil (novo):** 81 de 81 idênticos na foto e no mandato.
+
+## Recarga de 30/11/2026
+
+Coleta, limpeza e verificações refeitas em 30/11/2026 e gravadas no banco na nuvem no mesmo dia, com o OK do mantenedor depois do ensaio. Foram 38.745 despesas de 2025 e 2026. As **causas das diferenças não foram investigadas** desta vez.
+
+- **Quem mudou na lista:** Wellington Dias saiu e Jussara Lima (1º suplente, PI) entrou. São **70 titulares e 11 suplentes**.
+- **Cota:** 2026 com 73 idênticos e 7 explicados (80 senadores com valores); 2025 com 67 e 6 (73). Nenhum sem explicação. Em relação a 23/11, entre quem está nas duas listas, 45 senadores têm total maior em 2026 e nenhum menor; os totais de 2025 não mudaram.
+- **Equipe: 78 idênticos e 3 sem explicação.** Camilo Santana (o resumo traz 1 efetivo que a lista de servidores não tem), Fabiano Contarato (16 comissionados no resumo contra 14 na lista) e Marcio Bittar (26 contra 25). Esperidião Amin e Nelsinho Trad Filho voltaram a conferir. O número de pessoas mudou em 10 gabinetes (a maior mudança: Izalci Lucas, de 35 para 23). 3 de 81 é 3,7%; o freio da D037 age a partir de 5 gabinetes.
+- **Salário (folha de novembro): 77 aparecem e 4 não têm explicação.** Esperidião Amin, Flávio Arns e Sargento Reginauro (há folha suplementar com valores no mês) e Jussara Lima (o portal informa a situação "DESLIGADO", embora o nome esteja na lista em exercício). Leany Lemos e Renzo Braz passaram a aparecer. O salário-base não mudou; entre quem aparecia nas duas cargas, o valor depois dos descontos mudou para 3. **4 de 81 é 4,9%: um quinto caso esconderia o salário de todos.**
+- **Moradia de 2026:** 76 aparecem (75 idênticos e 1 explicado) e 5 ficam pendentes: Angelo Coronel, Astronauta Marcos Pontes, Flávio Arns, Hamilton Mourão e Jaques Wagner (a lista de hoje sobre o auxílio-moradia difere do último mês da página mensal, 10/2026). **2025:** 80 idênticos e 1 explicado.
+- **Contato:** endereço, 81 idênticos; telefones, 66 idênticos e 15 explicados (aparece para 81); e-mail, 81 idênticos (aparece para 79).
+- **Perfil:** 81 de 81 idênticos na foto e no mandato.
+- **CPF:** nenhum nos 7.138 nomes de empresa do banco na nuvem nem nas 38.219 linhas com nome do banco local ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
+- **De ponta a ponta:** `ferramentas/conferencia/dados.py` comparou a nuvem, o banco local, os arquivos do site e as despesas brutas (153 totais, 0 diferenças), e `site.py` não achou erros.
+- **Imagens das divergências:** refeitas no mesmo dia, às 17h41 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)). Os cinco casos continuam valendo.
