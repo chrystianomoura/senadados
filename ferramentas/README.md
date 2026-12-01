@@ -33,6 +33,7 @@ sh ferramentas/conferencia/testar.sh
 |---|---|
 | `conferencia/testar.sh` | Chama os testes do código e os scripts abaixo, um a um, e resume o que passou |
 | `conferencia/dados.py` | Banco da nuvem, banco local, JSON do site e despesas brutas do Senado: somas, verificações e cada bloco do perfil |
+| `conferencia/brutos.py` | Recalcula, **sem usar o código do pipeline**, a verba (total, meses, categorias) e os fornecedores (10 maiores empresas, nomes e grupos sem nome) a partir das despesas brutas do Senado e compara com o site, para os 81 senadores nos dois anos. Com `--mutacoes`, estraga os dados de propósito de 17 jeitos e exige que cada um seja acusado. Só precisa de `data/raw/` e `web/dados/` (sem `.env`, sem rede) |
 | `conferencia/permissoes.py` | O que cada papel do banco consegue e não consegue fazer (D042) |
 | `conferencia/links.py` | Links relativos e âncoras de todos os `.md` |
 | `conferencia/privacidade.py` | CPF, segredos, e-mails e caminhos no site gerado e no histórico do git; limites do Cloudflare Pages |

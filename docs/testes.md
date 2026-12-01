@@ -27,6 +27,7 @@ sh ferramentas/conferencia/testar.sh
 | `links-dos-docs` | Links e âncoras de todos os documentos |
 | `privacidade` | CPF, e-mail de fora do Senado, caminho deste computador, senha ou chave no site gerado e em todo o histórico do git; limites do Cloudflare Pages |
 | `html` | Texto estragado, palavras de culpa, links e imagens quebrados, botões de ano |
+| `brutos` | **Sem usar o código do pipeline**, recalcula a verba (total, cada mês, cada categoria) e os fornecedores (10 maiores empresas, nome, quantidade, total, grupos sem nome) a partir das despesas brutas e compara com o site, para os 81 senadores nos dois anos. Depois estraga os dados de propósito, de 17 jeitos, e exige que cada um seja acusado ([prova.md](prova.md)) |
 | `dados` | Despesas brutas do Senado, banco local, banco da nuvem e arquivos do site com os mesmos números |
 | `permissoes-do-banco` | O que cada papel do banco consegue e não consegue fazer |
 | `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada número do perfil contra o arquivo de dados** |
