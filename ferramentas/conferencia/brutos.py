@@ -19,6 +19,10 @@ Uso, a partir da raiz (não precisa de .env nem de rede):
   python3 ferramentas/conferencia/brutos.py              confere os dados
   python3 ferramentas/conferencia/brutos.py --mutacoes   e prova que o teste sabe falhar: estraga os dados de
                                                          propósito, de várias formas, e exige que cada uma seja acusada
+  uv run --project pipeline python -I ferramentas/conferencia/brutos.py --fotos-oficiais [--mutacoes]
+                                                         baixa as fotos oficiais (uma por vez, só em memória) e confere
+                                                         que cada cópia do site é a foto do senador, e não a de outro
+                                                         (precisa de rede e do Pillow, que o ambiente do pipeline traz)
 Termina com a contagem de ERROS; zero é o esperado. Sai com falha se houver erro ou uma mutação passar sem ser acusada.
 """
 
@@ -439,6 +443,172 @@ def conferir_cadastro(site, fontes):
     return erros, n
 
 
+# --- o conteúdo das fotos ---------------------------------------------------------------------------------------
+USER_AGENT = "senadados-pipeline/0.1 (conferencia)"
+GRADE = (
+    32,
+    40,
+)  # a foto reduzida a 32 por 40 pontos em tons de cinza: dá para saber de quem é, e não os detalhes
+# Diferença média (0 a 255) entre a cópia e a oficial. Julgamento: em 01/12/2026 a pior cópia difere 0,8 e a oficial
+# mais parecida de OUTRO senador difere 20,4.
+LIMITE_COPIA_GRANDE = 4.0
+LIMITE_COPIA_PEQUENA = 6.0  # diferença média entre a cópia pequena e a grande do mesmo senador
+
+
+def impressao(dados):
+    """A imagem recortada ao meio na proporção da GRADE e reduzida, em tons de cinza (0 a 255). Precisa do Pillow.
+
+    As cópias do site são recortes centrais na proporção 4 por 5 (D047), e há fotos oficiais mais largas.
+    """
+    import io
+
+    from PIL import Image
+
+    amostragem = getattr(getattr(Image, "Resampling", Image), "LANCZOS")  # noqa: B009
+    with Image.open(io.BytesIO(dados)) as imagem:
+        largura, altura = imagem.size
+        alvo = GRADE[0] / GRADE[1]
+        if largura / altura > alvo:
+            nova = round(altura * alvo)
+            caixa = ((largura - nova) // 2, 0, (largura - nova) // 2 + nova, altura)
+        else:
+            nova = round(largura / alvo)
+            caixa = (0, (altura - nova) // 2, largura, (altura - nova) // 2 + nova)
+        return list(imagem.convert("L").crop(caixa).resize(GRADE, amostragem).getdata())
+
+
+def diferenca(a, b):
+    return sum(abs(x - y) for x, y in zip(a, b)) / len(a)  # noqa: B905
+
+
+def baixar_oficiais(enderecos):
+    """Baixa a foto de cada senador, uma por vez e com pausa, e devolve (impressões, evidências, erros).
+
+    Nada vai para o disco: cada arquivo é lido na memória, reduzido e descartado. Só o hash e o tamanho ficam.
+    Se os primeiros pedidos falharem, para e avisa, sem tentar de outro jeito.
+    """
+    import hashlib
+    import time
+    import urllib.request
+
+    impressoes, evidencias, erros, seguidas = {}, {}, [], 0
+    for codigo, url in sorted(enderecos.items()):
+        try:
+            pedido = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(pedido, timeout=60) as r:
+                corpo, tipo, final, status = (
+                    r.read(),
+                    r.headers.get_content_type(),
+                    r.geturl(),
+                    r.status,
+                )
+            seguidas = 0
+        except (
+            Exception
+        ) as erro:  # a rede pode falhar de muitos jeitos; cada um vira um erro com o motivo
+            erros.append(f"foto oficial {codigo}: não baixou ({type(erro).__name__}: {erro})")
+            seguidas += 1
+            if seguidas >= 3 and not impressoes:
+                erros.append(
+                    "três pedidos seguidos falharam logo de início: parei, sem tentar de outro jeito"
+                )
+                break
+            continue
+        problemas = []
+        if status != 200:
+            problemas.append(f"status {status}")
+        if tipo != "image/jpeg":
+            problemas.append(f"tipo {tipo}")
+        if corpo[:3] != b"\xff\xd8\xff":
+            problemas.append("não começa como um JPEG")
+        if len(corpo) < 10_000:
+            problemas.append(f"só {len(corpo)} bytes")
+        if not final.startswith("https://legis.senado.leg.br/"):
+            problemas.append(f"endereço final {final}")
+        if problemas:
+            erros.append(f"foto oficial {codigo}: " + ", ".join(problemas))
+        else:
+            impressoes[codigo] = impressao(corpo)
+        evidencias[codigo] = {
+            "bytes": len(corpo),
+            "sha256": hashlib.sha256(corpo).hexdigest(),
+            "url_final": final,
+        }
+        time.sleep(0.5)
+    return impressoes, evidencias, erros
+
+
+def impressoes_das_copias(codigos):
+    return {
+        c: {t: impressao((FOTOS / f"{c}-{t}.webp").read_bytes()) for t in TAMANHO_FOTO}
+        for c in codigos
+    }
+
+
+def conferir_conteudo(copias, oficiais):
+    """Cada cópia do site tem de ser a foto oficial do próprio senador, e não a de outro. Devolve (erros, n, folga)."""
+    erros, n = [], collections.Counter()
+    proprias, outras = [], []
+    for c, copia in sorted(copias.items()):
+        if c not in oficiais:
+            erros.append(f"foto {c}: sem foto oficial para comparar")
+            continue
+        distancias = {k: diferenca(copia["g"], o) for k, o in oficiais.items()}
+        propria = distancias[c]
+        outra = min(v for k, v in distancias.items() if k != c)
+        proprias.append(propria)
+        outras.append(outra)
+        n["foto: a cópia grande é a oficial do próprio senador"] += 1
+        if propria > LIMITE_COPIA_GRANDE:
+            erros.append(
+                f"foto {c}: a cópia difere {propria:.1f} da oficial (limite {LIMITE_COPIA_GRANDE})"
+            )
+        if propria >= outra:
+            erros.append(
+                f"foto {c}: a cópia se parece mais com a de outro senador ({outra:.1f}) do que com a própria ({propria:.1f})"
+            )
+        n["foto: a cópia pequena é a mesma imagem da grande"] += 1
+        entre_copias = diferenca(copia["p"], copia["g"])
+        if entre_copias > LIMITE_COPIA_PEQUENA:
+            erros.append(f"foto {c}: as duas cópias diferem {entre_copias:.1f}")
+    folga = (max(proprias), min(outras)) if proprias else None
+    return erros, n, folga
+
+
+def mutacoes_do_conteudo():
+    def troca(c):
+        a, b = sorted(c["copias"])[:2]
+        c["copias"][a]["g"], c["copias"][b]["g"] = c["copias"][b]["g"], c["copias"][a]["g"]
+
+    def cinza(c):
+        a = sorted(c["copias"])[0]
+        c["copias"][a]["g"] = [128] * len(c["copias"][a]["g"])
+
+    def de_outro(c):
+        a, b = sorted(c["copias"])[:2]
+        c["copias"][a]["g"] = list(c["oficiais"][b])
+
+    def pequena_de_outro(c):
+        a, b = sorted(c["copias"])[:2]
+        c["copias"][a]["p"] = list(c["copias"][b]["p"])
+
+    def espelhada(c):
+        a = sorted(c["copias"])[0]
+        g = c["copias"][a]["g"]
+        largura, altura = GRADE
+        c["copias"][a]["g"] = [
+            g[y * largura + (largura - 1 - x)] for y in range(altura) for x in range(largura)
+        ]
+
+    return [
+        ("as fotos de dois senadores trocadas", troca),
+        ("uma foto trocada por um cinza liso", cinza),
+        ("a foto de um senador no lugar da de outro", de_outro),
+        ("a cópia pequena de um senador é a de outro", pequena_de_outro),
+        ("uma foto espelhada", espelhada),
+    ]
+
+
 # --- o teste sabe falhar ---------------------------------------------------------------------------------------
 def primeiro(perfis, achar):
     """O primeiro (slug, bloco do ano) que satisfaz `achar`."""
@@ -701,7 +871,7 @@ def mutacoes_do_cadastro():
     ]
 
 
-def provar_que_sabe_falhar(site, brutos, melhor, fontes):
+def provar_que_sabe_falhar(site, brutos, melhor, fontes, conteudo=None):
     """Estraga uma cópia dos dados de cada jeito e exige que a conferência correspondente acuse."""
     if conferir(site["perfis"], brutos, melhor)[0] or conferir_cadastro(site, fontes)[0]:
         raise SystemExit("as mutações só fazem sentido com zero erros nos dados de verdade")
@@ -720,6 +890,17 @@ def provar_que_sabe_falhar(site, brutos, melhor, fontes):
         )
         if not achados:
             nao_acusadas.append(nome)
+    for nome, estraga in mutacoes_do_conteudo() if conteudo else []:
+        copia = copy.deepcopy(conteudo)
+        estraga(copia)
+        achados = conferir_conteudo(copia["copias"], copia["oficiais"])[0]
+        casos.append(nome)
+        print(
+            f"  {'acusada ' if achados else 'PASSOU  '} {nome}"
+            + (f"  ({len(achados)} erro(s))" if achados else "")
+        )
+        if not achados:
+            nao_acusadas.append(nome)
     return nao_acusadas, len(casos)
 
 
@@ -731,16 +912,45 @@ def main():
     erros, n = conferir(site["perfis"], brutos, melhor)
     erros_cadastro, n_cadastro = conferir_cadastro(site, fontes)
     erros, n = erros + erros_cadastro, n + n_cadastro
+    conteudo, folga = None, None
+    if "--fotos-oficiais" in sys.argv:
+        enderecos = {
+            p["codigo"]: p["quem_e"]["foto"]["url"]
+            for p in site["perfis"].values()
+            if p["quem_e"] and p["quem_e"]["foto"]
+        }
+        print(f"baixando {len(enderecos)} fotos oficiais, uma por vez, só em memória...")
+        oficiais, evidencias, erros_download = baixar_oficiais(enderecos)
+        copias = impressoes_das_copias(sorted(enderecos))
+        erros_foto, n_foto, folga = conferir_conteudo(copias, oficiais)
+        erros, n = erros + erros_download + erros_foto, n + n_foto
+        conteudo = {"copias": copias, "oficiais": oficiais}
+        saida = ROOT / "ferramentas/saida"
+        saida.mkdir(exist_ok=True)
+        (saida / "fotos_oficiais.json").write_text(
+            json.dumps(
+                {
+                    "baixadas_em": meta["data_referencia"],
+                    "fotos": {str(c): v for c, v in sorted(evidencias.items())},
+                },
+                indent=1,
+            )
+        )
     print(
         f"dados de {meta['data_referencia']} | anos {ini}-{fim} | senadores no site: {len(site['perfis'])}"
     )
     for tipo, qtd in sorted(n.items()):
         print(f"  {qtd:6d} {tipo}")
     print(f"campos conferidos: {sum(v for k, v in n.items() if 'não é erro' not in k)}")
+    if folga:
+        print(
+            f"fotos: a pior cópia difere {folga[0]:.1f} da oficial e a oficial mais parecida de OUTRO senador "
+            f"difere {folga[1]:.1f} (limite da cópia: {LIMITE_COPIA_GRANDE})"
+        )
     falhas = []
     if "--mutacoes" in sys.argv:
         print("o teste sabe falhar? (cada mutação precisa ser acusada)")
-        falhas, total = provar_que_sabe_falhar(site, brutos, melhor, fontes)
+        falhas, total = provar_que_sabe_falhar(site, brutos, melhor, fontes, conteudo)
         print(f"mutações acusadas: {total - len(falhas)} de {total}")
     print("ERROS:", len(erros) + len(falhas))
     for e in erros[:30]:

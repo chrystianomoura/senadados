@@ -35,7 +35,7 @@ Cada linha é um dado que aparece no site. As colunas dizem **de onde vem**, **o
 | Dado exibido | Campo no arquivo de dados | Fontes do Senado já comparadas pelo pipeline | Conferência com o portal (P05) |
 |---|---|---|---|
 | Nome, UF, partido, titular ou suplente | `senadores.json`: `nome`, `uf`, `partido`, `tipo` | A lista de exercício (a lista é a regra [D026](decisoes.md#d026-só-senadores-em-exercício)); partido: não verificado se há segunda fonte | Página do senador: não verificado |
-| Foto oficial | `quem_e.foto` | Duas listas do Senado ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)): 81 de 81 | Comparar o hash da imagem baixada com a que o portal serve |
+| Foto oficial | `quem_e.foto` | Duas listas do Senado ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)): 81 de 81 | Feito em 01/12/2026 por comparação visual reduzida (`brutos.py --fotos-oficiais`), e não por hash do arquivo, porque o site serve cópias reduzidas em WebP |
 | Mandato (anos e datas) | `quem_e.mandato` | Duas listas (D045): 81 de 81 | Não verificado |
 | Salário: básica e líquida | `salario` | Cinco provas internas da folha ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)). **Fonte única do valor** | **Inviável pelo portal:** a consulta de remuneração exige reCAPTCHA, e o projeto **não o contorna** (veja [Salário: caminhos legítimos](#salário-caminhos-legítimos)) |
 | Cota: total do ano, total de cada mês, total de cada categoria | `cota.anos[]` | Despesas detalhadas × resumo do Senado, por categoria ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)) | Página de transparência do senador (`?ano=`): não verificado se traz o mês a mês |
@@ -76,7 +76,7 @@ Li `ferramentas/conferencia/dados.py`, `paginas.mjs` e `fluxos.mjs` (e o início
 | Dado | Banco × JSON (`dados.py`) | JSON × tela (`paginas.mjs`, `fluxos.mjs`) | Lacuna |
 |---|---|---|---|
 | Nome, partido, UF, titular/suplente | Só a quantidade de senadores | **Sim**, no perfil | JSON × tela feito. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: 324 comparações) |
-| Foto | Só se existe (`quem_e` presente ou não) | Só se o endereço da imagem contém o código do senador | **Fechado em 01/12/2026** (`brutos.py`): endereço, crédito, existência e tamanho em pontos das duas cópias de cada senador, e nenhuma cópia repetida. **Falta o conteúdo:** comparar cada cópia com a foto oficial exige baixar as 81 fotos (cerca de 22 MB), o que pede o seu aval |
+| Foto | Só se existe (`quem_e` presente ou não) | Só se o endereço da imagem contém o código do senador | **Fechado em 01/12/2026** (`brutos.py`): endereço, crédito, existência e tamanho em pontos das duas cópias de cada senador, e nenhuma cópia repetida. **Conteúdo fechado em 01/12/2026** (com o seu aval para baixar as 81 fotos): cada cópia do site, recortada na mesma proporção, difere no máximo 0,8 (de 255) da foto oficial do próprio senador, e a oficial mais parecida de outro senador difere 20,4, então nenhuma foto está trocada |
 | Mandato | **Sim**, as datas de início e fim | **Não** | Os anos exibidos na tela. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: datas, anos e as duas listas) |
 | Salário básica | **Sim** | **Sim** | |
 | Salário líquida | **Não** (a consulta traz a coluna, mas não compara) | **Sim** | Banco × JSON |
@@ -142,6 +142,6 @@ O desafio de segurança (reCAPTCHA na consulta de remuneração, e a "Verificand
 2. Rodar o teste que já existe ([testes.md](testes.md)) e ler os avisos, antes de construir qualquer coisa nova.
 3. Manifesto de cobertura (P01) e conferência no sentido inverso (P04). Não dependem do portal.
 4. Mutação (P06) e determinismo (P07).
-5. **Fechar as lacunas da tabela acima.** **Feito em 01/12/2026:** fornecedores, categorias e meses, a partir dos brutos (`ferramentas/conferencia/brutos.py`). **Feito também, no mesmo dia:** identidade, mandato, foto (menos o conteúdo da imagem) e contato (9.960 campos, 0 erros, 34 de 34 mutações acusadas). **Faltam:** o conteúdo da foto (baixar as 81 fotos, com o seu aval), o salário líquido entre banco e JSON, o mandato na tela, os valores abreviados e a leitura da página do portal (P05).
+5. **Fechar as lacunas da tabela acima.** **Feito em 01/12/2026:** fornecedores, categorias e meses, a partir dos brutos (`ferramentas/conferencia/brutos.py`). **Feito também, no mesmo dia:** identidade, mandato, foto (com o conteúdo, contra as 81 fotos oficiais) e contato (10.122 campos, 0 erros, 39 de 39 mutações acusadas). **Faltam:** o salário líquido entre banco e JSON, o mandato na tela, os valores abreviados e a leitura da página do portal (P05).
 6. A camada do portal (P05), **que não bloqueia a publicação** (D057, decisão 4), campo a campo, dos mais simples (e-mail, telefone, endereço, mandato) aos mais difíceis (cota e equipe), com 1 pedido por vez e pausa de 10 segundos. O `robots.txt` de `www6g` continua **não lido**.
 7. Gerar o relatório e só então passar a seção para o README.
