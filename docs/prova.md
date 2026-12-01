@@ -75,9 +75,9 @@ Li `ferramentas/conferencia/dados.py`, `paginas.mjs` e `fluxos.mjs` (e o início
 
 | Dado | Banco × JSON (`dados.py`) | JSON × tela (`paginas.mjs`, `fluxos.mjs`) | Lacuna |
 |---|---|---|---|
-| Nome, partido, UF, titular/suplente | Só a quantidade de senadores | **Sim**, no perfil | Nenhuma comparação com o banco, só com o JSON |
-| Foto | Só se existe (`quem_e` presente ou não) | Só se o endereço da imagem contém o código do senador | O valor de `foto_url` não é comparado, e o **conteúdo da imagem não é conferido** |
-| Mandato | **Sim**, as datas de início e fim | **Não** | Os anos exibidos na tela |
+| Nome, partido, UF, titular/suplente | Só a quantidade de senadores | **Sim**, no perfil | JSON × tela feito. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: 324 comparações) |
+| Foto | Só se existe (`quem_e` presente ou não) | Só se o endereço da imagem contém o código do senador | **Fechado em 01/12/2026** (`brutos.py`): endereço, crédito, existência e tamanho em pontos das duas cópias de cada senador, e nenhuma cópia repetida. **Falta o conteúdo:** comparar cada cópia com a foto oficial exige baixar as 81 fotos (cerca de 22 MB), o que pede o seu aval |
+| Mandato | **Sim**, as datas de início e fim | **Não** | Os anos exibidos na tela. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: datas, anos e as duas listas) |
 | Salário básica | **Sim** | **Sim** | |
 | Salário líquida | **Não** (a consulta traz a coluna, mas não compara) | **Sim** | Banco × JSON |
 | Cota: total do ano | **Sim**, e contra as despesas brutas do Senado | **Sim** (perfil e comparação) | |
@@ -86,7 +86,7 @@ Li `ferramentas/conferencia/dados.py`, `paginas.mjs` e `fluxos.mjs` (e o início
 | Mês de maior uso | Não | **Sim** | |
 | Fornecedores | **Não** | Só o **número** de empresas | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 1.456 empresas listadas, com CNPJ, nome, quantidade e total, e 153 blocos de grupos sem nome) |
 | Equipe | **Sim** | **Sim** | |
-| Endereço, telefones, e-mail | **Não** | E-mail: só se o texto o contém (e em que ano); **endereço e telefones: não** | Banco × JSON e JSON × tela |
+| Endereço, telefones, e-mail | **Não** | E-mail: só se o texto o contém (e em que ano); **endereço e telefones: não** | JSON × tela. **API e portal × JSON fechado em 01/12/2026** (`brutos.py`, com a regra da D040 reescrita: 243 campos). **Limite:** o `portal.json` já é a página lida pelo pipeline, e não o HTML, então o próprio ato de ler a página não é conferido de forma independente (isso é o P05) |
 | Moradia | **Sim**, a quantidade de meses | **Sim**, "usou em N de M meses" | O mês exato de cada benefício |
 | Metadados, "Verificações", "Sobre os dados" | Parte (anos e quantidade) | **Não** | Contagens e datas das páginas |
 
@@ -142,6 +142,6 @@ O desafio de segurança (reCAPTCHA na consulta de remuneração, e a "Verificand
 2. Rodar o teste que já existe ([testes.md](testes.md)) e ler os avisos, antes de construir qualquer coisa nova.
 3. Manifesto de cobertura (P01) e conferência no sentido inverso (P04). Não dependem do portal.
 4. Mutação (P06) e determinismo (P07).
-5. **Fechar as lacunas da tabela acima.** **Feito em 01/12/2026:** fornecedores, categorias e meses, a partir dos brutos (`ferramentas/conferencia/brutos.py`: 8.014 campos, 0 erros, 17 de 17 mutações acusadas, dados de 30/11). **Faltam:** contato e foto, o salário líquido entre banco e JSON, o mandato na tela e os valores abreviados.
+5. **Fechar as lacunas da tabela acima.** **Feito em 01/12/2026:** fornecedores, categorias e meses, a partir dos brutos (`ferramentas/conferencia/brutos.py`). **Feito também, no mesmo dia:** identidade, mandato, foto (menos o conteúdo da imagem) e contato (9.960 campos, 0 erros, 34 de 34 mutações acusadas). **Faltam:** o conteúdo da foto (baixar as 81 fotos, com o seu aval), o salário líquido entre banco e JSON, o mandato na tela, os valores abreviados e a leitura da página do portal (P05).
 6. A camada do portal (P05), **que não bloqueia a publicação** (D057, decisão 4), campo a campo, dos mais simples (e-mail, telefone, endereço, mandato) aos mais difíceis (cota e equipe), com 1 pedido por vez e pausa de 10 segundos. O `robots.txt` de `www6g` continua **não lido**.
 7. Gerar o relatório e só então passar a seção para o README.
