@@ -99,7 +99,7 @@ O ensaio dos scripts numa amostra já mostrou pontos a resolver durante o teste:
 
 | Achado | Onde apareceu |
 |---|---|
-| O site **não tem o ícone da aba** (o desenho existe em `design/assets/`): o navegador recebe erro 404 em `/favicon.ico` | `paginas`, `fluxos`, `lighthouse` |
+| O site não tinha o ícone da aba (erro 404 em `/favicon.ico`). **Resolvido em 30/11/2026** ([D029](decisoes.md#d029-identidade-visual)) | `paginas`, `fluxos`, `lighthouse` |
 | Na comparação, os títulos pulam um nível (acessibilidade) | `lighthouse` |
 | No celular, há um item que se abre com menos de 24 pontos de altura para o toque | `paginas` |
 | Possíveis textos cortados na comparação e na abertura, em 320 pontos (conferir à vista) | `paginas` |

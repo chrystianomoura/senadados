@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "pipeline" / "src"))
 
 from senadados_pipeline.cpf import has_cpf  # noqa: E402
 
-TEXTO = {".html", ".js", ".css", ".json", ".txt", ".svg", ".xml", ".map", ""}
+TEXTO = {".html", ".js", ".css", ".json", ".txt", ".svg", ".xml", ".map", ".webmanifest", ""}
 SEGREDO = {
     "endereço de banco com senha": re.compile(r"postgres(?:ql)?://[^\s:@/\"'<>{}$]+:[^\s@/\"'<>{}$]{6,}@(?!localhost|127\.0\.0\.1)"),
     "senha da Neon": re.compile(r"\bnpg_[A-Za-z0-9]{8,}"),

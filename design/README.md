@@ -6,7 +6,7 @@ Protótipo e identidade visual do site. **São páginas estáticas de referênci
 |---|---|
 | [perfil-do-senador.html](perfil-do-senador.html) | Protótipo da página do senador (a tela principal). Abre direto no navegador |
 | [identidade.html](identidade.html) | Folha da marca: logo, favicon, cores e fontes |
-| `assets/` | `favicon.svg` e PNGs (32, 180 e 512 px). O `.ico` não foi gerado |
+| `assets/` | `favicon.svg` (o desenho de origem dos ícones do site) e PNGs de 12/11 (32, 180 e 512 px). Os ícones publicados, com o `.ico`, são gerados por [ferramentas/marca/](../ferramentas/README.md#marca-gerar-os-ícones-do-site) |
 
 ## Atenção
 

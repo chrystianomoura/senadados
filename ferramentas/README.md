@@ -1,6 +1,6 @@
 # Ferramentas
 
-Scripts de apoio que **não fazem parte do pipeline nem do site**: servem para refazer as imagens de prova, conferir que os dados batem de ponta a ponta e repetir pesquisas. Todos são de **leitura** (só consultam páginas públicas do Senado, o banco com o papel de leitura e os arquivos do projeto), com uma exceção: `montar_provas.py` escreve por cima das imagens de `docs/evidencias/`.
+Scripts de apoio que **não fazem parte do pipeline nem do site**: servem para refazer as imagens de prova, conferir que os dados batem de ponta a ponta e repetir pesquisas. Todos são de **leitura** (só consultam páginas públicas do Senado, o banco com o papel de leitura e os arquivos do projeto), com duas exceções: `montar_provas.py` escreve por cima das imagens de `docs/evidencias/`, e `gerar_icones.mjs` regrava os ícones em `web/public/`.
 
 Rode a partir da **raiz do repositório**. Os arquivos temporários vão para `ferramentas/saida/` (o git ignora). Cada script traz no início o que faz e como usar.
 
@@ -44,6 +44,16 @@ sh ferramentas/conferencia/testar.sh
 | `conferencia/servir_com_csp.mjs` | Serve `web/out/` com a política de conteúdo de `web/public/_headers` e a página de erro, para testar no navegador |
 
 Cada script termina com a contagem de `ERROS` e sai com falha quando ela não é zero. Os relatórios das varreduras ficam em `ferramentas/saida/teste/`.
+
+## Marca (gerar os ícones do site)
+
+| Script | O que faz |
+|---|---|
+| `marca/gerar_icones.mjs` | A partir de `design/assets/favicon.svg`, grava em `web/public/` os ícones da aba, do iPhone e do Android e o manifest (D029). Os arquivos entram no git; rode de novo só quando a marca mudar |
+
+```bash
+node ferramentas/marca/gerar_icones.mjs
+```
 
 ## Pesquisa
 
