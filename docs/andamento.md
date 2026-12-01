@@ -147,7 +147,6 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 - **Prints do documento de divergências:** são de 30/11/2026 e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão. Fabiano Contarato e Marcio Bittar não têm print.
 - **Foto:** o crédito aparece só ao passar o mouse (não em telas de toque). O piscar das fotos ao rolar não teve a causa confirmada.
 - **Navegadores e aparelhos:** Safari, Firefox e um celular de verdade não foram verificados (o celular foi simulado no navegador).
-- **Selos na lista da home:** o partido continua com fundo verde; no perfil ele ganhou a borda escura em 30/11. Falta decidir se a lista muda também.
 - **Cópias das fotos:** falta rodar o passo na rotina diária e no build de publicação.
 
 ## O banco no Neon (feito em 19/11/2026)
