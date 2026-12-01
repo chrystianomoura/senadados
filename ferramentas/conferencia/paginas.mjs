@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { RAIZ, lerJson, navegador, relatorio, servidor } from "./chrome.mjs";
+import { conferirTela, lerTela, mutacoes } from "./tela.mjs";
 
 const LARGURAS = (process.env.LARGURAS ?? "320,375,430,768,1024,1280,1920").split(",").map(Number);
 const AMOSTRA = Number(process.env.AMOSTRA ?? 0);
@@ -139,6 +140,31 @@ function dinheiro(texto) {
   return m[2] ? { centavos: numero(m[1]) * 100_000, folga: 50_000 } : { centavos: Math.round(numero(m[1]) * 100), folga: 0 };
 }
 
+/** Um perfil com todos os blocos, para estragar de propósito (o teste sabe falhar). */
+function perfilCompleto(p, ano) {
+  const cota = p.cota?.anos.find((a) => a.ano === ano);
+  const forn = p.fornecedores?.anos.find((a) => a.ano === ano);
+  return Boolean(
+    cota && cota.meses.length > 1 && cota.categorias.length > 1 && p.salario?.ano === ano && p.quem_e?.mandato &&
+      forn && forn.empresas.length > 1 && forn.agrupados.some((g) => g.tipo === "pessoa_fisica") &&
+      p.contato?.telefones.length && p.contato.email && p.moradia?.anos.some((a) => a.ano === ano),
+  );
+}
+let amostraCompleta = null;
+
+/** Dados estragados de propósito em cada perfil (R$ 50 mil, ou um centavo no salário): a tela tem de acusar. */
+const GRANDE = 5_000_000;
+const mudancasNosDados = [
+  ["um mês da verba", (q, ano) => q.cota?.anos.find((a) => a.ano === ano)?.meses[0], (m) => { m.total_centavos += GRANDE; }],
+  ["uma categoria", (q, ano) => q.cota?.anos.find((a) => a.ano === ano)?.categorias[0], (c) => { c.total_centavos += GRANDE; }],
+  ["uma empresa", (q, ano) => q.fornecedores?.anos.find((a) => a.ano === ano)?.empresas[0], (e) => { e.total_centavos += GRANDE; }],
+  ["o endereço do gabinete", (q, ano) => (ano === anoDosDados && q.contato?.endereco ? q.contato : null), (c) => { c.endereco += "x"; }],
+  ["o salário em um centavo", (q, ano) => (q.salario?.ano === ano ? q.salario : null), (x) => { x.basica_centavos += 1; }],
+  ["um mês de moradia", (q, ano) => q.moradia?.anos.find((a) => a.ano === ano)?.meses[0], (m) => { m.auxilio_moradia = !m.auxilio_moradia; }],
+  ["o fim do mandato", (q) => q.quem_e?.mandato, (m) => { m.fim += 1; }],
+];
+const varredura = { feitas: 0, acusadas: 0 };
+
 function comparaPerfil(caminho, slug, v) {
   const itens = [];
   const erro = (texto) => itens.push({ tipo: "erro", texto: `dados: ${texto}` });
@@ -198,6 +224,18 @@ function comparaPerfil(caminho, slug, v) {
     const mostra = v.texto.replace(/\s/g, "").includes(p.contato.email);
     if (mostra !== (ano === anoDosDados)) erro(`e-mail do gabinete ${mostra ? "aparece em ano errado" : "sumiu"}`);
   }
+  // tudo o que o perfil mostra, sem tolerância (tela.mjs)
+  for (const e of conferirTela(p, ano, v.tela, { dataReferencia: meta.data_referencia, anoDosDados })) erro(e);
+  for (const [nome, acha, muda] of mudancasNosDados) {
+    const copia = JSON.parse(JSON.stringify(p));
+    const alvo = acha(copia, ano);
+    if (!alvo) continue;
+    muda(alvo);
+    varredura.feitas++;
+    if (conferirTela(copia, ano, v.tela, { dataReferencia: meta.data_referencia, anoDosDados }).length) varredura.acusadas++;
+    else erro(`a tela não acusou ${nome} estragado de propósito`);
+  }
+  if (!amostraCompleta && ano === anoDosDados && perfilCompleto(p, ano)) amostraCompleta = { p, ano, tela: JSON.parse(JSON.stringify(v.tela)) };
   return itens;
 }
 
@@ -213,7 +251,7 @@ try {
       const onde = `${caminho} em ${largura}`;
       try {
         await aba.abre(caminho);
-        const lido = i === 0 && slug ? await aba.js(`(${lerPerfil})()`) : null;
+        const lido = i === 0 && slug ? { ...(await aba.js(`(${lerPerfil})()`)), tela: await aba.js(`(${lerTela})()`) } : null;
         const achados = await aba.js(`(${auditoria})(${largura < 768})`);
         await aba.sossego();
         for (const a of [...achados, ...aba.reclamacoes()]) itens.push({ ...a, onde });
@@ -232,9 +270,26 @@ try {
   await aba.fecha();
   fechar();
 }
+// o teste sabe falhar: estraga de propósito o que a tela mostrou, de vários jeitos, e cada um tem de ser acusado
+let mutacoesAcusadas = 0;
+const todasMutacoes = mutacoes();
+if (!amostraCompleta) itens.push({ tipo: "aviso", onde: "mutações da tela", texto: "nenhum perfil completo na amostra para estragar de propósito" });
+else {
+  const { p, ano, tela } = amostraCompleta;
+  const base = conferirTela(p, ano, tela, { dataReferencia: meta.data_referencia, anoDosDados });
+  if (base.length) itens.push({ tipo: "erro", onde: "mutações da tela", texto: `o perfil de partida já tem diferenças: ${base[0]}` });
+  for (const [nome, estraga] of todasMutacoes) {
+    const copia = JSON.parse(JSON.stringify(tela));
+    try { estraga(copia); } catch (e) { itens.push({ tipo: "erro", onde: "mutações da tela", texto: `mutação "${nome}" não pôde ser aplicada: ${e.message}` }); continue; }
+    if (conferirTela(p, ano, copia, { dataReferencia: meta.data_referencia, anoDosDados }).length) mutacoesAcusadas++;
+    else itens.push({ tipo: "erro", onde: "mutações da tela", texto: `mutação não acusada: ${nome}` });
+  }
+}
 relatorio("paginas", [
   `endereço testado: ${base}`,
   `dados de ${meta.data_referencia}`,
   `páginas: ${paginas.length} | larguras: ${LARGURAS.join(", ")} | aberturas: ${abertas}`,
   `perfis comparados com os dados: ${conferidas}`,
+  `o teste sabe falhar? mutações da tela acusadas: ${mutacoesAcusadas} de ${todasMutacoes.length}`,
+  `dados estragados de propósito em cada perfil, acusados pela tela: ${varredura.acusadas} de ${varredura.feitas}`,
 ], itens);

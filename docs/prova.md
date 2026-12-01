@@ -71,28 +71,28 @@ Cada linha é um dado que aparece no site. As colunas dizem **de onde vem**, **o
 
 ## O que os testes conferem hoje (medido em 01/12/2026)
 
-Li `ferramentas/conferencia/dados.py`, `paginas.mjs` e `fluxos.mjs` (e o início do `site.py`). "Tela" = o que `paginas.mjs` lê na página do perfil, só na primeira largura.
+Li `ferramentas/conferencia/dados.py`, `paginas.mjs` e `fluxos.mjs` (e o início do `site.py`). "Tela" = o que `paginas.mjs` lê na página do perfil, só na primeira largura. **Desde 01/12/2026 a coluna "JSON × tela" é fechada para quase tudo por `tela.mjs`** (veja abaixo): onde a célula diz "Não" ou "só o número", a medida original ficou registrada, e a lacuna foi fechada.
 
 | Dado | Banco × JSON (`dados.py`) | JSON × tela (`paginas.mjs`, `fluxos.mjs`) | Lacuna |
 |---|---|---|---|
 | Nome, partido, UF, titular/suplente | Só a quantidade de senadores | **Sim**, no perfil | JSON × tela feito. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: 324 comparações) |
 | Foto | Só se existe (`quem_e` presente ou não) | Só se o endereço da imagem contém o código do senador | **Fechado em 01/12/2026** (`brutos.py`): endereço, crédito, existência e tamanho em pontos das duas cópias de cada senador, e nenhuma cópia repetida. **Conteúdo fechado em 01/12/2026** (com o seu aval para baixar as 81 fotos): cada cópia do site, recortada na mesma proporção, difere no máximo 0,8 (de 255) da foto oficial do próprio senador, e a oficial mais parecida de outro senador difere 20,4, então nenhuma foto está trocada |
-| Mandato | **Sim**, as datas de início e fim | **Não** | Os anos exibidos na tela. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: datas, anos e as duas listas) |
+| Mandato | **Sim**, as datas de início e fim | **Não**; **fechado em 01/12/2026** (`tela.mjs`: o "2023 a 2031" do cartão) | Os anos exibidos na tela. **Lista do Senado × JSON fechado em 01/12/2026** (`brutos.py`: datas, anos e as duas listas) |
 | Salário básica | **Sim** | **Sim** | |
 | Salário líquida | **Não** (a consulta traz a coluna, mas não compara) | **Sim** | Banco × JSON |
 | Cota: total do ano | **Sim**, e contra as despesas brutas do Senado | **Sim** (perfil e comparação) | |
-| Cota: valor de cada mês | Só a **soma** dos meses | **Não** | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 1.668 meses) |
-| Cota: valor de cada categoria | **Não** | **Não** (`fluxos` só confere que a lista não está vazia) | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 754 categorias) |
-| Mês de maior uso | Não | **Sim** | |
-| Fornecedores | **Não** | Só o **número** de empresas | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 1.456 empresas listadas, com CNPJ, nome, quantidade e total, e 153 blocos de grupos sem nome) |
+| Cota: valor de cada mês | Só a **soma** dos meses | **Não**; **fechado em 01/12/2026** (`tela.mjs`: cada barra do gráfico, o rótulo e o destaque) | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 1.668 meses) |
+| Cota: valor de cada categoria | **Não** | **Não** (`fluxos` só confere que a lista não está vazia); **fechado em 01/12/2026** (`tela.mjs`: nome, ordem, valor e percentual de cada categoria) | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 754 categorias) |
+| Mês de maior uso | Não | **Sim**, e **fechado em 01/12/2026** no resumo, na guia e no aviso (`tela.mjs`) | |
+| Fornecedores | **Não** | Só o **número** de empresas; **fechado em 01/12/2026** (`tela.mjs`: nome, detalhe do CNPJ, valor e percentual de cada linha, e os pagamentos a pessoas) | JSON × tela. **Despesas brutas × JSON fechado em 01/12/2026** (`brutos.py`: 1.456 empresas listadas, com CNPJ, nome, quantidade e total, e 153 blocos de grupos sem nome) |
 | Equipe | **Sim** | **Sim** | |
-| Endereço, telefones, e-mail | **Não** | E-mail: só se o texto o contém (e em que ano); **endereço e telefones: não** | JSON × tela. **API e portal × JSON fechado em 01/12/2026** (`brutos.py`, com a regra da D040 reescrita: 243 campos). **Limite:** o `portal.json` já é a página lida pelo pipeline, e não o HTML, então o próprio ato de ler a página não é conferido de forma independente (isso é o P05) |
-| Moradia | **Sim**, a quantidade de meses | **Sim**, "usou em N de M meses" | O mês exato de cada benefício |
+| Endereço, telefones, e-mail | **Não** | E-mail: só se o texto o contém (e em que ano); **endereço e telefones: não**; **fechado em 01/12/2026** (`tela.mjs`: o endereço, cada telefone e o e-mail, na ordem) | JSON × tela. **API e portal × JSON fechado em 01/12/2026** (`brutos.py`, com a regra da D040 reescrita: 243 campos). **Limite:** o `portal.json` já é a página lida pelo pipeline, e não o HTML, então o próprio ato de ler a página não é conferido de forma independente (isso é o P05) |
+| Moradia | **Sim**, a quantidade de meses | **Sim**, "usou em N de M meses"; **fechado em 01/12/2026** na guia, no resumo e no período (`tela.mjs`) | O mês exato de cada benefício |
 | Metadados, "Verificações", "Sobre os dados" | Parte (anos e quantidade) | **Não** | Contagens e datas das páginas |
 
 **Dois detalhes que reduzem a força da conferência de hoje:**
 
-- **Valores abreviados.** Quando a tela mostra "R$ 431 mil", os dois scripts aceitam diferença de até **R$ 500** (`folga: 50_000` centavos). Para esses números a conferência **não chega ao centavo**. Se a página também mostra o valor completo em outro lugar, isso precisa ser lido por outro teste: **não verificado**.
+- **Valores abreviados: fechado em 01/12/2026.** Os dois scripts antigos aceitavam diferença de até **R$ 500** quando a tela mostrava "R$ 431 mil". O `tela.mjs` não tem tolerância: um valor em milhares tem de ser exatamente o arredondado para milhares do dado (e um valor abaixo de R$ 1.000 aparece por inteiro e bate no centavo). **O que continua sem prova:** o centavo de um total que a tela só mostra em milhares. A tela esconde esse centavo, então quem o prova é o `brutos.py` (despesas brutas × JSON), e não a tela.
 - **Só o perfil abre o JSON na tela.** A página inicial, a comparação, "Verificações" e "Sobre os dados" têm conferências diferentes e mais fracas (a comparação confere salário líquido, verba, equipe e empresas; a "Verificações" e a "Sobre os dados" só são varridas por texto estragado).
 
 ## Salário: caminhos legítimos
@@ -142,6 +142,6 @@ O desafio de segurança (reCAPTCHA na consulta de remuneração, e a "Verificand
 2. Rodar o teste que já existe ([testes.md](testes.md)) e ler os avisos, antes de construir qualquer coisa nova.
 3. Manifesto de cobertura (P01) e conferência no sentido inverso (P04). Não dependem do portal.
 4. Mutação (P06) e determinismo (P07).
-5. **Fechar as lacunas da tabela acima.** **Feito em 01/12/2026:** fornecedores, categorias e meses, a partir dos brutos (`ferramentas/conferencia/brutos.py`). **Feito também, no mesmo dia:** identidade, mandato, foto (com o conteúdo, contra as 81 fotos oficiais) e contato (10.122 campos, 0 erros, 39 de 39 mutações acusadas). **Faltam:** o salário líquido entre banco e JSON, o mandato na tela, os valores abreviados e a leitura da página do portal (P05).
+5. **Fechar as lacunas da tabela acima.** **Feito em 01/12/2026:** fornecedores, categorias e meses, a partir dos brutos (`ferramentas/conferencia/brutos.py`). **Feito também, no mesmo dia:** identidade, mandato, foto (com o conteúdo, contra as 81 fotos oficiais) e contato (10.122 campos, 0 erros, 39 de 39 mutações acusadas). **Feito também, na tela:** `tela.mjs` confere tudo o que o perfil mostra, sem tolerância, em 154 perfis (0 erros, 28 mutações e 909 dados estragados de propósito, todos acusados). **Faltam:** o salário líquido entre banco e JSON, a página inicial, a comparação, "Verificações" e "Sobre os dados" na tela, e a leitura da página do portal (P05).
 6. A camada do portal (P05), **que não bloqueia a publicação** (D057, decisão 4), campo a campo, dos mais simples (e-mail, telefone, endereço, mandato) aos mais difíceis (cota e equipe), com 1 pedido por vez e pausa de 10 segundos. O `robots.txt` de `www6g` continua **não lido**.
 7. Gerar o relatório e só então passar a seção para o README.
