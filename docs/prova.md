@@ -1,0 +1,147 @@
+# A prova dos dados
+
+O contrato do teste que sustenta a frase central do Senadados: **cada dado que aparece no site foi conferido, e dá para repetir a conferência**. Decisão em [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma).
+
+**Status:** rascunho de 01/12/2026, com a D057 aceita no mesmo dia. **Nenhuma promessa abaixo foi provada pelo teste novo ainda.** A coluna "Hoje" diz o que já existe e o que falta construir. A seção do README só será publicada quando cada frase dela tiver um teste que passa ([princípio 3](../AGENTS.md)); até lá, o texto fica aqui.
+
+## Como este documento funciona
+
+1. **As promessas vêm primeiro.** Cada uma é uma frase que o README poderá afirmar, com um número (P01, P02...).
+2. **Cada promessa tem um teste.** O que não puder ser provado sai do texto, em vez de ficar prometido.
+3. **O manifesto lista cada dado exibido** (senador × campo × ano) e diz qual conferência o cobre. Um teste vai falhar se um dado exibido não tiver conferência.
+4. **A prova vira relatório.** Cada execução gera os números reais (quantos campos, quantas fontes, quantas divergências), com a data. A seção do README só cita esse relatório.
+
+## As promessas
+
+"Hoje" usa três estados: **existe** (já roda e eu li o código ou o documento que o descreve), **parcial** e **a construir**.
+
+| # | Promessa (a frase que o README poderá dizer) | Como se prova | Hoje |
+|---|---|---|---|
+| P01 | Todo número do site vem de um campo oficial do Senado, com a consulta que o reproduz e a data. | O manifesto abaixo: cada dado aponta o campo de origem. Teste: nenhum dado exibido fica sem linha no manifesto. | **A construir** (a origem de cada bloco está no [contrato](contrato-dos-dados.md); falta o teste que acusa dado sem origem) |
+| P02 | Quando o Senado publica o mesmo número em dois lugares, os dois batem; se não batem e ninguém explica, o número não aparece. | As verificações do pipeline (cota, equipe, moradia, contato, perfil, salário) e a regra [D025](decisoes.md#d025-só-o-comprovado-a-prova-real). | **Existe** ([verificacoes.md](verificacoes.md)) |
+| P03 | Do banco à tela, nada se perde nem muda: banco na nuvem, banco local, arquivos do site e página mostram o mesmo valor, **em cada campo**. | `dados.py` (somas, resumos, blocos do perfil) e `paginas.mjs` (números do perfil contra o arquivo de dados). | **Parcial**, medido em 01/12/2026: [o que os testes conferem hoje](#o-que-os-testes-conferem-hoje-medido-em-01122026). Contato, categorias, meses, fornecedores e foto têm lacunas |
+| P04 | Não há nada na tela que não esteja nos dados: nenhum número, e-mail, telefone ou nome aparece sem origem. | Conferência no sentido inverso: separar cada número, e-mail, telefone, nome e data do texto de cada página e exigir que cada um seja rastreado a um campo dos arquivos de dados. | **A construir** |
+| P05 | **Para os 81 senadores**, o site mostra o que o portal do Senado mostra para o cidadão, no dia da carga. | Verificador independente que lê o portal e compara o texto exibido, sem recalcular nenhuma regra (veja "Camada do portal"). | **A construir.** Hoje só o M10 do [testes.md](testes.md), à mão, em 5 senadores |
+| P06 | O teste sabe falhar: se um dado for alterado de propósito, ele acusa. | Teste de mutação: corromper os dados (um centavo, e-mails trocados, acento perdido, categoria trocada, linha a menos, foto trocada) e exigir que cada caso reprove. | **A construir** |
+| P07 | A conferência é repetível: com os mesmos dados brutos, o pipeline gera os mesmos arquivos, e cada arquivo bruto tem hash e data registrados. | Rodar a exportação duas vezes e comparar byte a byte; registrar o hash dos brutos no relatório. | **A construir** |
+| P08 | Nenhum CPF e nenhum nome de assessor chega ao site, nem ao histórico do git. | `privacidade.py` e as conferências do exportador. | **Existe** ([testes.md](testes.md)) |
+| P09 | O que ficou de fora é contado e explicado na página "Verificações". | A página já lê o `verificacoes.json`; falta o teste que compara essa contagem com o que de fato ficou oculto. | **Parcial** |
+| P10 | O limite é dito: o teste prova que o site mostra o que o Senado publica, **não que o Senado esteja certo**. | Texto fixo, já na página "Sobre os dados" e no README ([D027](decisoes.md#d027-como-conferir-os-dados)). | **Existe** |
+
+## O manifesto de dados exibidos
+
+Cada linha é um dado que aparece no site. As colunas dizem **de onde vem**, **o que o pipeline já compara entre fontes do Senado** (P02) e **o que o verificador do portal poderá conferir** (P05). Onde escrevi "não verificado", não olhei a página do portal para saber se o dado existe ali.
+
+| Dado exibido | Campo no arquivo de dados | Fontes do Senado já comparadas pelo pipeline | Conferência com o portal (P05) |
+|---|---|---|---|
+| Nome, UF, partido, titular ou suplente | `senadores.json`: `nome`, `uf`, `partido`, `tipo` | A lista de exercício (a lista é a regra [D026](decisoes.md#d026-só-senadores-em-exercício)); partido: não verificado se há segunda fonte | Página do senador: não verificado |
+| Foto oficial | `quem_e.foto` | Duas listas do Senado ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)): 81 de 81 | Comparar o hash da imagem baixada com a que o portal serve |
+| Mandato (anos e datas) | `quem_e.mandato` | Duas listas (D045): 81 de 81 | Não verificado |
+| Salário: básica e líquida | `salario` | Cinco provas internas da folha ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)). **Fonte única do valor** | **Inviável pelo portal:** a consulta de remuneração exige reCAPTCHA, e o projeto **não o contorna** (veja [Salário: caminhos legítimos](#salário-caminhos-legítimos)) |
+| Cota: total do ano, total de cada mês, total de cada categoria | `cota.anos[]` | Despesas detalhadas × resumo do Senado, por categoria ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)) | Página de transparência do senador (`?ano=`): não verificado se traz o mês a mês |
+| Mês de maior uso | `cota.anos[].maior_mes` | É calculado a partir dos meses (D030); não tem fonte própria | Recalcular a partir do que o portal mostra, sem regra nova |
+| Maiores fornecedores: CNPJ, nome, quantidade, total | `fornecedores.anos[].empresas` | **Lacuna confirmada em 01/12/2026:** deriva das mesmas linhas de despesa, e o Senado não publica um segundo resumo por fornecedor. A única conferência é a do total por categoria do senador-ano (`carga.py` só leva fornecedores de senador-ano que passou na cota). Nada confere o CNPJ, o nome, a quantidade e o total de cada empresa | Não verificado se o portal lista fornecedores. **Mas dá para recalcular a partir das despesas brutas** (`data/raw/api/ceaps_{ano}.json`), como o `dados.py` já faz para o total da cota |
+| Pessoas físicas agrupadas (sem nome) | `fornecedores.anos[].agrupados` | Mesma lacuna: nenhum teste de ferramentas compara `qtd_despesas`, `total_centavos` e `maior_centavos` | Não aplicável: o portal mostra nomes que o site não mostra (D008) |
+| Equipe do gabinete: número de pessoas | `equipe` | Resumo × lista de servidores, por vínculo ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo)); a tela do portal já foi uma terceira fonte em um caso | Tela do portal: a contagem de pessoas |
+| Endereço do gabinete | `contato.endereco` | API × página do senador: 81 idênticos ([D040](decisoes.md#d040-verificação-automática-do-contato-do-gabinete)) | Página do senador |
+| Telefones | `contato.telefones` | 66 idênticos e 15 explicados (D040) | Página do senador |
+| E-mail | `contato.email` | 81 idênticos; 2 senadores sem e-mail nas duas fontes | Página do senador |
+| Moradia, mês a mês | `moradia.anos[].meses` | Quatro fontes ([D039](decisoes.md#d039-verificação-automática-da-moradia-mês-a-mês), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)) | Página mensal de benefícios |
+| Data dos dados, fonte, anos | `metadados.json` | Gerado pelo exportador | Conferir contra o dia da execução |
+| Contagens de "Verificações" | `verificacoes.json` | Gerado pelas próprias verificações | Reconferir a soma por verificação e por ano |
+
+**Regra do manifesto:** campo novo no [contrato](contrato-dos-dados.md) sem linha aqui reprova o teste.
+
+## A camada do portal (P05)
+
+É o maior pedaço e o que mais exige cuidado. Os princípios, antes do código:
+
+- **O verificador é burro de propósito.** Não importa nada do `pipeline/` e não recalcula regra nenhuma. Lê o texto que o portal exibe e compara com o texto que o site exibe. Se ele reimplementasse as regras do pipeline, os dois errariam juntos.
+- **Mesma foto dos dados.** Roda logo depois da carga, no mesmo dia (lição da [D025](decisoes.md#d025-só-o-comprovado-a-prova-real), 18/11/2026). O portal muda todo dia, e um dia de diferença vira falsa divergência.
+- **Duas falhas diferentes, dois avisos diferentes.** "O portal mudou de formato" (o leitor não achou o campo) não pode se misturar com "o dado diverge". O primeiro nunca vira um "passou".
+- **Evidência guardada.** O HTML baixado de cada página fica salvo com hash e data, fora do git ([D014](decisoes.md#d014-dados-crus-fora-do-git)), para que a conferência possa ser refeita ou contestada.
+- **Carga pequena e educada.** Poucas páginas por senador, com o `User-Agent` do projeto (`senadados-pipeline/…`) e intervalo entre os pedidos.
+- **Resultado da leitura do `robots.txt` (01/12/2026):**
+  - `www25.senado.leg.br` publica `Crawl-delay: 10` e proíbe só alguns caminhos de comissões e matérias; o que o projeto lê não está entre eles.
+  - `www12.senado.leg.br` não proíbe nada para `User-agent: *`.
+  - `legis.senado.leg.br` e `adm.senado.gov.br` devolveram **403** a um `curl` simples (as APIs que o pipeline usa respondem ao `httpx` dele; **não investiguei** o porquê da diferença).
+  - **`www6g.senado.leg.br`, o host das páginas de transparência (contato, moradia, equipe), respondeu ao pedido do `robots.txt` com uma página "Verificando sua conexão", uma prova de esforço do navegador.** O `robots.txt` desse host **não foi lido**: **não verificado**. Para ler, seria preciso resolver o desafio, e **não vou resolvê-lo**. As páginas `/transparencia/sen/{código}/?ano=` abriram normalmente com o `User-Agent` do pipeline.
+  - **Cuidado, a investigar:** o pipeline já pede essas páginas com 8 pedidos simultâneos (`workers=8`, em `contato.py`). Se o Senado endurecer a verificação, isso pode ser o gatilho. O verificador do portal deve começar com **1 pedido por vez e pausa de 10 segundos** (o `Crawl-delay` de `www25`), o que dá cerca de 40 minutos para 81 senadores e 3 páginas cada. Isso é decisão a registrar na D057.
+  - **Se o desafio aparecer para o verificador, ele para e avisa.** Não há tentativa de contornar, nem troca de `User-Agent`, nem de IP.
+
+## O que os testes conferem hoje (medido em 01/12/2026)
+
+Li `ferramentas/conferencia/dados.py`, `paginas.mjs` e `fluxos.mjs` (e o início do `site.py`). "Tela" = o que `paginas.mjs` lê na página do perfil, só na primeira largura.
+
+| Dado | Banco × JSON (`dados.py`) | JSON × tela (`paginas.mjs`, `fluxos.mjs`) | Lacuna |
+|---|---|---|---|
+| Nome, partido, UF, titular/suplente | Só a quantidade de senadores | **Sim**, no perfil | Nenhuma comparação com o banco, só com o JSON |
+| Foto | Só se existe (`quem_e` presente ou não) | Só se o endereço da imagem contém o código do senador | O valor de `foto_url` não é comparado, e o **conteúdo da imagem não é conferido** |
+| Mandato | **Sim**, as datas de início e fim | **Não** | Os anos exibidos na tela |
+| Salário básica | **Sim** | **Sim** | |
+| Salário líquida | **Não** (a consulta traz a coluna, mas não compara) | **Sim** | Banco × JSON |
+| Cota: total do ano | **Sim**, e contra as despesas brutas do Senado | **Sim** (perfil e comparação) | |
+| Cota: valor de cada mês | Só a **soma** dos meses | **Não** | Cada mês, e o gráfico |
+| Cota: valor de cada categoria | **Não** | **Não** (`fluxos` só confere que a lista não está vazia) | Todas as categorias |
+| Mês de maior uso | Não | **Sim** | |
+| Fornecedores | **Não** | Só o **número** de empresas | CNPJ, nome, quantidade, total e agrupados |
+| Equipe | **Sim** | **Sim** | |
+| Endereço, telefones, e-mail | **Não** | E-mail: só se o texto o contém (e em que ano); **endereço e telefones: não** | Banco × JSON e JSON × tela |
+| Moradia | **Sim**, a quantidade de meses | **Sim**, "usou em N de M meses" | O mês exato de cada benefício |
+| Metadados, "Verificações", "Sobre os dados" | Parte (anos e quantidade) | **Não** | Contagens e datas das páginas |
+
+**Dois detalhes que reduzem a força da conferência de hoje:**
+
+- **Valores abreviados.** Quando a tela mostra "R$ 431 mil", os dois scripts aceitam diferença de até **R$ 500** (`folga: 50_000` centavos). Para esses números a conferência **não chega ao centavo**. Se a página também mostra o valor completo em outro lugar, isso precisa ser lido por outro teste: **não verificado**.
+- **Só o perfil abre o JSON na tela.** A página inicial, a comparação, "Verificações" e "Sobre os dados" têm conferências diferentes e mais fracas (a comparação confere salário líquido, verba, equipe e empresas; a "Verificações" e a "Sobre os dados" só são varridas por texto estragado).
+
+## Salário: caminhos legítimos
+
+O desafio de segurança (reCAPTCHA na consulta de remuneração, e a "Verificando sua conexão" em `www6g`) é um **controle de bot do Senado**. O projeto não o contorna, e isso não muda mesmo se o mantenedor pedir (regra de segurança deste ambiente, e o projeto já decidiu isso na [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)). O que se pode fazer:
+
+1. **Ficar com a fonte única e dizer isso.** O salário continua com as cinco provas internas da folha (identidade, matrícula única, folha normal única, conta interna e valores positivos). O README diz que, para o salário, não há segunda opinião do portal.
+2. **Amostra feita por uma pessoa.** O mantenedor resolve o desafio no próprio navegador e confere, por exemplo, 10 senadores sorteados pelo script, em dia marcado. Já é o M10 do [testes.md](testes.md), mas com o sorteio e o registro automáticos. A conferência humana vira parte do relatório.
+3. **Pedir ao Senado.** Um pedido pelo canal oficial (Lei de Acesso à Informação ou dados abertos) perguntando se a consulta de remuneração tem exportação aberta, ou se o acesso de um conferidor identificado pode ser liberado. É a única forma de ter uma segunda opinião automática sem violar o controle deles. Não sei se terá resposta nem quando.
+
+## O que a prova não promete
+
+- **Não é auditoria.** Se o Senado estiver errado do mesmo jeito em todos os lugares, o teste não percebe ([D027](decisoes.md#d027-como-conferir-os-dados)).
+- **Independência parcial.** O portal e as APIs vêm do mesmo sistema do Senado. O que se prova é que o site mostra o que o cidadão vê no portal, e não que o portal esteja certo.
+- **Salário.** A leitura do portal é inviável (reCAPTCHA, que o projeto não contorna). O salário continua com as cinco provas internas, e isso fica escrito, com a conferência por amostra humana como complemento.
+- **Cobertura total não é ausência de erro.** "Cada dado exibido tem conferência registrada" é verificável. "Não existe erro" não é, e o README não deve dizê-lo.
+
+## Rascunho da seção do README
+
+**Não copiar para o README ainda.** Cada frase leva o número da promessa que a sustenta; as lacunas em colchetes saem do relatório gerado, e a frase só entra quando o teste passa. Sem os números de promessa e os colchetes preenchidos, é este o texto:
+
+> ## Por que dá para confiar nos dados
+>
+> O Senadados não pede que você confie: ele mostra o que conferiu e deixa de fora o que não conseguiu conferir.
+>
+> **1. Nada entra sem origem.** Cada número tem um campo oficial do Senado de onde nasce, uma consulta que o reproduz e uma data. [P01]
+>
+> **2. O Senado precisa concordar com ele mesmo.** Quando o Senado publica o mesmo número em dois lugares, comparamos. Se batem, o número aparece. Se diferem e a diferença tem explicação, aparece com ela. Se diferem e ninguém explica, **não aparece**. Em [DATA], isso deixou [N] casos de fora, listados em "Verificações". [P02, P09]
+>
+> **3. Nada se perde no caminho.** Conferimos, campo a campo, que o banco, os arquivos e a página mostram o mesmo valor: [N] campos, [N] senadores, nenhuma diferença. [P03]
+>
+> **4. Nada aparece sem estar nos dados.** O teste lê o texto de cada página e exige que cada número, e-mail, telefone e nome tenha origem nos dados. [P04]
+>
+> **5. Conferimos com o portal, para os 81 senadores.** Um segundo programa, que não usa o código do projeto, lê o portal do Senado no mesmo dia da carga e compara com o site. Resultado em [DATA]: [N] campos conferidos, [N] diferenças. [P05]
+>
+> **6. O teste sabe falhar.** Estragamos os dados de propósito, de [N] jeitos, e o teste acusou todos. [P06]
+>
+> **7. Você pode refazer.** Com os mesmos dados brutos, o projeto gera os mesmos arquivos, byte a byte. Os dados brutos de cada dia têm hash e data registrados. [P07]
+>
+> **8. O que esta conferência não é.** É prova de que o site mostra o que o Senado publica, e não de que o Senado esteja certo. Não é uma auditoria. [Salário: se não houver segunda opinião do portal, dizer aqui.] [P10]
+>
+> O relatório completo da última execução está em [LINK].
+
+## Ordem de construção
+
+1. **Este documento** e a [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma) (feito e aceita).
+2. Rodar o teste que já existe ([testes.md](testes.md)) e ler os avisos, antes de construir qualquer coisa nova.
+3. Manifesto de cobertura (P01) e conferência no sentido inverso (P04). Não dependem do portal.
+4. Mutação (P06) e determinismo (P07).
+5. **Fechar as lacunas da tabela acima** (fornecedores a partir dos brutos, contato, categorias, meses e foto), que não dependem do portal.
+6. A camada do portal (P05), **que não bloqueia a publicação** (D057, decisão 4), campo a campo, dos mais simples (e-mail, telefone, endereço, mandato) aos mais difíceis (cota e equipe), com 1 pedido por vez e pausa de 10 segundos. O `robots.txt` de `www6g` continua **não lido**.
+7. Gerar o relatório e só então passar a seção para o README.

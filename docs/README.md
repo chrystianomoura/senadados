@@ -12,6 +12,7 @@ Leia nesta ordem se for a primeira vez no projeto.
 | [contrato-dos-dados.md](contrato-dos-dados.md) | Quais arquivos JSON o site lê e o que cada um traz (versão 2, em uso pelo site) |
 | [verificacoes.md](verificacoes.md) | Resultado de cada conferência entre bases do Senado e o que ainda falta provar |
 | [testes.md](testes.md) | O roteiro do teste completo antes de publicar: a parte automática, a manual e o teste do site no ar |
+| [prova.md](prova.md) | As promessas sobre por que dá para confiar nos dados, o manifesto de cada dado exibido e o rascunho da seção do README (rascunho, nada provado ainda) |
 | [divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md) | Onde os dados do Senado não batem entre si, explicado para qualquer pessoa e provado com prints |
 | [../AGENTS.md](../AGENTS.md) | Regras de trabalho para qualquer pessoa ou agente (commits, dados, comportamento) |
 | [../design/README.md](../design/README.md) | Protótipo da página e identidade visual |

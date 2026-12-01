@@ -1,6 +1,6 @@
 # Teste antes de publicar
 
-Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar).
+Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar). A prova de que os **dados** foram conferidos, com as promessas e o manifesto de cada dado exibido, está em [prova.md](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), proposta).
 
 **Situação em 30/11/2026:** o roteiro e os scripts estão prontos e foram ensaiados: as varreduras no navegador numa amostra de senadores, e as conferências de dados, permissões, links, privacidade e HTML por inteiro, sem erros. **O teste completo ainda não foi feito.**
 
