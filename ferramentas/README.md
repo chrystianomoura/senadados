@@ -38,7 +38,7 @@ sh ferramentas/conferencia/testar.sh
 | `conferencia/privacidade.py` | CPF, segredos, e-mails e caminhos no site gerado e no histórico do git; limites do Cloudflare Pages |
 | `conferencia/site.py` | O HTML de `web/out/`: texto quebrado, palavras de culpa, CPF, links e imagens quebrados, e os botões de trocar de ano |
 | `conferencia/paginas.mjs` | Todas as páginas em sete larguras, num Chrome sem janela, e os números de cada perfil contra os dados |
-| `conferencia/fluxos.mjs` | O uso do site com cliques de verdade: busca, filtros, troca de ano, comparação, seta de voltar, atalhos, teclado e erro 404 |
+| `conferencia/fluxos.mjs` | O uso do site com cliques de verdade, em 320, 375 e 1.280 pontos: busca, filtros, troca de ano, comparação, seta de voltar, atalhos, teclado e erro 404 |
 | `conferencia/lighthouse.mjs` | Notas do Lighthouse nas cinco telas, no celular e no computador |
 | `conferencia/chrome.mjs` | Peças comuns das varreduras (não se roda sozinho) |
 | `conferencia/servir_com_csp.mjs` | Serve `web/out/` com a política de conteúdo de `web/public/_headers` e a página de erro, para testar no navegador |

@@ -30,7 +30,7 @@ sh ferramentas/conferencia/testar.sh
 | `dados` | Despesas brutas do Senado, banco local, banco da nuvem e arquivos do site com os mesmos números |
 | `permissoes-do-banco` | O que cada papel do banco consegue e não consegue fazer |
 | `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada número do perfil contra o arquivo de dados** |
-| `fluxos` | O uso com cliques de verdade, no celular e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis, comparação de todos os senadores nos dois anos (com os números conferidos), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
+| `fluxos` | O uso com cliques de verdade, em dois celulares (320 e 375 pontos) e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis, comparação de todos os senadores nos dois anos (com os números conferidos e sem um cair por cima do outro), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
 | `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca |
 
 Os relatórios ficam em `ferramentas/saida/teste/` (fora do git). Cada script também roda sozinho; o começo de cada arquivo diz como, e como testar só uma parte.

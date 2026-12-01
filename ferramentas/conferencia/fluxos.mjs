@@ -1,7 +1,7 @@
 // Usa o site como uma pessoa usaria, num Chrome sem janela, com cliques de verdade: busca e filtros da página
 // inicial, troca de ano em todos os perfis, comparação de todos os senadores (em pares, nos dois anos, com os
 // números conferidos nos dados), seta de voltar, botões "Voltar", atalhos, cabeçalho, copiar o link, teclado e
-// endereços que não existem. Cada fluxo roda no celular (375) e no computador (1280).
+// endereços que não existem. Cada fluxo roda no celular (320 e 375) e no computador (1280).
 //
 // Uso, depois de `npm run build` em web/:  node ferramentas/conferencia/fluxos.mjs
 //   LARGURAS=375  só essa largura      AMOSTRA=5  só os primeiros senadores
@@ -11,7 +11,7 @@ import path from "node:path";
 
 import { RAIZ, dorme, lerJson, navegador, relatorio, servidor } from "./chrome.mjs";
 
-const LARGURAS = (process.env.LARGURAS ?? "375,1280").split(",").map(Number);
+const LARGURAS = (process.env.LARGURAS ?? "320,375,1280").split(",").map(Number);
 const AMOSTRA = Number(process.env.AMOSTRA ?? 0);
 const SO = process.env.SO?.split(",") ?? null;
 
@@ -196,18 +196,30 @@ const FLUXOS = {
           for (const c of document.querySelectorAll(".cmp-card"))
             cartoes[c.getAttribute("aria-labelledby").slice(4)] =
               [...c.querySelectorAll(":scope > .cmp-par:first-of-type > .cmp-lado")].map((l) => ({ v: x(l.querySelector(".v")), s: x(l.querySelector(".s")) }));
-          return { nomes: [...document.querySelectorAll(".cmp-pt b")].map(x), cartoes,
+          // um número que passa da metade do cartão que é dele cai por cima do número do outro senador
+          const invadem = [...document.querySelectorAll(".cmp-lado .v")].filter((e) => {
+            const par = e.closest(".cmp-par"), p = par.getBoundingClientRect(), vao = parseFloat(getComputedStyle(par).columnGap);
+            const meia = (p.width - vao) / 2, segundo = [...par.children].indexOf(e.closest(".cmp-lado")) > 0;
+            const r = document.createRange(); r.selectNodeContents(e);
+            return r.getBoundingClientRect().right > p.left + meia + (segundo ? meia + vao : 0) + 1;
+          }).map(x);
+          const cortados = [...document.querySelectorAll(".cmp-pt b, .cmp-b .nm")]
+            .filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2).map(x);
+          return { nomes: [...document.querySelectorAll(".cmp-pt b")].map(x), cartoes, invadem, cortados,
             texto: document.body.innerText, larga: document.documentElement.scrollWidth - document.documentElement.clientWidth };
         })()`);
         confere(!/\bNaN\b|\bundefined\b|\bnull\b|\[object/.test(v.texto), "texto estragado na comparação");
         confere(v.larga <= 1, `rolagem lateral de ${v.larga} pontos`);
+        confere(v.invadem.length === 0, `número por cima da outra coluna: ${v.invadem.join(", ")}`);
+        for (const n of new Set(v.cortados)) itens.push({ tipo: "aviso", onde, texto: `nome cortado: ${n}` });
         for (const [lado, quem] of [s, t].entries()) {
           const p = dados.get(quem.slug);
           const cota = p.cota?.anos.find((a) => a.ano === ano);
           const salario = p.salario?.ano === ano ? p.salario : null;
           const equipe = p.equipe?.ano === ano ? p.equipe : null;
           const forn = p.fornecedores?.anos.find((a) => a.ano === ano);
-          const moradia = p.moradia?.anos.find((a) => a.ano === ano);
+          // o ano anterior só existe para quem tem a verba dele (D049): sem isso, a moradia também não aparece
+          const moradia = cota || ano === anoDosDados ? p.moradia?.anos.find((a) => a.ano === ano) : null;
           confere(v.nomes[lado]?.toLocaleLowerCase("pt-BR") === p.nome.toLocaleLowerCase("pt-BR"), `nome trocado: ${v.nomes[lado]}`);
           const item = (id, tem, certo, oQue) => {
             const l = v.cartoes[id]?.[lado];
