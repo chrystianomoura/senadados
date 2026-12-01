@@ -27,7 +27,7 @@ O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados p
 | Site (`web/`) | **Início, perfil do senador (com troca de ano), comparação de dois senadores, "Verificações" e "Sobre os dados"**, com os dados reais ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado), [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | API, automação diária | **Não começaram** |
 
-O código está em [pipeline/](../pipeline/README.md), com 430 testes de Python (270 em 18/11, 70 da carga, das migrações, dos papéis e do exportador, 59 da verificação do perfil, das fotos, dos anos e da moradia do ano anterior, e 31 da retirada do CPF dos nomes) e 75 de TypeScript no site (contados em 30/11) e 95% de cobertura nos módulos de verificação (a cobertura é de 18/11 e não foi medida de novo). Os dados ficam em `data/` e **não vão para o git**.
+O código está em [pipeline/](../pipeline/README.md), com 430 testes de Python (270 em 18/11, 70 da carga, das migrações, dos papéis e do exportador, 59 da verificação do perfil, das fotos, dos anos e da moradia do ano anterior, e 31 da retirada do CPF dos nomes) e 79 de TypeScript no site (contados em 30/11) e 95% de cobertura nos módulos de verificação (a cobertura é de 18/11 e não foi medida de novo). Os dados ficam em `data/` e **não vão para o git**.
 
 ## Mudança de 23/11/2026: só o ano atual e o anterior
 
@@ -104,6 +104,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 | [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) | Página "Sobre os dados", com as frases do Senado onde existem (30/11) |
 | [D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções) | Sem canal para reportar erro nem registro de correções (30/11) |
 | [D054](decisoes.md#d054-rodapé-com-a-autoria-e-os-perfis-do-mantenedor) | Rodapé com a autoria, o LinkedIn e o GitHub (30/11) |
+| [D055](decisoes.md#d055-seta-de-voltar-no-perfil-e-na-comparação) | Seta de voltar no perfil e na comparação; sai o botão "Voltar ao perfil" (30/11) |
 
 ## O que aprendemos
 

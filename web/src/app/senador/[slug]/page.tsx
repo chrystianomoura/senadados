@@ -31,7 +31,7 @@ export default async function PaginaDoSenador({ params }: Props) {
   const ano = anoPadrao(dados, Number(meta.data_referencia.slice(0, 4)));
   return (
     <>
-      <Cabecalho />
+      <Cabecalho voltar />
       <PerfilPagina perfil={dados} dataReferencia={meta.data_referencia} ano={ano} />
     </>
   );

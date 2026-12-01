@@ -7,9 +7,10 @@ import { FotoSenador } from "./FotoSenador";
 import { normaliza } from "@/lib/busca";
 import { enderecoDoAno } from "@/lib/anos";
 import {
-  anoDaComparacao, guias, lerOrigem, linkDeVolta, textoFatia, type Guia, type Lado, type Origem, type Resumo,
+  anoDaComparacao, guias, textoFatia, type Guia, type Lado, type Resumo,
 } from "@/lib/comparar";
 import { mesCurto, nomeMes, nomePartido, reaisMil, tituloNome, usoCurto } from "@/lib/formato";
+import { chavesDoSite } from "@/lib/historico";
 
 type Lugar = "a" | "b";
 
@@ -24,12 +25,6 @@ const Seta = () => (
 const Troca = () => (
   <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />
-  </svg>
-);
-
-const Voltar = () => (
-  <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M19 12H5M11 18l-6-6 6-6" />
   </svg>
 );
 
@@ -390,8 +385,6 @@ export function Comparador({
   const [sb, setSb] = useState(inicial[1]);
   /** O ano que a pessoa escolheu (ou que veio no link). `null`: vale o ano padrão da dupla. */
   const [escolhido, setEscolhido] = useState<number | null>(null);
-  /** O perfil de onde a pessoa veio, para o link de volta. */
-  const [origem, setOrigem] = useState<Origem | null>(null);
   const [pronto, setPronto] = useState(false);
   const [copia, setCopia] = useState<"" | "ok" | "erro">("");
   const anos = [anoDosDados, anoDosDados - 1];
@@ -408,10 +401,6 @@ export function Comparador({
     setSa(x);
     setSb(y);
     setEscolhido(pedido === anoDosDados || pedido === anoDosDados - 1 ? pedido : null);
-    // A origem chega no endereço e passa para o histórico do navegador: assim sobrevive a recarregar a
-    // página, sem ir junto no link que a pessoa copia.
-    const guardada = (window.history.state as { origem?: Origem } | null)?.origem;
-    setOrigem(lerOrigem(window.location.search, anoDosDados) ?? guardada ?? null);
     setPronto(true);
   }, [resumos, anoDosDados, inicial]);
 
@@ -420,15 +409,18 @@ export function Comparador({
   const ano = escolhido ?? anoDaComparacao(achar(anoDosDados, sa, 0), achar(anoDosDados, sb, 1), anoDosDados);
 
   useEffect(() => {
-    if (pronto) window.history.replaceState({ origem }, "", `${window.location.pathname}?a=${sa}&b=${sb}&ano=${ano}`);
-  }, [pronto, sa, sb, ano, origem]);
+    if (!pronto) return;
+    // o que o site anota no histórico (a posição da página, D055) continua lá
+    window.history.replaceState(
+      chavesDoSite(window.history.state), "", `${window.location.pathname}?a=${sa}&b=${sb}&ano=${ano}`,
+    );
+  }, [pronto, sa, sb, ano]);
 
   const a = achar(ano, sa, 0);
   const b = achar(ano, sb, 1);
   const lista = useMemo(() => guias(a, b, ano, anoDosDados), [a, b, ano, anoDosDados]);
   const perfilDe = (r: Resumo) =>
     r.temAno ? enderecoDoAno(r.slug, ano, r.anoPadrao) : `/senador/${r.slug}/`;
-  const volta = linkDeVolta(origem, resumos, anoDosDados);
 
   const copiar = async () => {
     try {
@@ -472,16 +464,6 @@ export function Comparador({
           <span>atualizados em {atualizadoEm}</span>
         </div>
         <div className="cmp-acoes">
-          {volta ? (
-            <Link
-              href={volta.href}
-              className="cmp-acao"
-              title={`Voltar ao perfil de ${volta.nome}`}
-              aria-label={`Voltar ao perfil de ${volta.nome}`}
-            >
-              <Voltar /> Voltar ao perfil
-            </Link>
-          ) : null}
           <button type="button" className="cmp-acao" onClick={copiar}>
             <Copiar />{" "}
             {copia === "ok" ? "Link copiado" : copia === "erro" ? "Não foi possível copiar" : "Copiar o link"}

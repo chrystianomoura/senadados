@@ -67,6 +67,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D052 | Página "Sobre os dados": frases do Senado onde existem | Aceita (implementada em 30/11/2026) |
 | D053 | Sem canal para reportar erro nem registro de correções | Aceita (30/11/2026) |
 | D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
+| D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050) |
 
 ---
 
@@ -726,6 +727,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - **Quem não tem a verba do ano anterior fica sem dado em tudo**, inclusive na moradia, como no perfil ([D049](#d049-moradia-do-ano-anterior-com-três-fontes)): sem isso, quem talvez nem estivesse no mandato apareceria como "não usou". Em 23/11/2026, eram 72 senadores com a verba de 2025 comprovada, 67 deles com notas nos 12 meses, e 9 com a moradia de 2025 comprovada mas sem a verba.
   - **Por quê:** o ano anterior é o ano completo, o perfil já permitia trocar de ano e a comparação não, e, usando só o ano dos dados, a tela quase esvaziaria em janeiro.
 - **Atualização (30/11/2026, a pedido do mantenedor): link de volta ao perfil.** Quem chega à comparação pelo botão de um perfil vê, ao lado de "Copiar o link" (texto encurtado para os dois caberem juntos), o botão "← Voltar ao perfil", que mostra o nome ao passar o mouse e para leitores de tela, leva ao mesmo ano em que a pessoa estava e continua apontando para esse perfil mesmo que ela troque os senadores. O botão do perfil acrescenta `de=perfil` ao endereço; a tela guarda a origem no histórico do navegador e tira o parâmetro, para o link copiado não levar a origem junto. **Por quê:** o clique na marca leva à página inicial, e não ao senador que a pessoa via. **Descartado:** um "Voltar" que imita o botão do navegador (poderia jogar a pessoa para fora do site) e mostrar o link a quem abriu um endereço compartilhado (nunca esteve no perfil). O mantenedor viu quatro posições (no cabeçalho, centralizado acima do título, com a foto e junto de copiar o link) e escolheu a última; a primeira versão, no alto à esquerda, não agradou.
+- **Substituído no mesmo dia (30/11/2026) pela [D055](#d055-seta-de-voltar-no-perfil-e-na-comparação):** o botão "← Voltar ao perfil" saiu da comparação, que fica só com "Copiar o link"; o endereço não leva mais `de=perfil`.
 - **Atualização (30/11/2026, a pedido do mantenedor): revisão da linguagem. Altera os itens 3 e 5.**
   - **As mesmas palavras do perfil do senador**, para as duas páginas conversarem: "salário-base", "depois dos descontos", "Média de … por mês, de janeiro a …", "Valor registrado em …", "% do total", "tiveram notas reembolsadas", "trabalham no gabinete, segundo o Senado", "Usou em todos os … meses" e "Empresas que mais receberam".
   - **Uma frase por cartão, com o nome dos dois** ("Fulano recebe R$ … a mais que Beltrano"). Saiu a linha "[nome] tem mais", que repetia a frase; quem tem o número maior continua destacado.
@@ -765,4 +767,14 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Decisão (30/11/2026):** todas as páginas terminam com **"© Chrystiano Moura"** e dois ícones, com os links para o **LinkedIn** e o **GitHub** dele. No perfil do senador, o rodapé fica dentro da coluna da direita, para o cartão da esquerda continuar sem se mover. Na mesma revisão, no celular o "Limpar filtros" da página inicial passou a ficar centralizado, e os endereços longos do Senado na página "Verificações" passaram a quebrar a linha (estouravam a largura da tela).
 - **Por quê:** o projeto é de portfólio, e o rodapé diz quem o fez.
 - **De fora:** o rodapé não traz outros dados pessoais, nem repete a fonte dos dados, que continua em cada guia e em "Sobre os dados" ([D009](#d009-citação-da-fonte-em-toda-página)).
+- **Status:** aceita.
+
+## D055: Seta de voltar no perfil e na comparação
+
+- **Contexto:** no perfil, o caminho de volta era o clique na marca, que não se percebe como um botão e leva sempre à página inicial. A comparação tinha um "← Voltar ao perfil" ([D050](#d050-comparação-de-dois-senadores-lado-a-lado)).
+- **Decisão (30/11/2026, do mantenedor):** as páginas de senador e a **comparação** ganham uma **seta redonda no cabeçalho**, à esquerda da marca, no celular e no computador. Ela volta à **página anterior dentro do site**, no ponto em que a pessoa estava (a lista da inicial, a comparação com a mesma escolha); quem abriu um perfil direto por um endereço vai à **página inicial**, e quem abriu a **comparação** direto vai ao **perfil do senador da esquerda**, para a seta dela sempre levar a um senador. O botão "Voltar ao perfil" **sai da comparação**, que fica com "Copiar o link"; para voltar, de um lado e do outro, a seta basta.
+- **Como:** o site anota, no histórico do navegador, a posição de cada página na visita e de qual página se veio, sem apagar o que o Next.js guarda ali (sem isso, voltar à primeira página a recarregaria inteira, e a pessoa perderia o ponto em que estava; o erro foi achado e corrigido em 30/11/2026, antes de publicar). A seta só usa o voltar do navegador quando há uma página anterior aqui mesmo. Com a mesma anotação, o botão "Voltar" de "Sobre os dados" e "Verificações" ([D052](#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) volta pelo histórico quando a página de antes é o próprio destino, para a pessoa reaparecer no mesmo ponto e a seta não a levar de volta.
+- **Altera:** a D050, que tinha descartado um "Voltar" que imitasse o do navegador porque ele poderia jogar a pessoa para fora do site. A anotação das posições resolve esse risco.
+- **Consequência:** trocar de ano no perfil conta como uma página, então a seta primeiro volta ao outro ano.
+- **Descartado:** a seta levar sempre à página inicial (perderia a comparação); a seta sobre a foto (some quando a pessoa rola); um botão acima da foto (empurra o cartão para baixo).
 - **Status:** aceita.

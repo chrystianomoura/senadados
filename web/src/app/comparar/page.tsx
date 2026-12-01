@@ -34,7 +34,7 @@ export default function Comparar() {
 
   return (
     <>
-      <Cabecalho />
+      <Cabecalho voltar />
       <main id="conteudo" className="comp">
         <h1>
           Compare <mark>dois senadores</mark>

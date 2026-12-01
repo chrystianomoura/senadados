@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { anoDaComparacao, guias, lerOrigem, linkDeVolta, resumir, textoFatia } from "./comparar";
+import { anoDaComparacao, guias, resumir, textoFatia } from "./comparar";
 import { NBSP } from "./formato";
 import type { Perfil } from "./types";
 
@@ -211,30 +211,6 @@ describe("texto da categoria", () => {
   it("não chama de 0% um valor que existe", () => {
     expect(textoFatia({ total: 200_000, pct: 0 })).toBe(`menos de 1% · R$${NBSP}2${NBSP}mil`);
     expect(textoFatia({ total: 3_500_000, pct: 9 })).toBe(`9% · R$${NBSP}35${NBSP}mil`);
-  });
-});
-
-describe("voltar ao perfil", () => {
-  const comDoisAnos = perfil("ANA", { cota: { anos: [2025, 2026].map((ano) => ({ ...cota(1_000_000).anos[0], ano })) } });
-  const resumos = { 2025: [resumir(comDoisAnos, 2025, 2026)], 2026: [resumir(comDoisAnos, 2026, 2026)] };
-  const volta = (busca: string) => linkDeVolta(lerOrigem(busca, 2026), resumos, 2026);
-
-  it("só existe para quem veio de um perfil", () => {
-    expect(volta("?a=ana&b=bruno")).toBeNull();
-    expect(volta("?de=perfil")).toBeNull();
-  });
-
-  it("diz o nome e leva ao perfil", () => {
-    expect(volta("?a=ana&de=perfil")).toEqual({ nome: "Ana", href: "/senador/ana/" });
-  });
-
-  it("volta ao mesmo ano em que a pessoa estava", () => {
-    expect(volta("?a=ana&ano=2025&de=perfil")?.href).toBe("/senador/ana/2025/");
-    expect(volta("?a=ana&ano=1999&de=perfil")?.href).toBe("/senador/ana/");
-  });
-
-  it("não cria link para um senador que não está na lista", () => {
-    expect(volta("?a=ninguem&de=perfil")).toBeNull();
   });
 });
 

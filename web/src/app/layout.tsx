@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
+import { AnotaHistorico } from "@/components/Historico";
+
 // Fontes hospedadas no próprio site (nenhuma visita contata o Google): D029 e D046.
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/fraunces";
@@ -26,6 +28,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <a className="pular" href="#conteudo">
           Pular para o conteúdo
         </a>
+        <AnotaHistorico />
         {children}
       </body>
     </html>

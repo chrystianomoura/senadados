@@ -184,10 +184,9 @@ export function PerfilPagina({
                   .map((a) => (
                     <TrocarAno key={a} href={enderecoDoAno(perfil.slug, a, padrao)} ano={a} />
                   ))}
-                {/* No ano que não é o padrão, a comparação já abre no ano que a pessoa está vendo. O `de=perfil`
-                    faz a comparação oferecer o caminho de volta. */}
+                {/* No ano que não é o padrão, a comparação já abre no ano que a pessoa está vendo. */}
                 <Link
-                  href={`/comparar/?a=${perfil.slug}${ano === padrao ? "" : `&ano=${ano}`}&de=perfil`}
+                  href={`/comparar/?a=${perfil.slug}${ano === padrao ? "" : `&ano=${ano}`}`}
                   className="ver-ano"
                 >
                   Comparar com outro senador →
