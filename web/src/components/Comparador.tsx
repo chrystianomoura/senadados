@@ -348,7 +348,7 @@ function Cartao({ g, a, b }: { g: Guia; a: Resumo; b: Resumo }) {
   const comBarras = g.id !== "categorias" && g.id !== "moradia";
   return (
     <section className="cmp-card" aria-labelledby={`cmp-${g.id}`}>
-      <h3 id={`cmp-${g.id}`}>{g.titulo}</h3>
+      <h2 id={`cmp-${g.id}`}>{g.titulo}</h2>
       <div className="cmp-par">
         <Metade r={a} lado="a" l={g.a} maior={g.maior === "a"} />
         <Metade r={b} lado="b" l={g.b} maior={g.maior === "b"} />
@@ -476,7 +476,7 @@ export function Comparador({
       ))}
 
       <div className="more">
-        <h3>De onde vêm estes números</h3>
+        <h2>De onde vêm estes números</h2>
         <p>
           São os mesmos números do perfil de cada senador, de {ano}, conferidos entre as publicações do Senado.
           Quando não há informação comprovada de um dos dois, aparece “Sem informação”: não fazemos estimativas. O

@@ -96,6 +96,16 @@ function auditoria(celular) {
     if (!document.title.trim()) erro("página sem título");
     if (!document.querySelector('meta[name="viewport"]')) erro("página sem a marca de tela do celular");
     if (!document.querySelector('meta[name="description"]')?.content) aviso("página sem descrição");
+    for (const rel of ['link[rel="icon"][href="/favicon.ico"]', 'link[rel="icon"][href="/icon.svg"]', 'link[rel="apple-touch-icon"]', 'link[rel="manifest"]'])
+      if (!document.querySelector(rel)) erro(`página sem ${rel}`);
+    // os ícones e o manifest respondem, e o que o manifest aponta existe
+    if (location.pathname === "/") {
+      const enderecos = [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map((l) => l.href);
+      const manifesto = await fetch("/manifest.webmanifest").then((r) => r.json()).catch(() => null);
+      if (!manifesto) erro("o manifest não é um JSON válido");
+      for (const url of [...enderecos, ...(manifesto?.icons ?? []).map((i) => i.src)])
+        if (!(await fetch(url)).ok) erro(`ícone que não responde: ${url}`);
+    }
     if (!document.querySelector("main")) erro("página sem conteúdo principal (main)");
     if (!document.querySelector(".rodape")) erro("página sem o rodapé");
     return itens;

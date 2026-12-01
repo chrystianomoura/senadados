@@ -58,6 +58,7 @@ Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formata
 | `src/components/abertura/` | A abertura da home: nome, o que é e o mosaico de retratos sorteados no navegador, com link para cada perfil |
 | `public/fotos/` | As cópias reduzidas das fotos, geradas por `python -m senadados_pipeline.fotos` ([D047](../docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)). **Fora do git.** Sem elas o site usa o endereço oficial da foto |
 | `public/evidencias/` | As imagens de prova da página "Verificações", **copiadas de `docs/evidencias/`** a cada `dev` e `build` por `scripts/copiar-evidencias.mjs`. Fora do git ([D038](../docs/decisoes.md#d038-documento-público-de-divergências-com-prova-em-imagem)) |
+| `public/favicon.ico`, `icon*.{svg,png}`, `apple-touch-icon.png`, `manifest.webmanifest` | Os ícones do site (aba, iPhone e Android) e o manifest, gerados por [ferramentas/marca/](../ferramentas/README.md#marca-gerar-os-ícones-do-site) ([D029](../docs/decisoes.md#d029-identidade-visual)) |
 | `public/_headers` | Cabeçalhos do Cloudflare Pages, com a política de conteúdo (CSP). Vai para `out/` no build ([D045](../docs/decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
 | `src/app/` | As rotas (`/`, `/senador/{endereço}/`, `/senador/{endereço}/{ano}/` para o outro ano, `/comparar/`, `/verificacoes/` e `/sobre-os-dados/`) e o CSS (a identidade da [D029](../docs/decisoes.md#d029-identidade-visual), portada do protótipo em `design/`) |
 

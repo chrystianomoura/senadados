@@ -290,3 +290,11 @@ Depois do pull request #15:
 | `feat(web): adiciona a seta de voltar no perfil e na comparação (D055)` | A seta, a volta no mesmo ponto e o fim do "Voltar ao perfil" |
 | `fix(web): deixa o selo do partido igual ao da UF na página inicial` | Selos escuros na lista |
 | `test: prepara o teste completo antes de publicar (D056)` | Roteiro, varreduras no navegador e checagem de privacidade |
+
+Depois do pull request #16:
+
+| Título do commit | O quê |
+|---|---|
+| `feat(web): adiciona os ícones do site e o manifest (D029)` | Ícones da aba, do iPhone e do Android |
+| `fix(web): corrige a comparação e a abertura em telas estreitas` | Números sobrepostos, nomes cortados, títulos e toque |
+| `test: acusa número sobreposto e corrige a moradia de 2025 nos fluxos` | O teste passa a ver o defeito e deixa de acusar o que é de propósito |

@@ -7,7 +7,7 @@
 import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 const root = decodeURIComponent(new URL("../../web/out", import.meta.url).pathname);
 const csp = fs.readFileSync(path.join(root, "_headers"), "utf8").split("\n").find((l) => l.trim().startsWith("Content-Security-Policy:")).trim().slice("Content-Security-Policy:".length).trim();
-const tipos = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon" };
+const tipos = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
 const porta = Number(process.env.PORTA ?? 4173);
 const host = process.env.HOST ?? "localhost";
 http.createServer((req, res) => {

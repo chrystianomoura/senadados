@@ -13,6 +13,18 @@ export const metadata: Metadata = {
   title: { default: "Senadados", template: "%s · Senadados" },
   description:
     "Os valores que o Senado publica sobre os senadores em exercício, explicados para qualquer pessoa.",
+  // Os arquivos ficam em public/ e são gerados por ferramentas/marca/gerar_icones.mjs (D029).
+  applicationName: "Senadados",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
+  // o nome embaixo do ícone na tela de início do iPhone
+  other: { "apple-mobile-web-app-title": "Senadados" },
 };
 
 export const viewport: Viewport = {
