@@ -151,16 +151,21 @@ def fetch_identity(client: httpx.Client, code: int, year: int) -> dict:
 
 
 def fetch_folha(client: httpx.Client, today: date) -> tuple[int, int, list[dict]]:
-    """A folha do mês mais recente que já tem dados (até 3 meses para trás)."""
+    """A folha do mês mais recente que já tem a folha **normal** (até 3 meses para trás).
+
+    Um mês que só tem linhas de folha suplementar (por exemplo, a do 13º, que sai antes da normal)
+    não conta: a verificação exige uma folha normal, e escolher esse mês esconderia o salário de
+    todos os senadores.
+    """
     year, month = today.year, today.month
     for _ in range(MONTHS_BACK + 1):
         rows = get_json(client, f"/servidores/remuneracoes/{year}/{month}")
         if not isinstance(rows, list):
             raise ColetaError("a folha veio em formato inesperado")
-        if rows:
+        if any(row.get("tipo_folha") == "Normal" for row in rows if isinstance(row, dict)):
             return year, month, rows
         year, month = (year, month - 1) if month > 1 else (year - 1, 12)
-    raise ColetaError("a folha está vazia nos últimos meses")
+    raise ColetaError("a folha está vazia ou sem folha normal nos últimos meses")
 
 
 def senator_rows(rows: list[dict], names: set[str]) -> tuple[dict[str, list[dict]], dict[str, int]]:

@@ -165,7 +165,7 @@ uv run python -m senadados_pipeline.salario
 ```
 
 - A identidade vem da página do próprio senador (vínculo, situação e UF), e o nome civil dela é a chave de ligação com a folha.
-- A folha do mês mais recente é baixada na hora; **só as linhas dos senadores são guardadas**, e os nomes dos demais servidores são descartados na hora (D007). Se um nome tem duas matrículas, as linhas nem são guardadas.
+- A folha do mês mais recente **que já tem a folha normal** (até 3 meses para trás) é baixada na hora; um mês que só tem folha suplementar, como a do 13º, é pulado ([D041](../docs/decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); **só as linhas dos senadores são guardadas**, e os nomes dos demais servidores são descartados na hora (D007). Se um nome tem duas matrículas, as linhas nem são guardadas.
 - Resultado em `verificacao_salario`, e o valor provado (remuneração básica e líquida do mês) em `salario`, só para quem tem `exibir = 1`.
 - A consulta de remuneração do portal de servidores exige reCAPTCHA, e o pipeline **não tenta contorná-lo**.
 
