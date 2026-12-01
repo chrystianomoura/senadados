@@ -16,6 +16,8 @@ export function CabecalhoTopo({ children }: { children: ReactNode }) {
     <header
       className="top"
       onClickCapture={(e) => {
+        // a seta de voltar é um botão próprio: o clique nela não sobe a página
+        if ((e.target as Element).closest(".seta")) return;
         const rolada = window.scrollY > 4;
         // Na inicial, ou com a página rolada, o clique só sobe (e não chega ao link da marca).
         if (caminho === "/" || rolada) {

@@ -12,6 +12,7 @@ import collections
 import json
 import os
 import sqlite3
+import sys
 from pathlib import Path
 
 import psycopg
@@ -164,3 +165,4 @@ for it in lista:
 print(f"despesas brutas (JSON do Senado) x site: {comp} totais, {dif} diferenças")
 print("ERROS:", len(erros))
 [print(" ", e) for e in erros[:12]]
+sys.exit(1 if erros else 0)

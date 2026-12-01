@@ -39,7 +39,7 @@ export default async function PaginaDoSenadorEmOutroAno({ params }: Props) {
   if (!anosDisponiveis(dados, Number(meta.data_referencia.slice(0, 4))).includes(Number(ano))) notFound();
   return (
     <>
-      <Cabecalho />
+      <Cabecalho voltar />
       <PerfilPagina perfil={dados} dataReferencia={meta.data_referencia} ano={Number(ano)} />
     </>
   );

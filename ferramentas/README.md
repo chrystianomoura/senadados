@@ -23,25 +23,27 @@ Depois, **confira à mão** os números do texto dos casos em [docs/divergencias
 
 ## Conferência (rodar antes de publicar ou de mexer em dados)
 
+O roteiro completo, com a parte manual, está em [docs/testes.md](../docs/testes.md). Para rodar toda a parte automática de uma vez:
+
+```bash
+sh ferramentas/conferencia/testar.sh
+```
+
 | Script | O que confere |
 |---|---|
-| `conferencia/dados.py` | Banco da nuvem, banco local, JSON do site e despesas brutas do Senado: somas, verificações e cada bloco do perfil. Termina com `ERROS: 0` |
-| `conferencia/site.py` | O HTML de `web/out/`: texto quebrado, palavras de culpa, CPF, links e imagens quebrados, e os botões de trocar de ano |
-| `conferencia/links.py` | Links relativos e âncoras de todos os `.md` |
+| `conferencia/testar.sh` | Chama os testes do código e os scripts abaixo, um a um, e resume o que passou |
+| `conferencia/dados.py` | Banco da nuvem, banco local, JSON do site e despesas brutas do Senado: somas, verificações e cada bloco do perfil |
 | `conferencia/permissoes.py` | O que cada papel do banco consegue e não consegue fazer (D042) |
-| `conferencia/servir_com_csp.mjs` | Serve `web/out/` com a política de conteúdo de `web/public/_headers`, para testar no navegador |
+| `conferencia/links.py` | Links relativos e âncoras de todos os `.md` |
+| `conferencia/privacidade.py` | CPF, segredos, e-mails e caminhos no site gerado e no histórico do git; limites do Cloudflare Pages |
+| `conferencia/site.py` | O HTML de `web/out/`: texto quebrado, palavras de culpa, CPF, links e imagens quebrados, e os botões de trocar de ano |
+| `conferencia/paginas.mjs` | Todas as páginas em sete larguras, num Chrome sem janela, e os números de cada perfil contra os dados |
+| `conferencia/fluxos.mjs` | O uso do site com cliques de verdade: busca, filtros, troca de ano, comparação, seta de voltar, atalhos, teclado e erro 404 |
+| `conferencia/lighthouse.mjs` | Notas do Lighthouse nas cinco telas, no celular e no computador |
+| `conferencia/chrome.mjs` | Peças comuns das varreduras (não se roda sozinho) |
+| `conferencia/servir_com_csp.mjs` | Serve `web/out/` com a política de conteúdo de `web/public/_headers` e a página de erro, para testar no navegador |
 
-```bash
-uv run --project pipeline --env-file .env python ferramentas/conferencia/dados.py
-```
-
-```bash
-python3 ferramentas/conferencia/site.py
-```
-
-```bash
-python3 ferramentas/conferencia/links.py
-```
+Cada script termina com a contagem de `ERROS` e sai com falha quando ela não é zero. Os relatórios das varreduras ficam em `ferramentas/saida/teste/`.
 
 ## Pesquisa
 
@@ -56,5 +58,5 @@ uv run --project pipeline python ferramentas/pesquisa/anos_anteriores.py moradia
 ## Observações
 
 - O lint vale como o do pipeline (`ferramentas/ruff.toml`), menos as linhas longas de texto: `uv run --project pipeline ruff check ferramentas`.
-- Não há testes automáticos aqui: cada script termina dizendo o que achou, e a conferência é ler essa saída.
+- Os scripts daqui não têm testes próprios: cada um termina dizendo o que achou, e a leitura dessa saída faz parte da conferência.
 - `dados.py` fixa os anos 2025 e 2026 na conferência dos dados brutos; mude quando o ano virar.

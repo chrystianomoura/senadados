@@ -2,7 +2,7 @@
 // guia, o que a tela mostra. Só usa dado provado: o que um dos dois não tem vira "sem informação" e nunca é
 // estimado (D025). Sem julgamento: a frase diz "a mais", nunca "gastou demais" (D010). Linguagem simples e com
 // as mesmas palavras do perfil do senador, para as duas páginas conversarem (D050).
-import { anoPadrao, anosDisponiveis, enderecoDoAno } from "./anos";
+import { anoPadrao, anosDisponiveis } from "./anos";
 import { distinguirPorCnpj, nomeMes, percentual, periodo, reais, reaisMil, tituloNome, usoTexto } from "./formato";
 import type { MesTotal, Perfil } from "./types";
 
@@ -165,35 +165,6 @@ export function textoFatia(c?: { total: number; pct: number }): string {
   if (!c) return "nenhuma nota";
   const parte = c.pct === 0 && c.total > 0 ? "menos de 1%" : `${c.pct}%`;
   return `${parte} · ${reaisMil(c.total)}`;
-}
-
-/** De qual perfil a pessoa veio. `ano` é `null` quando veio do ano que o perfil abre. */
-export interface Origem {
-  slug: string;
-  ano: number | null;
-}
-
-/** Lê a origem no endereço de chegada (`?a=...&de=perfil`). Link compartilhado não tem origem. */
-export function lerOrigem(busca: string, anoDosDados: number): Origem | null {
-  const p = new URLSearchParams(busca);
-  const slug = p.get("a");
-  if (p.get("de") !== "perfil" || !slug) return null;
-  const ano = Number(p.get("ano"));
-  return { slug, ano: ano === anoDosDados || ano === anoDosDados - 1 ? ano : null };
-}
-
-/** O link de volta ao perfil de origem, no ano em que a pessoa estava. `null` se não há para onde voltar. */
-export function linkDeVolta(
-  origem: Origem | null,
-  resumos: Record<number, Resumo[]>,
-  anoDosDados: number,
-): { nome: string; href: string } | null {
-  if (!origem) return null;
-  const r = resumos[origem.ano ?? anoDosDados]?.find((x) => x.slug === origem.slug);
-  if (!r) return null;
-  const href =
-    origem.ano !== null && r.temAno ? enderecoDoAno(r.slug, origem.ano, r.anoPadrao) : `/senador/${r.slug}/`;
-  return { nome: tituloNome(r.nome), href };
 }
 
 /**

@@ -11,12 +11,13 @@ Leia nesta ordem se for a primeira vez no projeto.
 | [andamento.md](andamento.md) | Em que pé o projeto está: o que existe, o que foi provado, as decisões recentes, as pendências e o próximo passo |
 | [contrato-dos-dados.md](contrato-dos-dados.md) | Quais arquivos JSON o site lê e o que cada um traz (versão 2, em uso pelo site) |
 | [verificacoes.md](verificacoes.md) | Resultado de cada conferência entre bases do Senado e o que ainda falta provar |
+| [testes.md](testes.md) | O roteiro do teste completo antes de publicar: a parte automática, a manual e o teste do site no ar |
 | [divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md) | Onde os dados do Senado não batem entre si, explicado para qualquer pessoa e provado com prints |
 | [../AGENTS.md](../AGENTS.md) | Regras de trabalho para qualquer pessoa ou agente (commits, dados, comportamento) |
 | [../design/README.md](../design/README.md) | Protótipo da página e identidade visual |
 | [../data/README.md](../data/README.md) | O que fica em `data/raw/` (fora do git) |
 | [../pipeline/README.md](../pipeline/README.md) | O código que coleta, limpa e verifica os dados, e como rodá-lo |
-| [../ferramentas/README.md](../ferramentas/README.md) | Scripts de apoio: refazer as imagens de prova, conferir os dados de ponta a ponta e as pesquisas |
+| [../ferramentas/README.md](../ferramentas/README.md) | Scripts de apoio: refazer as imagens de prova, conferir os dados, testar o site e repetir as pesquisas |
 
 ## Regra de manutenção
 

@@ -53,6 +53,8 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Rodapé em todas as telas:** a autoria, com o LinkedIn e o GitHub de quem mantém o projeto ([D054](decisoes.md#d054-rodapé-com-a-autoria-e-os-perfis-do-mantenedor)).
 
 ### 4.2 Perfil do senador (a tela principal)
+- **Seta de voltar** no cabeçalho: volta à página anterior dentro do site; quem chegou direto vai à inicial ([D055](decisoes.md#d055-seta-de-voltar-no-perfil-e-na-comparação)).
+
 Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar.
 
 **Molde de cada pergunta** (igual em todas, tudo recolhido por padrão):
@@ -86,6 +88,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 | Não se consegue provar, ou há divergência sem explicação | **Não aparece.** Nada de caixa de aviso. Fica na página "Verificações" |
 
 ### 4.3 Comparação
+- **Seta de voltar** no cabeçalho da comparação, como no perfil; quem chegou direto vai ao perfil do senador da esquerda ([D055](decisoes.md#d055-seta-de-voltar-no-perfil-e-na-comparação)).
 - **Não há ranking** nem posição entre os senadores ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)).
 - **Comparação lado a lado de dois senadores** ([D021](decisoes.md#d021-comparação-lado-a-lado-entra-no-mvp), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): feita em 24/11/2026 em `/comparar/`, com os dois escolhidos por busca (o endereço guarda a escolha) e um cartão por guia do perfil, menos o contato: salário, verba (com o mês a mês), em que usou, quem vendeu ou prestou serviço, equipe e moradia. Desde 30/11/2026 tem o ano atual e o anterior, o mesmo para os dois (salário e gabinete só no ano em que existem); o que um dos dois não tem vira "Sem informação", e o destaque diz só qual número é maior.
 - Não há aviso sobre "limites por estado": seria uma afirmação sobre regra. A justiça da comparação é mostrada com dados do próprio grupo.
@@ -219,7 +222,7 @@ Metas a medir, não resultados já obtidos:
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
 | 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Telas feitas.** Perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)), comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Sobre os dados" (30/11, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há canal para reportar erro ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)) nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
-| 7 | Automação diária e publicação | A fazer |
+| 7 | Automação diária e publicação | A fazer. Antes de publicar, o [teste completo](testes.md), preparado em 30/11 ([D056](decisoes.md#d056-teste-completo-antes-de-publicar)) |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |
 | 9 | Revisão final da documentação | A fazer (revisões parciais em 23 e 30/11/2026, a última antes da publicação) |
 

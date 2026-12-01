@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { chavesDoSite, mesmaPagina } from "@/lib/historico";
 import { comOrigem, lerOrigemPerfil, voltaPara, type Destino, type OrigemPerfil } from "@/lib/volta";
 
 /** A origem da página que está aberta, para o link entre "Sobre os dados" e "Verificações" levá-la junto. */
@@ -14,22 +15,44 @@ export function Voltar({ destinos }: { destinos: Destino[] }) {
   const [origem, setOrigem] = useState<OrigemPerfil | null>(null);
 
   useEffect(() => {
-    // Como na comparação (D050): a origem chega no endereço e passa para o histórico do navegador, para
-    // sobreviver a recarregar a página sem ir junto no endereço que a pessoa copia.
+    // A origem chega no endereço e passa para o histórico do navegador, para sobreviver a recarregar a
+    // página sem ir junto no endereço que a pessoa copia.
     const doEndereco = lerOrigemPerfil(window.location.search);
     const guardada = (window.history.state as { volta?: OrigemPerfil } | null)?.volta;
     const atual = doEndereco ?? guardada ?? null;
-    if (doEndereco) {
-      window.history.replaceState({ volta: doEndereco }, "", window.location.pathname + window.location.hash);
-    }
     origemAtual = atual;
     setOrigem(atual);
+    if (!doEndereco) return;
+    // Logo depois, e não já: na primeira página o Next.js ainda não está acompanhando o histórico, e
+    // tirar as chaves dele faria o "voltar" recarregar a página inteira. As duas cópias do botão passam
+    // por aqui; a segunda não muda nada.
+    const depois = setTimeout(() => {
+      window.history.replaceState(
+        { ...chavesDoSite(window.history.state), volta: doEndereco },
+        "",
+        window.location.pathname + window.location.hash,
+      );
+    }, 0);
+    return () => clearTimeout(depois);
   }, []);
 
   const volta = voltaPara(origem, destinos);
   return (
     <p className="volta">
-      <Link href={volta.href} title={volta.descricao} aria-label={volta.descricao}>
+      <Link
+        href={volta.href}
+        title={volta.descricao}
+        aria-label={volta.descricao}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          // Se a página de antes é o próprio destino, volta no histórico: a pessoa reaparece no mesmo
+          // ponto, e a seta do perfil não a traz de volta para cá (D055).
+          if (mesmaPagina(chavesDoSite(window.history.state).anterior, volta.href)) {
+            e.preventDefault();
+            window.history.back();
+          }
+        }}
+      >
         ← {volta.texto}
       </Link>
     </p>

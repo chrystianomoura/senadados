@@ -6,13 +6,14 @@ Uso, a partir da raiz:  python3 ferramentas/conferencia/links.py
 """
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 mds = [
     p
     for p in ROOT.rglob("*.md")
-    if not any(x in p.parts for x in ("node_modules", ".venv", ".git", ".next", "out"))
+    if not any(x in p.parts for x in ("node_modules", ".venv", ".git", ".next", "out", "saida"))
 ]
 
 
@@ -56,3 +57,4 @@ for p in mds:
 print("links relativos conferidos:", n, "| arquivos .md:", len(mds))
 print("ERROS:", len(erros))
 [print(" ", e) for e in sorted(set(erros))[:25]]
+sys.exit(1 if erros else 0)
