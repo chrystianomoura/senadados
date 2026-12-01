@@ -10,7 +10,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados | Publicação do site |
+| Coleta, limpeza e verificação dos dados | Teste completo e publicação do site |
 | Banco de dados na nuvem (Neon), com os dados de 30/11 | Atualização diária automática (hoje é feita à mão) |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
@@ -96,6 +96,8 @@ Depois vêm a limpeza e as verificações, nesta ordem e no mesmo dia: [pipeline
 ```bash
 uv run pytest
 ```
+
+O teste completo do projeto, feito antes de publicar, está em [docs/testes.md](docs/testes.md).
 
 **3. Site.** O site lê arquivos gerados a partir do banco na nuvem. Para rodá-lo é preciso ter o seu próprio banco no Neon e um arquivo `.env` com as conexões ([como configurar](pipeline/README.md#o-que-as-migrações-e-a-carga-fazem)). Com os arquivos gerados, siga [web/README.md](web/README.md).
 
@@ -188,7 +190,7 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 | **Fundação** (feito) | Medir os dados, definir escopo e protótipo |
 | **Pipeline e prova real** (feito) | Coleta, limpeza e verificações automáticas |
 | **Banco na nuvem** (feito) | Dados provados no Neon, com permissões mínimas |
-| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês, "Verificações" e "Sobre os dados". Falta: publicação, atualização diária e API |
+| **Versão 1** (em andamento) | Feito: perfil, comparação, destaque do maior mês, "Verificações" e "Sobre os dados". Falta: teste completo, publicação, atualização diária e API |
 | **Versão 2** | Atuação parlamentar e, se fizer sentido, o modelo de anomalias |
 | **Versão 3** (talvez) | Outras fontes públicas, como o TSE |
 

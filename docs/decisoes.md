@@ -68,6 +68,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D053 | Sem canal para reportar erro nem registro de correções | Aceita (30/11/2026) |
 | D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050) |
+| D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
 
 ---
 
@@ -778,4 +779,14 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Altera:** a D050, que tinha descartado um "Voltar" que imitasse o do navegador porque ele poderia jogar a pessoa para fora do site. A anotação das posições resolve esse risco.
 - **Consequência:** trocar de ano no perfil conta como uma página, então a seta primeiro volta ao outro ano.
 - **Descartado:** a seta levar sempre à página inicial (perderia a comparação); a seta sobre a foto (some quando a pessoa rola); um botão acima da foto (empurra o cartão para baixo).
+- **Status:** aceita.
+
+## D056: Teste completo antes de publicar
+
+- **Contexto:** o mantenedor pediu um teste muito robusto antes da publicação. Havia testes do código e conferências soltas em [ferramentas/](../ferramentas/README.md), mas nada abria todas as páginas nem usava o site como uma pessoa, e os defeitos de tela vinham sendo achados à mão.
+- **Decisão (30/11/2026):** um roteiro escrito ([testes.md](testes.md)), com uma parte automática que roda por um comando só e uma lista do que só uma pessoa confere. Entram quatro verificações novas: privacidade (site gerado e histórico do git), todas as páginas em sete larguras, os fluxos com cliques de verdade e as notas do Lighthouse. As conferências antigas passam a **falhar de verdade** (código de saída) quando acham erro.
+- **Como:** a varredura conversa com o Chrome já instalado pelo protocolo de depuração dele, em um script nosso, como o das imagens de prova. O **Lighthouse** roda pelo `npx` e **não entra no projeto** como dependência. Os mesmos scripts testam o site publicado (variável `BASE`).
+- **Por quê:** sem custo e sem dependência nova ([AGENTS.md](../AGENTS.md), seção 7); comparar cada número da tela com o arquivo de dados cobre todos os senadores, e não uma amostra.
+- **Descartado:** Playwright ou Cypress (dependência e navegadores baixados, para um site que é feito de arquivos prontos); testar só uma amostra de páginas.
+- **Limite:** a parte automática usa só o Chrome. Safari, Firefox, celular de verdade e leitor de tela ficam na parte manual.
 - **Status:** aceita.

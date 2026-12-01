@@ -222,7 +222,7 @@ Metas a medir, não resultados já obtidos:
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
 | 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Telas feitas.** Perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)), comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Sobre os dados" (30/11, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há canal para reportar erro ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)) nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
-| 7 | Automação diária e publicação | A fazer. |
+| 7 | Automação diária e publicação | A fazer. Antes de publicar, o [teste completo](testes.md), preparado em 30/11 ([D056](decisoes.md#d056-teste-completo-antes-de-publicar)) |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |
 | 9 | Revisão final da documentação | A fazer (revisões parciais em 23 e 30/11/2026, a última antes da publicação) |
 

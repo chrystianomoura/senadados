@@ -7,6 +7,7 @@ Uso, a partir da raiz:  uv run --project pipeline --env-file .env python ferrame
 """
 
 import os
+import sys
 
 import psycopg
 
@@ -25,13 +26,19 @@ def tent(url, sql):
 
 
 L, C = os.environ["DATABASE_URL_LEITURA"], os.environ["DATABASE_URL_CARGA"]
-for papel, url, sql in [
-    ("sd_leitura", L, "SELECT count(*), count(foto_url) FROM publico.perfil"),
-    ("sd_leitura", L, "SELECT count(*) FROM interno.verificacao_perfil"),
-    ("sd_leitura", L, "INSERT INTO publico.perfil (cod_senador) VALUES (1)"),
-    ("sd_leitura", L, "DELETE FROM publico.perfil"),
-    ("sd_carga", C, "SELECT count(*) FROM interno.verificacao_perfil"),
-    ("sd_carga", C, "UPDATE publico.perfil SET foto_url = NULL"),
-    ("sd_carga", C, "CREATE TABLE publico.x (a int)"),
+erros = 0
+for papel, url, deve, sql in [
+    ("sd_leitura", L, True, "SELECT count(*), count(foto_url) FROM publico.perfil"),
+    ("sd_leitura", L, False, "SELECT count(*) FROM interno.verificacao_perfil"),
+    ("sd_leitura", L, False, "INSERT INTO publico.perfil (cod_senador) VALUES (1)"),
+    ("sd_leitura", L, False, "DELETE FROM publico.perfil"),
+    ("sd_carga", C, True, "SELECT count(*) FROM interno.verificacao_perfil"),
+    ("sd_carga", C, False, "UPDATE publico.perfil SET foto_url = NULL"),
+    ("sd_carga", C, False, "CREATE TABLE publico.x (a int)"),
 ]:
-    print(f"{papel:11} {sql[:58]:58} -> {tent(url, sql)}")
+    r = tent(url, sql)
+    certo = r.startswith("permitido") if deve else r == "NEGADO"
+    erros += not certo
+    print(f"{papel:11} {sql[:58]:58} -> {r}{'' if certo else '  <- ERRADO'}")
+print("ERROS:", erros)
+sys.exit(1 if erros else 0)

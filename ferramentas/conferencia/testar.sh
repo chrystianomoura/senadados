@@ -1,0 +1,52 @@
+#!/bin/sh
+# Roda o teste inteiro antes de publicar (docs/testes.md) e diz o que passou e o que falhou. Uma etapa que
+# falha não interrompe as seguintes. A saída de cada uma fica em ferramentas/saida/teste/.
+#
+# Uso, a partir da raiz do repositório:  sh ferramentas/conferencia/testar.sh
+# A etapa "dados" precisa do .env (o próprio `uv` o carrega) e de data/; sem eles, ela é pulada e avisada.
+cd "$(dirname "$0")/../.." || exit 1
+S=ferramentas/saida/teste
+mkdir -p "$S"
+falhas=""
+
+etapa() {
+  nome=$1
+  shift
+  printf '%-22s' "$nome"
+  if "$@" >"$S/$nome.log" 2>&1; then
+    echo ok
+  else
+    echo FALHOU
+    falhas="$falhas $nome"
+  fi
+}
+
+etapa lint-pipeline sh -c 'cd pipeline && uv run ruff check .'
+etapa lint-ferramentas uv run --project pipeline ruff check ferramentas
+etapa testes-pipeline sh -c 'cd pipeline && uv run pytest -q'
+etapa tipos-site sh -c 'cd web && npm run typecheck'
+etapa testes-site sh -c 'cd web && npm test'
+etapa dependencias-site sh -c 'cd web && npm audit --audit-level=moderate'
+etapa gerar-site sh -c 'cd web && rm -rf out && npm run build'
+etapa links-dos-docs python3 ferramentas/conferencia/links.py
+etapa privacidade python3 ferramentas/conferencia/privacidade.py
+etapa html python3 ferramentas/conferencia/site.py
+if [ -f .env ] && [ -f data/limpo/senadados.sqlite ]; then
+  etapa dados uv run --project pipeline --env-file .env python ferramentas/conferencia/dados.py
+  etapa permissoes-do-banco uv run --project pipeline --env-file .env python ferramentas/conferencia/permissoes.py
+else
+  echo "dados                 PULADA (falta .env ou data/)"
+  falhas="$falhas dados(pulada)"
+fi
+etapa paginas node ferramentas/conferencia/paginas.mjs
+etapa fluxos node ferramentas/conferencia/fluxos.mjs
+etapa lighthouse node ferramentas/conferencia/lighthouse.mjs
+
+echo
+if [ -z "$falhas" ]; then
+  echo "TUDO PASSOU. Relatórios em $S/"
+else
+  echo "FALHOU:$falhas"
+  echo "Veja $S/<etapa>.log"
+  exit 1
+fi

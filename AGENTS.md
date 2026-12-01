@@ -17,7 +17,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 | Banco no Neon | No ar desde 19/11/2026, com os dados provados de 30/11 ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | Exportador dos dados do site | Pronto, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
 | Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)), "Verificações" e "Sobre os dados". Não há ranking ([D051](docs/decisoes.md#d051-sem-ranking-entre-os-senadores)) |
-| Falta | Publicação (próximo passo), atualização diária automática e API. Não há ranking (D051) nem canal para reportar erro (D053) |
+| Falta | Teste completo ([docs/testes.md](docs/testes.md), preparado, próximo passo), publicação, atualização diária automática e API. Não há ranking (D051) nem canal para reportar erro (D053) |
 
 O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
 
@@ -158,7 +158,7 @@ senadados/
 ├── pipeline/        # coleta, limpeza, verificações, migrações e carga do banco (Python, uv)
 ├── api/             # (a criar) FastAPI
 ├── web/             # site (Next.js, TypeScript): início, perfil, comparação, verificações e sobre os dados
-├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados e pesquisas
+├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados, testar o site e pesquisas
 └── .github/         # (a criar) automações
 ```
 

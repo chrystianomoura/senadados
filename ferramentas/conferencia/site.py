@@ -10,6 +10,7 @@ Termina com a contagem de ERROS; zero é o esperado.
 import collections
 import json
 import re
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -119,3 +120,4 @@ for f in OUT.glob("senador/*/20*/index.html"):
 print("botões de volta:", volta, "de", ano_pages)
 print("ERROS:", len(erros))
 [print(" ", e) for e in erros[:15]]
+sys.exit(1 if erros else 0)

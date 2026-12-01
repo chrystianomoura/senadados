@@ -1,0 +1,106 @@
+# Teste antes de publicar
+
+Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar).
+
+**Situação em 30/11/2026:** o roteiro e os scripts estão prontos e foram ensaiados: as varreduras no navegador numa amostra de senadores, e as conferências de dados, permissões, links, privacidade e HTML por inteiro, sem erros. **O teste completo ainda não foi feito.**
+
+## 1. Antes de começar
+
+- Estar na `main`, sem mudanças pendentes (`git status`).
+- Ter os dados do dia em `web/dados/`, as cópias das fotos em `web/public/fotos/`, o banco local em `data/` e o `.env` (veja o [pipeline](../pipeline/README.md)).
+- Ter o Node 22 ou mais novo, o Chrome e o `uv`. O Lighthouse roda pelo `npx` e precisa já estar baixado.
+
+## 2. Parte automática
+
+Um comando roda tudo, leva vários minutos e termina dizendo o que passou e o que falhou:
+
+```bash
+sh ferramentas/conferencia/testar.sh
+```
+
+| Etapa | O que verifica |
+|---|---|
+| `lint-pipeline`, `lint-ferramentas` | Estilo e erros comuns no código Python |
+| `testes-pipeline`, `testes-site` | Os testes de Python e de TypeScript |
+| `tipos-site`, `gerar-site` | Os tipos do TypeScript e a geração do site do zero |
+| `dependencias-site` | Falhas conhecidas nas dependências do site (`npm audit`) |
+| `links-dos-docs` | Links e âncoras de todos os documentos |
+| `privacidade` | CPF, e-mail de fora do Senado, caminho deste computador, senha ou chave no site gerado e em todo o histórico do git; limites do Cloudflare Pages |
+| `html` | Texto estragado, palavras de culpa, links e imagens quebrados, botões de ano |
+| `dados` | Despesas brutas do Senado, banco local, banco da nuvem e arquivos do site com os mesmos números |
+| `permissoes-do-banco` | O que cada papel do banco consegue e não consegue fazer |
+| `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada número do perfil contra o arquivo de dados** |
+| `fluxos` | O uso com cliques de verdade, no celular e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis, comparação de todos os senadores nos dois anos (com os números conferidos), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
+| `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca |
+
+Os relatórios ficam em `ferramentas/saida/teste/` (fora do git). Cada script também roda sozinho; o começo de cada arquivo diz como, e como testar só uma parte.
+
+**Para passar:** todas as etapas com `ok`. Os **avisos** dos relatórios não reprovam, mas cada um é lido e vira correção ou fica aceito, com o motivo.
+
+## 3. Parte manual
+
+O que os scripts não enxergam. Antes, gere o site e sirva a cópia final:
+
+```bash
+node ferramentas/conferencia/servir_com_csp.mjs
+```
+
+O endereço é `http://localhost:4173`. Para abrir num **celular de verdade** na mesma rede Wi-Fi, o servidor precisa aceitar a rede local, e só enquanto durar o teste (qualquer aparelho da rede alcança o site):
+
+```bash
+HOST=0.0.0.0 node ferramentas/conferencia/servir_com_csp.mjs
+```
+
+No celular, abra `http://IP-DO-COMPUTADOR:4173` (o IP está nos Ajustes de rede). Nesse acesso, sem `https`, o botão "Copiar o link" avisa que não foi possível copiar: confira-o no site publicado.
+
+| # | Conferir | Onde |
+|---|---|---|
+| M1 | Início, um perfil, comparação, "Verificações" e "Sobre os dados": layout, toque e rolagem | iPhone (Safari) |
+| M2 | O mesmo | Android (Chrome), se houver um |
+| M3 | O mesmo | Safari e Firefox no computador |
+| M4 | Seta de voltar, troca de ano e gesto de voltar do aparelho, sem perder o lugar | Celular |
+| M5 | Celular deitado | Celular |
+| M6 | Texto ampliado a 200% e letra grande do sistema | Computador e celular |
+| M7 | Leitor de tela: buscar um senador, abrir uma guia, comparar | VoiceOver |
+| M8 | Aparelho em modo escuro: tudo continua legível | Celular |
+| M9 | Rede lenta: nada fica ilegível enquanto carrega | Celular, com dados móveis, no site publicado |
+| M10 | **Cinco senadores sorteados:** salário, verba dos dois anos, equipe, moradia e contato iguais aos do portal do Senado **no mesmo dia dos dados** | Portal do Senado |
+| M11 | Leitura de todos os textos: português, clareza e neutralidade | Todas as telas |
+| M12 | Os três casos de divergência e os prints correspondem ao que o texto diz | "Verificações" |
+| M13 | Alguém que não conhece o projeto acha um senador e explica o que entendeu | Qualquer aparelho |
+
+## 4. Depois de publicar
+
+Os mesmos scripts testam o site no ar (os dados em `web/dados/` precisam ser os da publicação):
+
+```bash
+BASE=https://ENDERECO-PUBLICADO node ferramentas/conferencia/paginas.mjs
+```
+
+```bash
+BASE=https://ENDERECO-PUBLICADO node ferramentas/conferencia/fluxos.mjs
+```
+
+```bash
+BASE=https://ENDERECO-PUBLICADO node ferramentas/conferencia/lighthouse.mjs
+```
+
+E ainda: os cabeçalhos de segurança chegam (`curl -I`), um endereço inexistente responde 404 e o link compartilhado abre num aparelho de fora da sua rede.
+
+## 5. O que o teste não cobre
+
+- **Safari e Firefox só à mão.** Automatizá-los exigiria uma dependência nova (por exemplo, o Playwright), ainda não adotada.
+- **Carga com muitos acessos:** o site é feito de arquivos prontos, servidos pelo Cloudflare.
+- **Se o Senado está certo.** O teste confere que o site mostra o que o Senado publica, e não é auditoria.
+
+## 6. Achados do ensaio (30/11/2026)
+
+O ensaio dos scripts numa amostra já mostrou pontos a resolver durante o teste:
+
+| Achado | Onde apareceu |
+|---|---|
+| O site **não tem o ícone da aba** (o desenho existe em `design/assets/`): o navegador recebe erro 404 em `/favicon.ico` | `paginas`, `fluxos`, `lighthouse` |
+| Na comparação, os títulos pulam um nível (acessibilidade) | `lighthouse` |
+| No celular, há um item que se abre com menos de 24 pontos de altura para o toque | `paginas` |
+| Possíveis textos cortados na comparação e na abertura, em 320 pontos (conferir à vista) | `paginas` |
+| Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` |
