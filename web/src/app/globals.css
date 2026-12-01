@@ -106,11 +106,11 @@ details.q[open] > summary .chev { transform: rotate(90deg); }
 .row.use { background: linear-gradient(90deg, var(--limesoft), transparent 70%); margin: 0 -22px; padding: 13px 22px; }
 .row.use dt { color: var(--ink); }
 mark { background: var(--limesoft); color: inherit; padding: 0 0.14em; border-radius: 3px; box-shadow: inset 0 -0.55em 0 #c8f53a66; }
-.law { margin-top: 12px; }
-.law > summary { cursor: pointer; font-weight: 800; font-size: 0.9rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.law { margin-top: 6px; }
+.law > summary { padding: 6px 0; cursor: pointer; font-weight: 800; font-size: 0.9rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
 .law > summary::-webkit-details-marker { display: none; }
 .law > summary::before { content: ""; display: inline-block; width: 1.2em; height: 1.2em; margin-right: 0.45em; vertical-align: -0.24em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat; }
-.law .box { border-left: 4px solid var(--ink); background: #f6f1e7; border-radius: 0 10px 10px 0; padding: 10px 14px; margin-top: 8px; font-size: 0.9rem; }
+.law .box { border-left: 4px solid var(--ink); background: #f6f1e7; border-radius: 0 10px 10px 0; padding: 10px 14px; margin-top: 2px; font-size: 0.9rem; }
 .law .box p { margin: 0 0 9px; }
 .law .box p b { display: inline-block; margin-bottom: 1px; }
 .law .box .meta { color: var(--muted); font-size: 0.84rem; margin: 0; }
@@ -162,7 +162,7 @@ mark { background: var(--limesoft); color: inherit; padding: 0 0.14em; border-ra
 .q .note { background: var(--card); border: 1.5px solid var(--ink); padding: 12px 14px; }
 .note.alert .ic { width: 22px; height: 22px; flex: none; margin-top: 1px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .more { margin-top: 18px; border: 1.5px solid var(--ink); border-radius: 16px; padding: 14px 18px; background: var(--card); }
-.more h3 { font: 800 1.05rem var(--serif); margin: 0 0 6px; }
+.more h2, .more h3 { font: 800 1.05rem var(--serif); margin: 0 0 6px; }
 .more p { margin: 0 0 6px; font-size: 0.93rem; }
 .more a { color: var(--ink); font-weight: 700; }
 
@@ -265,10 +265,11 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 @media (hover: hover) { .ab-dica .toque { display: none; } .ab-dica .clique { display: inline; } }
 
 @media (max-width: 900px) {
-  .ab-grid2 { grid-template-columns: 1fr; }
+  /* sem o minmax, um item comprido alarga a coluna e a abertura sai cortada nas telas estreitas */
+  .ab-grid2 { grid-template-columns: minmax(0, 1fr); }
   .ab-b > div:first-child { text-align: center; }
   .ab-lead { margin-left: auto; margin-right: auto; }
-  .ab-itens { justify-content: center; }
+  .ab-itens { grid-template-columns: minmax(0, max-content); justify-content: center; }
   .ab-sub { text-align: center; margin: 0 auto; padding: 9px 14px; font-size: 0.88rem; }
 }
 @media (max-width: 560px) {
@@ -395,8 +396,8 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 @media (hover: hover) { .cmp-acao:hover { background: var(--limesoft); } }
 
 .cmp-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
-.cmp-card h3 { font: 700 1.2rem / 1.2 var(--serif); margin: 0 0 14px; }
-.cmp-par { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.cmp-card h2 { font: 700 1.2rem / 1.2 var(--serif); margin: 0 0 14px; }
+.cmp-par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
 /* Nome, número e detalhe dividem as mesmas linhas nos dois lados (subgrid): um nome que quebra em duas linhas
    empurra os dois números juntos, e eles ficam sempre um ao lado do outro. */
 .cmp-lado { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
@@ -407,7 +408,7 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-lado .s span { display: block; }
 
 .cmp-barras { margin-top: 14px; }
-.cmp-b { display: grid; grid-template-columns: minmax(64px, 120px) 1fr; gap: 10px; align-items: center; margin: 5px 0; font-size: 0.85rem; }
+.cmp-b { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: center; margin: 5px 0; font-size: 0.85rem; }
 .cmp-b .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
 .cmp-b .t, .cmp-b2 .t { height: 20px; background: var(--track); }
 .cmp-b .t i, .cmp-b2 .t i { display: block; height: 100%; border: 1.5px solid var(--ink); }
@@ -449,22 +450,33 @@ dd, .v, .hb .n { overflow-wrap: break-word; }
 .cmp-chips { margin-top: 14px; }
 .cmp-chips .chip { font-size: 0.8rem; padding: 2px 10px; }
 
+@media (max-width: 900px) {
+  /* no celular e no tablet o nome quebra em linhas, em vez de ser cortado */
+  .cmp-pt b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+}
+
 @media (max-width: 560px) {
   .comp { padding: 16px 16px 40px; }  .cmp-bar { margin: 0 -16px; padding: 8px 16px; gap: 6px; }
   .cmp-pk { padding: 5px 7px 5px 5px; gap: 6px; border-radius: 14px; }
   .cmp-av { width: 30px; border-radius: 8px; }
-  /* no celular o nome quebra em até duas linhas, em vez de ser cortado */
-  .cmp-pt b { font-size: 0.85rem; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .cmp-pt b { font-size: 0.85rem; }
+  /* a bolinha da cor vai para o canto da foto, e o nome ganha o lugar dela */
+  .cmp-pk { position: relative; }
   .cmp-pt small { display: none; }
-  .cmp-pk .cmp-dot { width: 14px; height: 14px; }
+  .cmp-pk .cmp-dot { position: absolute; left: 26px; top: calc(50% + 9px); width: 13px; height: 13px; margin: 0; box-shadow: 0 0 0 1.5px var(--card); }
   .cmp-pk .ic { display: none; }
   .cmp-troca { width: 34px; height: 34px; }
   .cmp-data { flex-wrap: nowrap; gap: 7px; font-size: 0.8rem; padding: 4px 11px 4px 4px; white-space: nowrap; }
   .cmp-anos button { font-size: 0.82rem; padding: 3px 10px; }
   .cmp-card { padding: 16px 14px; }
   .cmp-par { column-gap: 12px; }
-  .cmp-b { grid-template-columns: 76px 1fr; }
+  /* o nome em cima da barra, para caber inteiro */
+  .cmp-b { grid-template-columns: 1fr; gap: 2px; margin: 8px 0; }
+  .cmp-b .nm { white-space: normal; }
+  .cmp-lado .v { font-size: clamp(1.05rem, 5.4vw, 1.3rem); }
   .cmp-b2 { grid-template-columns: 1fr 146px; }
   /* no celular um texto longo ("menos de 1% · R$ 750,00") passa para duas linhas */
   .cmp-b2 .v { font-size: 0.74rem; white-space: normal; text-wrap: balance; }
 }
+@media (max-width: 380px) { .cmp-pt b { font-size: 0.8rem; } }
+@media (max-width: 340px) { .cmp-pt b { font-size: 0.72rem; } }

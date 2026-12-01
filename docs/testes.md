@@ -95,12 +95,13 @@ E ainda: os cabeçalhos de segurança chegam (`curl -I`), um endereço inexisten
 
 ## 6. Achados do ensaio (30/11/2026)
 
-O ensaio dos scripts numa amostra já mostrou pontos a resolver durante o teste:
+O ensaio dos scripts numa amostra, e a medição que o seguiu, mostraram estes pontos:
 
-| Achado | Onde apareceu |
-|---|---|
-| O site não tinha o ícone da aba (erro 404 em `/favicon.ico`). **Resolvido em 30/11/2026** ([D029](decisoes.md#d029-identidade-visual)) | `paginas`, `fluxos`, `lighthouse` |
-| Na comparação, os títulos pulam um nível (acessibilidade) | `lighthouse` |
-| No celular, há um item que se abre com menos de 24 pontos de altura para o toque | `paginas` |
-| Possíveis textos cortados na comparação e na abertura, em 320 pontos (conferir à vista) | `paginas` |
-| Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` |
+| Achado | Onde apareceu | Situação |
+|---|---|---|
+| O site não tinha o ícone da aba (erro 404 em `/favicon.ico`) | `paginas`, `fluxos`, `lighthouse` | Resolvido ([D029](decisoes.md#d029-identidade-visual)) |
+| Na comparação, os títulos pulavam um nível | `lighthouse` | Resolvido ([D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
+| "De onde vem este número" com menos de 24 pontos de altura para o toque | `paginas` | Resolvido ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)) |
+| Em telas estreitas, números sobrepostos e nomes cortados na comparação, e a abertura cortada | `paginas` (os números sobrepostos só apareceram olhando a tela) | Resolvido; o `fluxos` passou a acusar número sobreposto, em 320 pontos também |
+| Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` | Comparar depois da publicação |
+| Em "Verificações", no computador, a tabela pode se mover enquanto a página carrega (as imagens de prova não têm o tamanho declarado e as fontes chegam depois); a nota varia entre as rodadas | `lighthouse` | A resolver |
