@@ -265,20 +265,57 @@ def test_fetch_folha_volta_ao_mes_anterior_se_o_atual_esta_vazio():
     client = make_client(
         {
             "/api/v1/servidores/remuneracoes/2026/11": [],
-            "/api/v1/servidores/remuneracoes/2026/10": [{"x": 1}],
+            "/api/v1/servidores/remuneracoes/2026/10": [payroll_row()],
         }
     )
-    assert s.fetch_folha(client, TODAY) == (2026, 10, [{"x": 1}])
+    assert s.fetch_folha(client, TODAY) == (2026, 10, [payroll_row()])
 
 
 def test_fetch_folha_atravessa_a_virada_do_ano():
     client = make_client(
         {
             "/api/v1/servidores/remuneracoes/2026/1": [],
-            "/api/v1/servidores/remuneracoes/2025/12": [{"x": 1}],
+            "/api/v1/servidores/remuneracoes/2025/12": [payroll_row()],
         }
     )
     assert s.fetch_folha(client, date(2026, 1, 15))[:2] == (2025, 12)
+
+
+def test_fetch_folha_pula_o_mes_que_so_tem_folha_suplementar():
+    """Em 01/12/2026 a API já trazia a folha do 13º (suplementar) de dezembro, sem a normal."""
+    client = make_client(
+        {
+            "/api/v1/servidores/remuneracoes/2026/12": [payroll_row(kind="Suplementar")] * 3,
+            "/api/v1/servidores/remuneracoes/2026/11": [
+                payroll_row(),
+                payroll_row(kind="Suplementar"),
+            ],
+        }
+    )
+    assert s.fetch_folha(client, date(2026, 12, 1))[:2] == (2026, 11)
+
+
+def test_fetch_folha_aceita_o_mes_com_a_normal_mesmo_com_suplementar_junto():
+    client = make_client(
+        {
+            "/api/v1/servidores/remuneracoes/2026/11": [
+                payroll_row(kind="Suplementar"),
+                payroll_row(),
+            ]
+        }
+    )
+    assert s.fetch_folha(client, TODAY)[:2] == (2026, 11)
+
+
+def test_fetch_folha_recusa_quando_nenhum_mes_tem_folha_normal():
+    only_extra = make_client(
+        {
+            f"/api/v1/servidores/remuneracoes/2026/{m}": [payroll_row(kind="Suplementar")]
+            for m in (11, 10, 9, 8)
+        }
+    )
+    with pytest.raises(ColetaError, match="sem folha normal"):
+        s.fetch_folha(only_extra, TODAY)
 
 
 def test_fetch_folha_recusa_vazia_ou_em_formato_inesperado():
