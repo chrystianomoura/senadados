@@ -69,6 +69,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050) |
 | D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
+| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; só o desenho, nenhum teste construído ainda) |
 
 ---
 
@@ -793,4 +794,24 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** sem custo e sem dependência nova ([AGENTS.md](../AGENTS.md), seção 7); comparar cada número da tela com o arquivo de dados cobre todos os senadores, e não uma amostra.
 - **Descartado:** Playwright ou Cypress (dependência e navegadores baixados, para um site que é feito de arquivos prontos); testar só uma amostra de páginas.
 - **Limite:** a parte automática usa só o Chrome. Safari, Firefox, celular de verdade e leitor de tela ficam na parte manual.
+- **Status:** aceita.
+
+## D057: Prova dos dados, promessas escritas primeiro e um teste para cada uma
+
+- **Contexto:** a essência do projeto é comprovar dados, e o [teste completo](testes.md) (D056) cobre sobretudo a qualidade do site. A conferência dos dados é em boa parte circular: o pipeline gera o dado e o teste o compara com ele mesmo em outro formato, o que prova que nada se perdeu no caminho, mas não que o site mostra o que o Senado publica. Essa segunda prova hoje está só no M10, feito à mão em cinco senadores. O mantenedor pediu um teste em que cada dado exibido esteja coberto e que sirva de base para uma seção do README sobre por que confiar nos dados.
+- **Decisão (proposta em 01/12/2026):** escrever **primeiro** as promessas que o README poderá fazer ([prova.md](prova.md)), cada uma com um número e um teste que a sustente; o que não puder ser provado sai do texto. Construir, nesta ordem:
+  1. um **manifesto** de cada dado exibido, com um teste que reprova se um dado exibido (ou um campo novo do contrato) ficar sem conferência;
+  2. a **conferência no sentido inverso**: cada número, e-mail, telefone, nome e data do texto de cada página precisa ser rastreável a um campo dos arquivos de dados;
+  3. **teste de mutação** (estragar os dados de propósito e exigir que o teste acuse) e **repetibilidade** (mesmos dados brutos, mesmos arquivos, byte a byte, com hash dos brutos);
+  4. um **verificador independente que lê o portal do Senado**, para os 81 senadores, no mesmo dia da carga. Ele não usa código do `pipeline/` e não recalcula regra nenhuma: compara o texto que o portal exibe com o que o site exibe.
+- **Por quê:** o que convence é a prova independente e completa, e não uma amostra. Escrever a promessa antes evita construir teste que não serve a nada e evita prometer no README o que o teste não cobre ([princípio 3](../AGENTS.md)). O verificador "burro" reduz o risco de o verificador e o pipeline errarem juntos.
+- **Descartado:** prometer "perfeito" ou "cada vírgula" (cobertura total do que é exibido é verificável; ausência de erro não é); verificar só pelas APIs (menos frágil, mas deixa campos sem segunda opinião); pôr no README, desde já, o texto que ainda não tem teste.
+- **Limites:** o portal e as APIs vêm do mesmo sistema do Senado ([D027](#d027-como-conferir-os-dados)), então a prova é de **fidelidade ao que o Senado publica**, não de que o Senado esteja certo. O salário provavelmente fica sem segunda opinião do portal, porque a consulta de remuneração exige reCAPTCHA e o projeto não o contorna. **Lido em 01/12/2026:** os `robots.txt` de `www25` (`Crawl-delay: 10`) e `www12`; o de `www6g`, host das páginas de transparência, devolve uma verificação de segurança e **não foi lido** (não será contornada). **Não verificado:** quais campos de cada página do portal existem para ler. O verificador do portal faz 1 pedido por vez, com pausa de 10 segundos, e **para e avisa** se aparecer um desafio. **Medido:** os testes de hoje deixam sem conferência os fornecedores (CNPJ, nome, valores), as categorias, os meses, o contato, o conteúdo da foto e o salário líquido entre banco e JSON ([prova.md](prova.md#o-que-os-testes-conferem-hoje-medido-em-01122026)).
+- **Custo:** zero e sem dependência nova (Python e Node, que o projeto já usa).
+- **Decisões do mantenedor (01/12/2026):**
+  1. A D057 está aceita.
+  2. **Fornecedores:** a lacuna é fechada **antes de publicar**, recalculando CNPJ, nome, quantidade e total a partir das despesas brutas.
+  3. **Salário:** o README diz que o valor tem uma fonte só e cinco provas internas, e a conferência por amostra feita por uma pessoa complementa. O pedido ao Senado fica opcional.
+  4. **O verificador do portal não bloqueia a publicação** ([prova.md](prova.md#ordem-de-construção)): o site pode ir ao ar com as camadas que não dependem do portal, dizendo no README o que ainda falta.
+  5. **Texto do README:** "o site mostra o que o Senado publica", e não "os dados estão corretos".
 - **Status:** aceita.
