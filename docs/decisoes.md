@@ -69,7 +69,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050) |
 | D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
-| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; só o desenho, nenhum teste construído ainda) |
+| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; verba, fornecedores, cadastro, foto e tela conferidos de forma independente; faltam o portal, o salário líquido e a repetibilidade) |
 
 ---
 
@@ -798,7 +798,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 ## D057: Prova dos dados, promessas escritas primeiro e um teste para cada uma
 
 - **Contexto:** a essência do projeto é comprovar dados, e o [teste completo](testes.md) (D056) cobre sobretudo a qualidade do site. A conferência dos dados é em boa parte circular: o pipeline gera o dado e o teste o compara com ele mesmo em outro formato, o que prova que nada se perdeu no caminho, mas não que o site mostra o que o Senado publica. Essa segunda prova hoje está só no M10, feito à mão em cinco senadores. O mantenedor pediu um teste em que cada dado exibido esteja coberto e que sirva de base para uma seção do README sobre por que confiar nos dados.
-- **Decisão (proposta em 01/12/2026):** escrever **primeiro** as promessas que o README poderá fazer ([prova.md](prova.md)), cada uma com um número e um teste que a sustente; o que não puder ser provado sai do texto. Construir, nesta ordem:
+- **Decisão (01/12/2026):** escrever **primeiro** as promessas que o README poderá fazer ([prova.md](prova.md)), cada uma com um número e um teste que a sustente; o que não puder ser provado sai do texto. Construir, nesta ordem:
   1. um **manifesto** de cada dado exibido, com um teste que reprova se um dado exibido (ou um campo novo do contrato) ficar sem conferência;
   2. a **conferência no sentido inverso**: cada número, e-mail, telefone, nome e data do texto de cada página precisa ser rastreável a um campo dos arquivos de dados;
   3. **teste de mutação** (estragar os dados de propósito e exigir que o teste acuse) e **repetibilidade** (mesmos dados brutos, mesmos arquivos, byte a byte, com hash dos brutos);

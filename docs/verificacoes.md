@@ -194,3 +194,14 @@ Coleta, limpeza e verificações refeitas em 30/11/2026 e gravadas no banco na n
 - **CPF:** nenhum nos 7.138 nomes de empresa do banco na nuvem nem nas 38.219 linhas com nome do banco local ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
 - **De ponta a ponta:** `ferramentas/conferencia/dados.py` comparou a nuvem, o banco local, os arquivos do site e as despesas brutas (153 totais, 0 diferenças), e `site.py` não achou erros.
 - **Imagens das divergências:** refeitas no mesmo dia, às 17h41 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)). Os cinco casos continuam valendo.
+
+## Do dado bruto ao site (01/12/2026)
+
+As conferências acima comparam bases do Senado entre si. Esta compara **o que o site mostra com o que o Senado publicou**, sem usar o código do pipeline ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), [prova.md](prova.md)). Dados de 30/11/2026, 81 senadores, dois anos:
+
+- **Verba, fornecedores, identidade, mandato, foto e contato** (`ferramentas/conferencia/brutos.py`): **10.122 campos conferidos, 0 erros** (9.960 sem baixar as fotos). Inclui cada mês, cada categoria, as 10 maiores empresas de cada ano (CNPJ, nome, quantidade e total), os grupos sem nome, as datas do mandato, o endereço, os telefones e o e-mail.
+- **Fotos:** cada cópia do site, recortada na mesma proporção, difere no máximo 0,8 (de 255) da foto oficial do próprio senador, e a oficial mais parecida de outro senador difere 20,4. As 81 fotos oficiais foram baixadas uma por vez, só em memória.
+- **Tela** (`tela.mjs`, usado pelo `paginas.mjs`): o perfil dos 154 senador-ano mostra exatamente o que o arquivo de dados diz, sem tolerância nos valores abreviados.
+- **O teste sabe falhar:** 39 mutações dos dados e 28 da tela, mais 909 dados estragados de propósito, um em cada perfil, e todos foram acusados.
+- **Não coberto:** o salário líquido entre banco e JSON, a página inicial, a comparação, "Verificações" e "Sobre os dados" na tela, a leitura do HTML do portal (o `portal.json` já é a página lida pelo pipeline) e o salário contra o portal (reCAPTCHA, não contornado).
+

@@ -2,7 +2,7 @@
 
 Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar). A prova de que os **dados** foram conferidos, com as promessas e o manifesto de cada dado exibido, está em [prova.md](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), proposta).
 
-**Situação em 30/11/2026:** o roteiro e os scripts estão prontos e foram ensaiados: as varreduras no navegador numa amostra de senadores, e as conferências de dados, permissões, links, privacidade e HTML por inteiro, sem erros. **O teste completo ainda não foi feito.**
+**Situação em 01/12/2026:** o roteiro e os scripts estão prontos. **O teste completo ainda não foi feito por inteiro**, mas rodaram em 01/12: o `paginas.mjs` nas sete larguras (1.106 aberturas; 1 erro, o nome sem espaços que alargava o perfil a 320 pontos, corrigido em outro pull request), a comparação a 320 pontos do `fluxos.mjs` (2.769 verificações, 0 erros), o `brutos.py` (10.122 campos, 0 erros) e os testes de Python (433) e do site (79). **Não rodaram** o `testar.sh` inteiro (a etapa `dados` e a `permissoes-do-banco` precisam do `.env`), o `lighthouse` e a parte manual.
 
 ## 1. Antes de começar
 
