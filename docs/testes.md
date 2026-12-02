@@ -2,7 +2,7 @@
 
 Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar). A prova de que os **dados** foram conferidos, com as promessas e o manifesto de cada dado exibido, está em [prova.md](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), proposta).
 
-**Situação em 30/11/2026:** o roteiro e os scripts estão prontos e foram ensaiados: as varreduras no navegador numa amostra de senadores, e as conferências de dados, permissões, links, privacidade e HTML por inteiro, sem erros. **O teste completo ainda não foi feito.**
+**Situação em 01/12/2026:** o roteiro e os scripts estão prontos. **O teste completo ainda não foi feito por inteiro**, mas rodaram em 01/12: o `paginas.mjs` nas sete larguras (1.106 aberturas; 1 erro, o nome sem espaços que alargava o perfil a 320 pontos, corrigido em outro pull request), a comparação a 320 pontos do `fluxos.mjs` (2.769 verificações, 0 erros), o `brutos.py` (10.122 campos, 0 erros) e os testes de Python (433) e do site (79). **Não rodaram** o `testar.sh` inteiro (a etapa `dados` e a `permissoes-do-banco` precisam do `.env`), o `lighthouse` e a parte manual.
 
 ## 1. Antes de começar
 
@@ -27,9 +27,10 @@ sh ferramentas/conferencia/testar.sh
 | `links-dos-docs` | Links e âncoras de todos os documentos |
 | `privacidade` | CPF, e-mail de fora do Senado, caminho deste computador, senha ou chave no site gerado e em todo o histórico do git; limites do Cloudflare Pages |
 | `html` | Texto estragado, palavras de culpa, links e imagens quebrados, botões de ano |
+| `brutos` | **Sem usar o código do pipeline**, recalcula o que o site mostra a partir do que o Senado publicou, para os 81 senadores: a verba (total, cada mês, cada categoria), os fornecedores (10 maiores empresas, nome, quantidade, total, grupos sem nome), a identidade, o mandato, a foto (endereço, cópias, tamanho) e o contato (endereço, telefones, e-mail). Depois estraga os dados de propósito, de 34 jeitos, e exige que cada um seja acusado ([prova.md](prova.md)). Com `FOTOS=1`, uma etapa a mais, `fotos-oficiais`, baixa as 81 fotos oficiais (cerca de 22 MB) e confere que cada cópia do site é a foto do próprio senador |
 | `dados` | Despesas brutas do Senado, banco local, banco da nuvem e arquivos do site com os mesmos números |
 | `permissoes-do-banco` | O que cada papel do banco consegue e não consegue fazer |
-| `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada número do perfil contra o arquivo de dados** |
+| `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada valor do perfil contra o arquivo de dados, sem tolerância** (gráfico mês a mês, categorias, fornecedores, contato, moradia, mandato e datas, com `tela.mjs`), e estraga o dado de propósito em cada perfil para exigir que a tela acuse |
 | `fluxos` | O uso com cliques de verdade, em dois celulares (320 e 375 pontos) e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis, comparação de todos os senadores nos dois anos (com os números conferidos e sem um cair por cima do outro), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
 | `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca |
 
@@ -105,3 +106,4 @@ O ensaio dos scripts numa amostra, e a medição que o seguiu, mostraram estes p
 | Em telas estreitas, números sobrepostos e nomes cortados na comparação, e a abertura cortada | `paginas` (os números sobrepostos só apareceram olhando a tela) | Resolvido; o `fluxos` passou a acusar número sobreposto, em 320 pontos também |
 | Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` | Comparar depois da publicação |
 | Em "Verificações", no computador, a tabela pode se mover enquanto a página carrega (as imagens de prova não têm o tamanho declarado e as fontes chegam depois); a nota varia entre as rodadas | `lighthouse` | A resolver |
+| Em 320 pontos, o perfil da Leany Lemos ganha rolagem lateral (362 de 320 pontos) quando a guia "Quem vendeu ou prestou serviço?" abre: o nome da única empresa dela, `A.GOMESREZENDEDASILVALTDA`, tem 25 caracteres sem espaço e a quebra de palavra do CSS (`overflow-wrap: break-word`) não diminui a largura mínima da coluna | `paginas`, em varredura completa (01/12/2026); a amostra do ensaio não a pegou | **Resolvido** na branch `fix/web-nome-sem-espacos` (`overflow-wrap: anywhere`, em 01/12/2026). Depois da correção, 0 erros em 320, 375, 768, 1.280 e 1.920 pontos e na comparação a 320 pontos |

@@ -33,11 +33,13 @@ sh ferramentas/conferencia/testar.sh
 |---|---|
 | `conferencia/testar.sh` | Chama os testes do código e os scripts abaixo, um a um, e resume o que passou |
 | `conferencia/dados.py` | Banco da nuvem, banco local, JSON do site e despesas brutas do Senado: somas, verificações e cada bloco do perfil |
+| `conferencia/brutos.py` | Recalcula, **sem usar o código do pipeline**, o que o site mostra de cada senador a partir do que o Senado publicou: a verba (total, meses, categorias), os fornecedores (10 maiores empresas, nomes e grupos sem nome), a identidade, o mandato, a foto (endereço, arquivos das cópias, tamanho, nenhuma repetida) e o contato do gabinete. Com `--mutacoes`, estraga os dados de propósito de 34 jeitos e exige que cada um seja acusado. Só precisa de `data/raw/`, `web/dados/` e `web/public/fotos/` (sem `.env`, sem rede). Com `--fotos-oficiais` (rode por `uv run --project pipeline python -I`, que traz o Pillow), **baixa as 81 fotos oficiais, uma por vez e só em memória** (cerca de 22 MB, com pausa de meio segundo), e confere que cada cópia do site é a foto do próprio senador e não a de outro; guarda só o hash e o tamanho de cada uma em `ferramentas/saida/fotos_oficiais.json`. No `testar.sh` isso só roda com `FOTOS=1`, por causa do download |
 | `conferencia/permissoes.py` | O que cada papel do banco consegue e não consegue fazer (D042) |
 | `conferencia/links.py` | Links relativos e âncoras de todos os `.md` |
 | `conferencia/privacidade.py` | CPF, segredos, e-mails e caminhos no site gerado e no histórico do git; limites do Cloudflare Pages |
 | `conferencia/site.py` | O HTML de `web/out/`: texto quebrado, palavras de culpa, CPF, links e imagens quebrados, e os botões de trocar de ano |
-| `conferencia/paginas.mjs` | Todas as páginas em sete larguras, num Chrome sem janela, e os números de cada perfil contra os dados |
+| `conferencia/paginas.mjs` | Todas as páginas em sete larguras, num Chrome sem janela, e o perfil de cada senador contra os dados (com `tela.mjs`): todos os números, nomes, contato, gráfico, categorias, fornecedores e moradia, **sem tolerância**. Na primeira largura, estraga o dado de propósito em cada perfil e exige que a tela acuse (909 de 909 em 01/12/2026) |
+| `conferencia/tela.mjs` | O que o perfil mostra (lido dentro da página) e a comparação com o arquivo de dados pela regra de exibição, e as mutações da tela; usado pelo `paginas.mjs` |
 | `conferencia/fluxos.mjs` | O uso do site com cliques de verdade, em 320, 375 e 1.280 pontos: busca, filtros, troca de ano, comparação, seta de voltar, atalhos, teclado e erro 404 |
 | `conferencia/lighthouse.mjs` | Notas do Lighthouse nas cinco telas, no celular e no computador |
 | `conferencia/chrome.mjs` | Peças comuns das varreduras (não se roda sozinho) |

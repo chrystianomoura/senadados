@@ -10,7 +10,8 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados | Teste completo e publicação do site |
+| Coleta, limpeza e verificação dos dados | Teste completo (rodado em parte) e publicação do site |
+| Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
 | Banco de dados na nuvem (Neon), com os dados de 30/11 | Atualização diária automática (hoje é feita à mão) |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
@@ -23,6 +24,7 @@ O site **ainda não está publicado**. Os detalhes e os números do dia estão e
 | Saber o que o site mostra, tela por tela | [docs/escopo.md](docs/escopo.md) |
 | Saber o que já foi feito e o que vem depois | [docs/andamento.md](docs/andamento.md) |
 | Conferir os números | [docs/verificacoes.md](docs/verificacoes.md) |
+| Ver como se prova que o site mostra o que o Senado publica | [docs/prova.md](docs/prova.md) |
 | Ver onde os dados do Senado não batem, com prints | [docs/divergencias-nos-dados-do-senado.md](docs/divergencias-nos-dados-do-senado.md) |
 | Entender por que cada coisa foi decidida | [docs/decisoes.md](docs/decisoes.md) |
 | Rodar o projeto | [Como rodar](#como-rodar) |

@@ -31,6 +31,16 @@ etapa gerar-site sh -c 'cd web && rm -rf out && npm run build'
 etapa links-dos-docs python3 ferramentas/conferencia/links.py
 etapa privacidade python3 ferramentas/conferencia/privacidade.py
 etapa html python3 ferramentas/conferencia/site.py
+if [ -d data/raw/api ] && [ -d web/dados ]; then
+  etapa brutos python3 ferramentas/conferencia/brutos.py --mutacoes
+else
+  echo "brutos                PULADA (falta data/raw/api ou web/dados)"
+  falhas="$falhas brutos(pulada)"
+fi
+if [ "$FOTOS" = 1 ] && [ -d data/raw/api ] && [ -d web/dados ]; then
+  # opcional (FOTOS=1): baixa as 81 fotos oficiais (cerca de 22 MB, uma por vez, só em memória)
+  etapa fotos-oficiais uv run --project pipeline python -I ferramentas/conferencia/brutos.py --fotos-oficiais
+fi
 if [ -f .env ] && [ -f data/limpo/senadados.sqlite ]; then
   etapa dados uv run --project pipeline --env-file .env python ferramentas/conferencia/dados.py
   etapa permissoes-do-banco uv run --project pipeline --env-file .env python ferramentas/conferencia/permissoes.py
