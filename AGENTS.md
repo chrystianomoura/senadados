@@ -8,7 +8,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 
 **Escopo de pessoas:** só os **senadores em exercício**, pela lista oficial do Senado (D026). Quem sai do mandato sai do site.
 
-**Estado atual (30/11/2026).** Os números do dia ficam em [docs/andamento.md](docs/andamento.md#o-que-está-provado-hoje-30112026).
+**Estado atual (30/11/2026).** Os números do dia ficam em [docs/andamento.md](docs/andamento.md#o-que-está-provado-hoje-30112026). **Quem assume o trabalho começa por [Para quem assume](docs/andamento.md#para-quem-assume-passagem-de-01122026)**, que diz onde as coisas estão, o que falta e os cuidados.
 
 | Parte | Situação |
 |---|---|

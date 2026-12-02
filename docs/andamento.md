@@ -8,6 +8,51 @@ Resumo do que existe, do que foi provado e do que vem a seguir. É o documento p
 
 O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 30/11/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: o [teste completo](testes.md), preparado em 30/11 e executado só em parte em 01/12; depois, a publicação e a atualização diária ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Em paralelo, a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), aceita em 01/12/2026) já confere, de forma independente do pipeline e para os 81 senadores, a verba, os fornecedores, o cadastro, as fotos e a tela; faltam a leitura do portal, o salário líquido e a repetibilidade.
 
+## Para quem assume (passagem de 01/12/2026)
+
+Leia isto primeiro, depois o [AGENTS.md](../AGENTS.md) e o [prova.md](prova.md). Tudo o que foi feito em 01/12 está na `main` (pull requests #18 a #21).
+
+**Onde as coisas estão**
+
+- A decisão do dia é a [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma). O contrato do que o README poderá prometer, o manifesto de cada dado e o rascunho da seção "Por que dá para confiar nos dados" estão em [prova.md](prova.md). **O rascunho não está no README de propósito:** só entra quando cada frase tiver um teste que passa, com os números do relatório.
+- As conferências novas, **independentes do pipeline**: `ferramentas/conferencia/brutos.py` (verba, fornecedores, cadastro, contato, fotos) e `ferramentas/conferencia/tela.mjs` (o que o perfil mostra, usado pelo `paginas.mjs`). Resultado em 30/11: 10.122 campos e 154 perfis com 0 erros, e todas as mutações acusadas.
+- Os dados locais (`data/raw/`, `data/limpo/`, `web/dados/`, `web/out/`, `web/public/fotos/`) **não vão para o git**. Na máquina do mantenedor eles são de **30/11/2026**, e o banco da Neon também. Os scripts de conferência dependem deles.
+
+**Como conferir que está tudo certo** (a partir da raiz; detalhes em [testes.md](testes.md) e [ferramentas/README.md](../ferramentas/README.md))
+
+```bash
+python3 ferramentas/conferencia/brutos.py --mutacoes
+```
+
+```bash
+LARGURAS=1280 node ferramentas/conferencia/paginas.mjs
+```
+
+```bash
+cd pipeline && uv run pytest -q
+```
+
+A varredura de `paginas.mjs` em todas as larguras leva cerca de 14 minutos; em uma largura, cerca de 2. A etapa `fotos-oficiais` baixa 22 MB e só roda com `FOTOS=1`.
+
+**O que falta, em ordem de importância**
+
+1. **Antes de ligar a atualização diária:** o freio de 5% e a guarda antes de publicar (descritos em [Pendências conhecidas](#pendências-conhecidas)). O freio é decisão do mantenedor, adiada de propósito; vale propor como D058. A correção do mês da folha já está feita (D041), mas o pipeline **não foi rodado de novo**: em dezembro ele passa a usar a folha de 11/2026, e o salário aparece para 77 senadores (4 em 81 é 4,9%, a um caso do freio).
+2. **Fechar as lacunas da prova** ([prova.md](prova.md), "O que os testes conferem hoje"): o salário líquido entre banco e JSON (`dados.py`), a página inicial, a comparação, "Verificações" e "Sobre os dados" na tela, o manifesto de cobertura (P01), a conferência no sentido inverso (P04) e a repetibilidade byte a byte (P07).
+3. **Rodar o teste completo** (`sh ferramentas/conferencia/testar.sh`) com o `.env`, o Lighthouse e a parte manual M1 a M13 ([testes.md](testes.md)). O `.env` é do mantenedor; o agente não o abre.
+4. **Publicação** (Cloudflare Pages), rotina diária (GitHub Actions) e API ([escopo.md](escopo.md#13-ordem-de-construção)).
+5. **Leitura do portal (P05)**, que **não bloqueia a publicação** (D057, decisão 4). Não há conferência de ler o HTML da página do senador de forma independente.
+6. Opcional: nove arquivos de Python já reprovavam em `ruff format --check` na `main` antes de 01/12; é limpeza, e deve ir em commit à parte.
+
+**Cuidados e armadilhas**
+
+- **Nunca contorne um controle de bot do Senado.** A consulta de remuneração exige reCAPTCHA (o salário fica com fonte única, [prova.md](prova.md#salário-caminhos-legítimos)) e o host `www6g` mostra "Verificando sua conexão" no `robots.txt`. Se aparecer um desafio, pare e avise. O pipeline já pede páginas desse host com 8 pedidos simultâneos (`workers=8`): vale reduzir antes de automatizar.
+- **O salário e o salário líquido:** a conferência humana por amostra (3 senadores de teste, depois cerca de 10) é do mantenedor, pelo link "Ver subsídios do Senador" da página de cada senador. Ele estava preocupado com o esforço e com a imagem do projeto; a resposta combinada foi testar com 3 e cronometrar, e desistir (dizendo "fonte única, com cinco provas internas") se for pesado.
+- **`python3` neste ambiente é a 3.9:** o `brutos.py` usa só a biblioteca padrão por isso. O pipeline precisa do `uv` (Python 3.12). O modo `--fotos-oficiais` precisa do Pillow: rode por `uv run --project pipeline python -I`.
+- **Carga e Neon:** nada foi gravado na Neon em 01/12. Qualquer carga segue a D043 (ensaio primeiro, depois `--apply`) e pede o OK do mantenedor. Coleta, limpeza e verificações precisam ser do **mesmo dia**.
+- **Conferir duas vezes:** um teste que passa de primeira pode estar vazio. Estrague o dado de propósito e exija que o teste acuse (veja as mutações em `brutos.py` e em `tela.mjs`).
+- **Regras do projeto que importam:** commits em português, um assunto por commit e **sem linha de autoria de IA**; `push`, pull request e `merge` só quando o mantenedor pedir; o que não foi verificado é escrito como "não verificado".
+- **Como o mantenedor prefere:** explicações curtas e didáticas, opinião sincera (inclusive "isso não vale a pena"), e nenhuma promessa que o teste não sustente.
+
 ## O que existe hoje
 
 | Parte | Estado |
