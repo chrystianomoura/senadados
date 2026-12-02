@@ -352,7 +352,7 @@ Depois do pull request #16:
 
 ## Registro dos commits de 01/12/2026
 
-Em quatro branches, abertas como pull requests (nenhuma estava na `main` ao fim do dia):
+Em quatro branches, juntadas à `main` no mesmo dia pelos pull requests #18 a #21:
 
 | Branch | Título do commit | O quê |
 |---|---|---|
@@ -366,5 +366,5 @@ Em quatro branches, abertas como pull requests (nenhuma estava na `main` ao fim 
 | `test/conferencia-dos-brutos` | `docs: marca como resolvido o nome sem espaços que alargava o perfil em 320 pontos` | Situação do achado em `testes.md` |
 | `test/conferencia-dos-brutos` | `docs: atualiza o andamento e os documentos com o trabalho de 01/12/2026` | Este registro, o README, o AGENTS, o `escopo.md`, o `testes.md`, o `verificacoes.md` e as correções do `prova.md` |
 
-A `test/conferencia-dos-brutos` está empilhada sobre a `docs/prova-dos-dados`. Ordem sugerida para juntar: as duas correções, depois a de documentos e, por último, a de testes. Enquanto a correção de CSS não for juntada, o `paginas.mjs` completo acusa 1 erro (o perfil da Leany Lemos a 320 pontos).
+A `test/conferencia-dos-brutos` estava empilhada sobre a `docs/prova-dos-dados`; a ordem de junção foi #18, #19, #20 e #21 (com a base do #21 trocada para a `main`). Depois dela, a `main` passa nos 433 testes de Python, nos 79 do site, no `brutos.py` (9.960 campos, 34 mutações acusadas) e no `paginas.mjs` a 320 pontos (154 perfis, 0 erros).
 
