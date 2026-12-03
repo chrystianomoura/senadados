@@ -207,7 +207,8 @@ Coleta, limpeza e verificações refeitas em 03/12/2026 e gravadas no banco na n
 - **Contato:** endereço, 81 idênticos; telefones, 66 idênticos e 15 explicados (aparece para 81); e-mail, 81 idênticos (aparece para 79).
 - **Perfil:** 81 de 81 idênticos na foto e no mandato.
 - **Guarda (D058):** em relação ao que estava no ar (30/11), só a moradia de 2026 perderia senadores: 2 de 81 (Esperidião Amin e Sargento Reginauro, agora pendentes), abaixo do limite de 5%. Os outros dados não perderam ninguém; a equipe ganhou 2 gabinetes. A carga foi gravada, e um segundo ensaio logo depois não achou perda.
-- **Não refeito:** os arquivos do site (exportador, cópias das fotos e build) e as conferências de ponta a ponta (`dados.py`, `site.py`, `brutos.py`, `paginas.mjs`). Continuam com os dados de 30/11.
+- **Site gerado de novo no mesmo dia:** exportador (84 arquivos), cópias das fotos (162 arquivos, 3,4 MB) e build (1.005 arquivos).
+- **De ponta a ponta, todos com 0 erros:** `dados.py` (nuvem, banco local, arquivos do site e despesas brutas: 153 totais, 0 diferenças; verba de 2025 e 2026 iguais na nuvem e no local), `brutos.py` (9.963 campos, 34 de 34 mutações acusadas; as fotos oficiais não foram baixadas de novo), `site.py` (160 páginas) e `privacidade.py`. `paginas.mjs` só na largura de 1.280 pontos: 154 perfis comparados com os dados, 28 de 28 mutações da tela e 911 de 911 dados estragados de propósito acusados. **Não rodados:** `paginas.mjs` nas outras seis larguras, `fluxos.mjs`, o Lighthouse e a parte manual.
 
 ## Do dado bruto ao site (01/12/2026)
 
