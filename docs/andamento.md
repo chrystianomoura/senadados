@@ -6,7 +6,7 @@ Resumo do que existe, do que foi provado e do que vem a seguir. É o documento p
 
 ## Em uma frase
 
-O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 30/11/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: o [teste completo](testes.md), preparado em 30/11 e executado só em parte em 01/12; depois, a publicação e a atualização diária ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Em paralelo, a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), aceita em 01/12/2026) já confere, de forma independente do pipeline e para os 81 senadores, a verba, os fornecedores, o cadastro, as fotos e a tela; faltam a leitura do portal, o salário líquido e a repetibilidade.
+O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 03/12/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: o [teste completo](testes.md), preparado em 30/11 e executado só em parte em 01/12; depois, a publicação e a atualização diária ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Em paralelo, a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), aceita em 01/12/2026) já confere, de forma independente do pipeline e para os 81 senadores, a verba, os fornecedores, o cadastro, as fotos e a tela; faltam a leitura do portal, o salário líquido e a repetibilidade.
 
 ## Para quem assume (passagem de 01/12/2026)
 
@@ -16,7 +16,7 @@ Leia isto primeiro, depois o [AGENTS.md](../AGENTS.md) e o [prova.md](prova.md).
 
 - A decisão do dia é a [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma). O contrato do que o README poderá prometer, o manifesto de cada dado e o rascunho da seção "Por que dá para confiar nos dados" estão em [prova.md](prova.md). **O rascunho não está no README de propósito:** só entra quando cada frase tiver um teste que passa, com os números do relatório.
 - As conferências novas, **independentes do pipeline**: `ferramentas/conferencia/brutos.py` (verba, fornecedores, cadastro, contato, fotos) e `ferramentas/conferencia/tela.mjs` (o que o perfil mostra, usado pelo `paginas.mjs`). Resultado em 30/11: 10.122 campos e 154 perfis com 0 erros, e todas as mutações acusadas.
-- Os dados locais (`data/raw/`, `data/limpo/`, `web/dados/`, `web/out/`, `web/public/fotos/`) **não vão para o git**. Na máquina do mantenedor eles são de **30/11/2026**, e o banco da Neon também. Os scripts de conferência dependem deles.
+- Os dados locais (`data/raw/`, `data/limpo/`, `web/dados/`, `web/out/`, `web/public/fotos/`) **não vão para o git**. Na máquina do mantenedor, `data/raw/` e `data/limpo/` são de **03/12/2026**, e o banco da Neon também; `web/dados/`, `web/out/` e `web/public/fotos/` continuam de **30/11/2026** (o exportador, as fotos e o build não foram rodados de novo). Os scripts de conferência dependem deles.
 
 **Como conferir que está tudo certo** (a partir da raiz; detalhes em [testes.md](testes.md) e [ferramentas/README.md](../ferramentas/README.md))
 
@@ -36,7 +36,7 @@ A varredura de `paginas.mjs` em todas as larguras leva cerca de 14 minutos; em u
 
 **O que falta, em ordem de importância**
 
-1. ~~**Antes de ligar a atualização diária:** o freio de 5% e a guarda antes de publicar.~~ **Feito em 03/12/2026** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)): no salário, o freio conta só os prováveis defeitos, e a carga não grava se mais de 5% dos senadores que continuam perderiam um dado que está no ar. **Falta rodar** o pipeline com dados novos: nem a correção do mês da folha (D041) nem a D058 rodaram contra o Senado e a Neon. A carga só com o OK do mantenedor.
+1. ~~**Antes de ligar a atualização diária:** o freio de 5% e a guarda antes de publicar.~~ **Feito em 03/12/2026** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)): no salário, o freio conta só os prováveis defeitos, e a carga não grava se mais de 5% dos senadores que continuam perderiam um dado que está no ar. **Rodado em 03/12/2026**, com o OK do mantenedor: coleta, limpeza, verificações e carga na Neon. O salário passou para os mesmos 77, e os 4 que falharam são fatos do Senado (nenhum conta para o freio). A guarda leu o banco de verdade e não achou queda acima do limite (só a moradia de 2026 de 2 senadores, que viraram pendentes). **Falta** gerar de novo os arquivos do site (`exportar`, `fotos` e o build).
 2. **Fechar as lacunas da prova** ([prova.md](prova.md), "O que os testes conferem hoje"): o salário líquido entre banco e JSON (`dados.py`), a página inicial, a comparação, "Verificações" e "Sobre os dados" na tela, o manifesto de cobertura (P01), a conferência no sentido inverso (P04) e a repetibilidade byte a byte (P07).
 3. **Rodar o teste completo** (`sh ferramentas/conferencia/testar.sh`) com o `.env`, o Lighthouse e a parte manual M1 a M13 ([testes.md](testes.md)). O `.env` é do mantenedor; o agente não o abre.
 4. **Publicação** (Cloudflare Pages), rotina diária (GitHub Actions) e API ([escopo.md](escopo.md#13-ordem-de-construção)).
@@ -92,21 +92,21 @@ Detalhes em [pipeline/README.md](../pipeline/README.md#rodar-tudo-na-ordem). Em 
 
 Uma execução completa, feita em 18/11/2026 numa pasta vazia, **reproduziu todos os números da medição daquele dia**. Ocupava 68 MB de dados brutos e 34 MB no banco local, com 19 anos. **Com dois anos (23/11/2026): 17 MB de dados brutos e 9 MB no banco local.**
 
-## O que está provado hoje (30/11/2026)
+## O que está provado hoje (03/12/2026)
 
-Com só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) e a moradia dos dois anos ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). São 81 senadores em exercício: 70 titulares e 11 suplentes. O que mudou desde 23/11 está em [verificacoes.md](verificacoes.md#recarga-de-30112026).
+Com só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) e a moradia dos dois anos ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). São 81 senadores em exercício: 70 titulares e 11 suplentes. O que mudou desde 30/11 está em [verificacoes.md](verificacoes.md#recarga-de-03122026).
 
 | Verificação | Resultado | Aparece no site para |
 |---|---|---|
 | Cota de 2026 | 73 idênticos e 7 explicados | 80 |
 | Cota de 2025 | 67 idênticos e 6 explicados | 73 |
-| Equipe do gabinete | 78 idênticos, 3 sem explicação | 78 |
-| Moradia de 2026 | 75 idênticos, 1 explicado, 5 pendentes | 76 |
+| Equipe do gabinete | 80 idênticos, 1 sem explicação | 80 |
+| Moradia de 2026 | 77 idênticos, 1 explicado, 3 pendentes | 78 |
 | Moradia de 2025 | 80 idênticos, 1 explicado (três fontes) | 81, mas só abre a página de 2025 de quem tem a verba de 2025 |
 | Endereço do gabinete | 81 idênticos | 81 |
 | Telefones | 66 idênticos e 15 explicados | 81 |
 | E-mail | 81 idênticos (2 sem e-mail nas duas fontes) | 79 |
-| Salário (folha de novembro) | 77 passam nas cinco provas; 4 sem explicação | 77 |
+| Salário (folha de novembro) | 77 passam nas cinco provas; 4 sem explicação, nenhum conta para o freio (D058) | 77 |
 | Foto e mandato | 81 idênticos em cada um | 81 |
 
 ## O que foi provado (18/11/2026, registro histórico)
@@ -189,9 +189,9 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 
 **Casos que só o Senado explica, ou que se resolvem sozinhos:**
 
-- **Equipe, 3 gabinetes:** Camilo Santana (o resumo traz 1 efetivo que a lista de servidores não tem), Fabiano Contarato (2 comissionados a mais no resumo) e Marcio Bittar (1 comissionado a mais no resumo).
-- **Moradia, 5 pendentes:** se resolvem quando a página mensal incluir novembro.
-- **Salário, 4 sem explicação:** 3 com folha suplementar com valores em novembro e 1 (Jussara Lima, que entrou na lista) que o portal informa como desligado. Auxílios e gratificação natalina existem na folha, mas não são guardados nem mostrados.
+- **Equipe, 1 gabinete (03/12/2026):** Camilo Santana (o resumo traz 1 efetivo que a lista de servidores não tem). Fabiano Contarato e Marcio Bittar, de 30/11, voltaram a conferir.
+- **Moradia, 3 pendentes (03/12/2026):** Esperidião Amin, Flávio Arns e Sargento Reginauro. Em 30/11 eram 5, e a causa provável era a página mensal ir só até outubro. Hoje ela vai até novembro e os 3 continuam: **para eles essa explicação não vale**, e a causa não foi investigada.
+- **Salário, 4 sem explicação (os mesmos em 30/11 e 03/12; nenhum conta para o freio, D058):** 3 com folha suplementar com valores em novembro e 1 (Jussara Lima, que entrou na lista) que o portal informa como desligado. Auxílios e gratificação natalina existem na folha, mas não são guardados nem mostrados.
 - **Equipe e salário de 2025:** ficam de fora. As provas atuais não passam para o ano anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)).
 - **Anos de 2008 a 2024:** deixaram de ser processados ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); as medições antigas ficam como registro histórico.
 
@@ -376,4 +376,5 @@ Na branch `data/freio-e-guarda`, ainda sem pull request:
 |---|---|
 | `data(pipeline): separa as falhas do salário por causa e guarda a carga` | A D058: o freio do salário conta só os prováveis defeitos, e a carga não grava se mais de 5% dos senadores que continuam perderiam um dado que está no ar (`--aceitar-queda` para gravar depois de conferir); as páginas do portal passam a ser pedidas 2 por vez (`PORTAL_WORKERS`). 31 testes novos (464 no total) e mutações acusadas |
 
-**Não rodado:** o pipeline contra o Senado e a carga contra a Neon. Os testes usam um banco falso.
+**Rodado no mesmo dia**, com o OK do mantenedor: coleta, limpeza, verificações, carga em ensaio e depois gravada na Neon (dados de 03/12/2026). O registro está em [verificacoes.md](verificacoes.md#recarga-de-03122026).
+| `docs: registra a recarga de 03/12/2026 com o freio por causa e a guarda` | Os números do dia em `verificacoes.md`, `andamento.md`, README e AGENTS |

@@ -2,7 +2,7 @@
 
 O que o Senadados vai entregar, tela por tela, e em que ordem. Este documento se baseia nos dados **medidos** (veja [fontes-de-dados.md](fontes-de-dados.md)) e nas decisões já tomadas (veja [decisoes.md](decisoes.md)). Onde algo ainda não foi verificado, está escrito.
 
-**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link, página "Sobre os dados", fim do ranking e do canal para reportar erro). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-30112026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
+**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link, página "Sobre os dados", fim do ranking e do canal para reportar erro). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-03122026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
 
 ---
 
@@ -72,7 +72,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 | Bloco | Mostra | Estado hoje |
 |---|---|---|
 | **Quem é** | Foto oficial com crédito, partido, estado, mandato, titular ou suplente. | Pronto. Foto e mandato são provados pela verificação "perfil" ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas), 23/11/2026); a foto também aparece na lista da home |
-| **Salário** | Salário-base do último mês da folha e o valor depois dos descontos (o Senado chama o primeiro de "remuneração básica") | Provado senador a senador ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); quem não passa fica sem salário. Números do dia: [andamento.md](andamento.md#o-que-está-provado-hoje-30112026) |
+| **Salário** | Salário-base do último mês da folha e o valor depois dos descontos (o Senado chama o primeiro de "remuneração básica") | Provado senador a senador ([D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); quem não passa fica sem salário. Números do dia: [andamento.md](andamento.md#o-que-está-provado-hoje-03122026) |
 | **Verba (a cota)** | Total do ano e do mês, mês a mês e por categoria | Provado para o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 a 2024 deixaram de ser processados |
 | **Quem vendeu ou prestou serviço** | Maiores fornecedores (empresas) e "pessoas físicas" agrupadas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | A partir de 2009 |
 | **Gabinete: onde fica, contato e equipe** | **Onde fica** (endereço), **como falar** (telefones completos, um por linha, e e-mail, só para quem tem) e o número de pessoas, do resumo oficial. **Sem custo estimado** ([D031](decisoes.md#d031-onde-fica-o-gabinete-endereço-entra-telefone-e-mail-e-escritório-de-apoio-ficam-fora)) | Endereço, telefones e e-mail provados ([D040](decisoes.md#d040-verificação-automática-do-contato-do-gabinete)); equipe provada gabinete a gabinete ([D036](decisoes.md#d036-verificação-automática-da-equipe-do-gabinete-por-vínculo)) |
@@ -201,9 +201,9 @@ Metas a medir, não resultados já obtidos:
 
 | Item | Situação | O que fazer |
 |---|---|---|
-| Moradia: 5 casos pendentes (30/11/2026; eram 3 em 23/11) | A lista é de novembro e a página mensal vai até outubro: períodos diferentes, causa provável, **não provada** | A verificação diária reconfere; quando a página mensal incluir novembro, o caso se resolve sozinho |
+| Moradia: 3 casos pendentes (03/12/2026; eram 5 em 30/11) | Em 30/11 a causa provável era a página mensal ir só até outubro. **Em 03/12 ela já vai até novembro, e os 3 continuam**: para eles, a diferença de período não explica | A verificação diária reconfere. A causa desses 3 **não foi investigada** |
 | Salário | 4 sem explicação em 30/11/2026: 3 com folha suplementar com valores e 1 que o portal informa como desligado. Desde 03/12/2026 esses casos **não contam para o freio de 5%** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)), porque são fatos que o Senado publica | Ficam sem salário; a verificação diária reconfere |
-| Equipe | **Verificada por gabinete**: 78 de 81 idênticos em 30/11/2026 (77 em 23/11; 80 em 18/11). Sem explicação: Camilo Santana (1 efetivo a mais no resumo), Fabiano Contarato e Marcio Bittar (comissionados a mais no resumo) | Perguntar ao Senado; quando explicarem, o gabinete aparece sozinho na próxima verificação. A regra do freio fica para decidir com os dados da rotina diária |
+| Equipe | **Verificada por gabinete**: 80 de 81 idênticos em 03/12/2026 (78 em 30/11; 77 em 23/11; 80 em 18/11). Sem explicação: Camilo Santana (1 efetivo a mais no resumo) | Perguntar ao Senado; quando explicarem, o gabinete aparece sozinho na próxima verificação |
 | Cota de outros anos | **Feito em 18/11/2026** ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)): 2010 a 2026 batiam e 2008 e 2009 não (o resumo de 2008 estava vazio e o de 2009 era menor que as despesas); **desde 23/11/2026 esses anos não são mais processados** (D048) | Nenhuma: os anos antigos saíram do escopo |
 | Linhas sem categoria | O Senado não explica por que o resumo as deixa de fora | Perguntar pelo canal oficial; mostrar com a explicação |
 | Internet Archive | Acusa cópia, mas não consegui listar | Testar de novo |

@@ -70,7 +70,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050) |
 | D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
 | D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; verba, fornecedores, cadastro, foto e tela conferidos de forma independente; faltam o portal, o salário líquido e a repetibilidade) |
-| D058 | Freio do salário por causa da falha e guarda antes de gravar | Aceita (03/12/2026; implementada, ainda sem rodar com dados novos) |
+| D058 | Freio do salário por causa da falha e guarda antes de gravar | Aceita (03/12/2026; implementada e rodada na carga do mesmo dia) |
 
 ---
 
@@ -835,3 +835,4 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Testes:** 16 casos novos no salário (cada causa classificada, e o freio com fatos do Senado e defeitos misturados) e 15 na carga (leitura do que está no ar, limites de 4 e 5 em 81, saída de senadores, virada do ano, contagem por senador, a carga que não apaga nada quando a guarda recusa e a opção `--aceitar-queda`). Cada regra foi estragada de propósito, e os testes acusaram; uma mutação (contar linhas em vez de senadores) passou na primeira rodada, e o teste foi reforçado até acusá-la. 464 testes no total (eram 433).
 - **Não verificado:** a guarda contra o banco de verdade (só com o banco falso dos testes). O pipeline **não foi rodado** com a folha de 11/2026 desde a correção de 01/12/2026, nem com estas regras. A próxima carga mostra o resultado real, e só acontece com o OK do mantenedor.
 - **Status:** aceita.
+- **Resultado (03/12/2026, com o OK do mantenedor):** coleta, limpeza, verificações e carga na Neon com os dados do dia. **Salário** (folha de 11/2026): 77 passam e 4 falham, todos fatos do Senado (3 com folha suplementar com valores e 1 "desligado"), então **0 contam para o freio**; antes da D058 seriam 4,9%, a um caso de esconder o salário de todos. **Guarda:** leu o banco de verdade (81 senadores no ar, todos continuam) e só achou perda na moradia de 2026, em 2 senadores que viraram pendentes, abaixo do limite; a carga foi gravada. Um segundo ensaio logo depois não achou perda nenhuma, e a soma da verba de 2026 é a mesma no banco local e na nuvem (R$ 27.531.860,25).

@@ -12,7 +12,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 |---|---|
 | Coleta, limpeza e verificação dos dados | Teste completo (rodado em parte) e publicação do site |
 | Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
-| Banco de dados na nuvem (Neon), com os dados de 30/11 | Atualização diária automática (hoje é feita à mão) |
+| Banco de dados na nuvem (Neon), com os dados de 03/12 | Atualização diária automática (hoje é feita à mão) |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
 O site **ainda não está publicado**. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
