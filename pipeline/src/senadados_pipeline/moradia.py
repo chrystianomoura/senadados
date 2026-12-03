@@ -54,6 +54,7 @@ from senadados_pipeline.config import (
     CLEAN_DB,
     MAX_FAILURE_RATE,
     PORTAL_URL,
+    PORTAL_WORKERS,
     RAW_DIR,
     USER_AGENT,
 )
@@ -158,7 +159,12 @@ def fetch_senator(client: httpx.Client, code: int, year: int) -> dict:
 
 
 def collect_moradia(
-    client: httpx.Client, raw_dir: Path, codes: Iterable[int], clock=now_local, *, workers: int = 8
+    client: httpx.Client,
+    raw_dir: Path,
+    codes: Iterable[int],
+    clock=now_local,
+    *,
+    workers: int = PORTAL_WORKERS,
 ):
     """Baixa as quatro fontes e grava só o que o pipeline usa (sem o número funcional)."""
     codes = list(codes)
@@ -191,7 +197,7 @@ def collect_ano_anterior(
     codes: Iterable[int],
     year: int,
     *,
-    workers: int = 8,
+    workers: int = PORTAL_WORKERS,
 ) -> dict:
     """Moradia de um ano que já passou (D049): as três fontes por senador, sem a lista do mês."""
     codes = list(codes)

@@ -44,7 +44,14 @@ from senadados_pipeline.coleta import (
     read_manifest,
     write_json,
 )
-from senadados_pipeline.config import CLEAN_DB, MAX_FAILURE_RATE, PORTAL_URL, RAW_DIR, USER_AGENT
+from senadados_pipeline.config import (
+    CLEAN_DB,
+    MAX_FAILURE_RATE,
+    PORTAL_URL,
+    PORTAL_WORKERS,
+    RAW_DIR,
+    USER_AGENT,
+)
 from senadados_pipeline.verificacao import (
     EXPLAINED,
     IDENTICAL,
@@ -119,7 +126,9 @@ def fetch_portal(client: httpx.Client, code: int, year: int) -> dict:
         return {"erro": f"ColetaError: {error}"}
 
 
-def collect_contato(client: httpx.Client, raw_dir: Path, codes, clock=now_local, *, workers=8):
+def collect_contato(
+    client: httpx.Client, raw_dir: Path, codes, clock=now_local, *, workers=PORTAL_WORKERS
+):
     codes = list(codes)
     year = clock().year
     with ThreadPoolExecutor(max_workers=workers) as pool:

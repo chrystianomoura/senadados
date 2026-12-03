@@ -2,7 +2,7 @@
 
 Resumo do que existe, do que foi provado e do que vem a seguir. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md).
 
-**Última atualização:** 01/12/2026 (prova dos dados: conferência independente da verba, dos fornecedores, do cadastro, das fotos e da tela; correção da escolha do mês da folha do salário e de um defeito de layout; tudo em pull requests); antes, 30/11/2026 (teste completo preparado, seta de voltar; revisão antes da publicação: página "Sobre os dados", fim do ranking e do canal para reportar erro; no mesmo dia, comparação revisada, retratos da home com link, CPF retirado dos nomes de empresa e dados atualizados); antes, 24/11/2026 (comparação de dois senadores, D050) e 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações").
+**Última atualização:** 03/12/2026 (freio do salário por causa da falha e guarda antes de gravar, [D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar); pedidos ao portal reduzidos de 8 para 2); antes, 01/12/2026 (prova dos dados: conferência independente da verba, dos fornecedores, do cadastro, das fotos e da tela; correção da escolha do mês da folha do salário e de um defeito de layout; tudo em pull requests); antes, 30/11/2026 (teste completo preparado, seta de voltar; revisão antes da publicação: página "Sobre os dados", fim do ranking e do canal para reportar erro; no mesmo dia, comparação revisada, retratos da home com link, CPF retirado dos nomes de empresa e dados atualizados); antes, 24/11/2026 (comparação de dois senadores, D050) e 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações").
 
 ## Em uma frase
 
@@ -36,7 +36,7 @@ A varredura de `paginas.mjs` em todas as larguras leva cerca de 14 minutos; em u
 
 **O que falta, em ordem de importância**
 
-1. **Antes de ligar a atualização diária:** o freio de 5% e a guarda antes de publicar (descritos em [Pendências conhecidas](#pendências-conhecidas)). O freio é decisão do mantenedor, adiada de propósito; vale propor como D058. A correção do mês da folha já está feita (D041), mas o pipeline **não foi rodado de novo**: em dezembro ele passa a usar a folha de 11/2026, e o salário aparece para 77 senadores (4 em 81 é 4,9%, a um caso do freio).
+1. ~~**Antes de ligar a atualização diária:** o freio de 5% e a guarda antes de publicar.~~ **Feito em 03/12/2026** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)): no salário, o freio conta só os prováveis defeitos, e a carga não grava se mais de 5% dos senadores que continuam perderiam um dado que está no ar. **Falta rodar** o pipeline com dados novos: nem a correção do mês da folha (D041) nem a D058 rodaram contra o Senado e a Neon. A carga só com o OK do mantenedor.
 2. **Fechar as lacunas da prova** ([prova.md](prova.md), "O que os testes conferem hoje"): o salário líquido entre banco e JSON (`dados.py`), a página inicial, a comparação, "Verificações" e "Sobre os dados" na tela, o manifesto de cobertura (P01), a conferência no sentido inverso (P04) e a repetibilidade byte a byte (P07).
 3. **Rodar o teste completo** (`sh ferramentas/conferencia/testar.sh`) com o `.env`, o Lighthouse e a parte manual M1 a M13 ([testes.md](testes.md)). O `.env` é do mantenedor; o agente não o abre.
 4. **Publicação** (Cloudflare Pages), rotina diária (GitHub Actions) e API ([escopo.md](escopo.md#13-ordem-de-construção)).
@@ -45,7 +45,7 @@ A varredura de `paginas.mjs` em todas as larguras leva cerca de 14 minutos; em u
 
 **Cuidados e armadilhas**
 
-- **Nunca contorne um controle de bot do Senado.** A consulta de remuneração exige reCAPTCHA (o salário fica com fonte única, [prova.md](prova.md#salário-caminhos-legítimos)) e o host `www6g` mostra "Verificando sua conexão" no `robots.txt`. Se aparecer um desafio, pare e avise. O pipeline já pede páginas desse host com 8 pedidos simultâneos (`workers=8`): vale reduzir antes de automatizar.
+- **Nunca contorne um controle de bot do Senado.** A consulta de remuneração exige reCAPTCHA (o salário fica com fonte única, [prova.md](prova.md#salário-caminhos-legítimos)) e o host `www6g` mostra "Verificando sua conexão" no `robots.txt`. Se aparecer um desafio, pare e avise. Desde 03/12/2026 o pipeline pede as páginas desse host 2 por vez (`PORTAL_WORKERS`, D058), e não mais 8.
 - **O salário e o salário líquido:** a conferência humana por amostra (3 senadores de teste, depois cerca de 10) é do mantenedor, pelo link "Ver subsídios do Senador" da página de cada senador. Ele estava preocupado com o esforço e com a imagem do projeto; a resposta combinada foi testar com 3 e cronometrar, e desistir (dizendo "fonte única, com cinco provas internas") se for pesado.
 - **`python3` neste ambiente é a 3.9:** o `brutos.py` usa só a biblioteca padrão por isso. O pipeline precisa do `uv` (Python 3.12). O modo `--fotos-oficiais` precisa do Pillow: rode por `uv run --project pipeline python -I`.
 - **Carga e Neon:** nada foi gravado na Neon em 01/12. Qualquer carga segue a D043 (ensaio primeiro, depois `--apply`) e pede o OK do mantenedor. Coleta, limpeza e verificações precisam ser do **mesmo dia**.
@@ -183,7 +183,7 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 - **Licença do código:** ainda não escolhida.
 - **Revisão final dos documentos**, no fim (houve uma antes da publicação, em 30/11).
 
-**Decisão do mantenedor, adiada de propósito:**
+**Decidido em 03/12/2026 ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)):** no salário, só os prováveis defeitos contam para o freio, e a carga tem uma guarda que não grava quando mais de 5% dos senadores que continuam perderiam um dado que está no ar. O histórico da pendência, como estava em 01/12/2026:
 
 - **Freio de 5%:** em 30/11/2026 o salário aparece para 77 senadores, com 4 sem explicação (4,9%); **um quinto caso o esconderia de todos**. A equipe aparece para 78 gabinetes, com 3 sem explicação (3,7%) ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)). A defasagem entre as listas do Senado pode cruzar esse limite sem erro no nosso código. Decidido esperar a rotina diária gerar dados e só então avaliar separar as falhas por causa. **Em 01/12/2026** surgiu uma segunda razão, de outra natureza: a folha suplementar de dezembro, que fez a verificação escolher um mês sem folha normal (corrigido, D041). Antes de ligar a rotina diária, falta ainda uma **guarda antes de publicar**: se o número de senadores com um dado cair de repente em relação ao que está no ar, a carga não grava e avisa, e o site continua com os dados do dia anterior.
 
@@ -368,3 +368,12 @@ Em quatro branches, juntadas à `main` no mesmo dia pelos pull requests #18 a #2
 
 A `test/conferencia-dos-brutos` estava empilhada sobre a `docs/prova-dos-dados`; a ordem de junção foi #18, #19, #20 e #21 (com a base do #21 trocada para a `main`). Depois dela, a `main` passa nos 433 testes de Python, nos 79 do site, no `brutos.py` (9.960 campos, 34 mutações acusadas) e no `paginas.mjs` a 320 pontos (154 perfis, 0 erros).
 
+## Registro dos commits de 03/12/2026
+
+Na branch `data/freio-e-guarda`, ainda sem pull request:
+
+| Título do commit | O quê |
+|---|---|
+| `data(pipeline): separa as falhas do salário por causa e guarda a carga` | A D058: o freio do salário conta só os prováveis defeitos, e a carga não grava se mais de 5% dos senadores que continuam perderiam um dado que está no ar (`--aceitar-queda` para gravar depois de conferir); as páginas do portal passam a ser pedidas 2 por vez (`PORTAL_WORKERS`). 31 testes novos (464 no total) e mutações acusadas |
+
+**Não rodado:** o pipeline contra o Senado e a carga contra a Neon. Os testes usam um banco falso.

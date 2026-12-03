@@ -154,7 +154,7 @@ Comparei endereço do gabinete, telefones e e-mail da API (`senadores`) com a se
 ## Pendências de prova
 
 - Moradia: os **5 casos** pendentes de [30/11/2026](#recarga-de-30112026) (a lista de hoje difere do último mês da página mensal, que ainda vai até outubro). A verificação diária reconfere.
-- Salário: os **4 casos** sem explicação de [30/11/2026](#recarga-de-30112026) (3 com folha suplementar com valores e 1 que o portal informa como desligado). Ficam sem salário.
+- Salário: os **4 casos** sem explicação de [30/11/2026](#recarga-de-30112026) (3 com folha suplementar com valores e 1 que o portal informa como desligado). Ficam sem salário. Desde 03/12/2026 nenhum deles conta para o freio de 5% ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)).
 - Equipe: os **3 gabinetes** sem explicação de [30/11/2026](#recarga-de-30112026). A equipe deles fica oculta; os outros 78 aparecem.
 - Cota de 2008 e 2009: o resumo de 2008 está vazio e o de 2009 é menor que as despesas; só o Senado pode explicar. Ficam ocultos.
 - Escritórios de apoio: contagem contra a página de cada senador (hoje fora do MVP).

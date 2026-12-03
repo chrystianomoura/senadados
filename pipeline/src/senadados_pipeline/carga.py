@@ -10,6 +10,11 @@ A conexão usa o papel `sd_carga` (`DATABASE_URL_CARGA`), que escreve mas não c
 
 Falha fechado: se faltar alguma verificação, ou ela não for do mesmo dia da coleta, nada
 é carregado. As despesas linha a linha **não** vão para a nuvem (só agregados).
+
+Guarda antes de gravar (D058): dentro da mesma transação, antes de apagar as tabelas, a carga
+compara o que está no ar com o que vai gravar. Se mais de 5% dos senadores que continuam em
+exercício perderiam um dado que tinham, nada é gravado e o site continua com o dia anterior.
+Só `--aceitar-queda`, depois de alguém conferir a queda, grava mesmo assim.
 """
 
 from __future__ import annotations
@@ -22,7 +27,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from senadados_pipeline.banco import BancoError, conectar, host_de, url_do_ambiente
-from senadados_pipeline.config import CLEAN_DB
+from senadados_pipeline.config import CLEAN_DB, MAX_FAILURE_RATE
 
 # Verificações que precisam existir, todas, para a carga acontecer.
 VERIFICACOES = (
@@ -104,6 +109,23 @@ COTA_PROVADA = (
     "(cod_senador, ano) IN "
     "(SELECT cod_senador, ano FROM verificacao_cota WHERE resultado IN ('identico', 'explicado'))"
 )
+
+
+# Dados que a guarda acompanha (D058): tabela, colunas que identificam quem tem o dado, e a
+# coluna que precisa estar preenchida (ou None). Quem tem `ano` na chave só é comparado nos anos
+# que a nova carga cobre, para a virada do ano não contar como perda.
+GUARDA = {
+    "verba": ("publico.despesas_mensais", ("cod_senador", "ano"), None),
+    "fornecedores": ("publico.fornecedores_anuais", ("cod_senador", "ano"), None),
+    "salário": ("publico.salario", ("cod_senador",), None),
+    "equipe": ("publico.equipe", ("cod_senador",), None),
+    "endereço": ("publico.contato", ("cod_senador",), "endereco"),
+    "telefones": ("publico.contato", ("cod_senador",), "telefones"),
+    "e-mail": ("publico.contato", ("cod_senador",), "email"),
+    "foto": ("publico.perfil", ("cod_senador",), "foto_url"),
+    "mandato": ("publico.perfil", ("cod_senador",), "mandato_inicio"),
+    "moradia": ("publico.moradia_verificada", ("cod_senador", "ano"), None),
+}
 
 
 class CargaError(Exception):
@@ -355,10 +377,92 @@ def conferir_coerencia(dados: dict[str, list[tuple]]) -> None:
             raise CargaError(f"{verificacao} {ano}: os pendentes do resumo e dos motivos diferem")
 
 
-def carregar(conn, dados: dict[str, list[tuple]], *, apply: bool, log=print) -> dict[str, int]:
-    """Apaga e recarrega tudo numa transação. Confere as contagens antes de confirmar."""
+def _anos(dados: dict[str, list[tuple]]) -> range:
+    """Os anos que a nova carga cobre, do `anos` dos metadados ("2025-2026")."""
+    valor = dict(dados["publico.metadados"])["anos"]
+    inicio, _, fim = valor.partition("-")
+    return range(int(inicio), int(fim or inicio) + 1)
+
+
+def estado_novo(dados: dict[str, list[tuple]]) -> dict[str, set[tuple]]:
+    """Quem tem cada dado na carga que vai ser gravada."""
+    estado = {}
+    for nome, (tabela, chave, preenchida) in GUARDA.items():
+        colunas = TABELAS[tabela]
+        posicoes = [colunas.index(c) for c in chave]
+        filtro = colunas.index(preenchida) if preenchida else None
+        estado[nome] = {
+            tuple(linha[i] for i in posicoes)
+            for linha in dados[tabela]
+            if filtro is None or linha[filtro] is not None
+        }
+    estado["senadores"] = {(linha[0],) for linha in dados["publico.senadores"]}
+    return estado
+
+
+def estado_no_ar(cur) -> dict[str, set[tuple]]:
+    """Quem tem cada dado no banco agora, antes de apagar (mesma transação)."""
+    estado = {}
+    for nome, (tabela, chave, preenchida) in GUARDA.items():
+        sql = f"SELECT DISTINCT {', '.join(chave)} FROM {tabela}"
+        if preenchida:
+            sql += f" WHERE {preenchida} IS NOT NULL"
+        estado[nome] = {tuple(linha) for linha in cur.execute(sql).fetchall()}
+    senadores = cur.execute("SELECT cod_senador FROM publico.senadores").fetchall()
+    estado["senadores"] = {tuple(linha) for linha in senadores}
+    return estado
+
+
+def quedas(antes: dict[str, set[tuple]], depois: dict[str, set[tuple]], anos: range) -> list[str]:
+    """Os dados em que mais de 5% dos senadores que continuam perderiam o que tinham (D058).
+
+    Quem saiu da lista não conta (D026), nem um ano que a nova carga já não cobre (D048).
+    """
+    continuam = {cod for (cod,) in antes["senadores"] & depois["senadores"]}
+    if not continuam:
+        return []
+    limite = MAX_FAILURE_RATE * len(continuam)
+    avisos = []
+    for nome, (_tabela, chave, _preenchida) in GUARDA.items():
+        com_ano = "ano" in chave
+
+        def conta(item: tuple, com_ano: bool = com_ano) -> bool:
+            return item[0] in continuam and (not com_ano or item[1] in anos)
+
+        perdidos = {item for item in antes[nome] - depois[nome] if conta(item)}
+        senadores = {item[0] for item in perdidos}
+        if len(senadores) > limite:
+            avisos.append(
+                f"{nome}: {len(senadores)} de {len(continuam)} senadores que continuam "
+                "perderiam o dado"
+            )
+    return avisos
+
+
+def carregar(
+    conn,
+    dados: dict[str, list[tuple]],
+    *,
+    apply: bool,
+    log=print,
+    aceitar_queda: bool = False,
+) -> dict[str, int]:
+    """Apaga e recarrega tudo numa transação. Confere as contagens antes de confirmar.
+
+    Antes de apagar, a guarda (D058) compara o que está no ar com o que vai ser gravado.
+    """
     try:
         with conn.cursor() as cur:
+            avisos = quedas(estado_no_ar(cur), estado_novo(dados), _anos(dados))
+            if avisos and not aceitar_queda:
+                raise CargaError(
+                    "a carga derrubaria dados que estão no ar (guarda da D058); nada foi "
+                    "gravado e o site continua com os dados anteriores:\n  "
+                    + "\n  ".join(avisos)
+                    + "\nConfira a causa. Se a queda for legítima, rode com --aceitar-queda."
+                )
+            for aviso in avisos:
+                log(f"  queda aceita: {aviso}")
             cur.execute("TRUNCATE " + ", ".join(TABELAS))
             for tabela, colunas in TABELAS.items():
                 linhas = dados[tabela]
@@ -386,7 +490,15 @@ def carregar(conn, dados: dict[str, list[tuple]], *, apply: bool, log=print) -> 
     return {tabela: len(dados[tabela]) for tabela in TABELAS}
 
 
-def run(sqlite_path: Path, url: str, *, apply: bool, agora: datetime | None = None, log=print):
+def run(
+    sqlite_path: Path,
+    url: str,
+    *,
+    apply: bool,
+    agora: datetime | None = None,
+    log=print,
+    aceitar_queda: bool = False,
+):
     if not sqlite_path.exists():
         raise CargaError(f"não achei o banco limpo em {sqlite_path}; rode a limpeza antes")
     with closing(sqlite3.connect(f"file:{sqlite_path}?mode=ro", uri=True)) as db:
@@ -397,7 +509,7 @@ def run(sqlite_path: Path, url: str, *, apply: bool, agora: datetime | None = No
     log("Modo: GRAVAR" if apply else "Modo: ensaio (tudo é desfeito no fim)")
     conn = conectar(url)
     try:
-        resumo = carregar(conn, dados, apply=apply, log=log)
+        resumo = carregar(conn, dados, apply=apply, log=log, aceitar_queda=aceitar_queda)
     finally:
         conn.close()
     log(
@@ -416,9 +528,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--apply", action="store_true", help="grava de verdade (sem isto, só ensaia)"
     )
+    parser.add_argument(
+        "--aceitar-queda",
+        action="store_true",
+        help="grava mesmo que a guarda (D058) acuse queda; só depois de conferir a causa",
+    )
     args = parser.parse_args(argv)
     try:
-        run(args.banco, url_do_ambiente("DATABASE_URL_CARGA"), apply=args.apply)
+        run(
+            args.banco,
+            url_do_ambiente("DATABASE_URL_CARGA"),
+            apply=args.apply,
+            aceitar_queda=args.aceitar_queda,
+        )
     except (CargaError, BancoError) as error:
         print(f"erro: {error}", file=sys.stderr)
         return 1

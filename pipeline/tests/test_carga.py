@@ -294,10 +294,14 @@ class Cursor:
     def fetchone(self):
         return self.resposta
 
+    def fetchall(self):
+        return self.conn.no_ar.get(self.conn.pedidos[-1], [])
+
 
 class Conexao:
-    def __init__(self, desvio=0):
+    def __init__(self, desvio=0, no_ar=None):
         self.pedidos, self.contagens, self.eventos, self.desvio = [], {}, [], desvio
+        self.no_ar = no_ar or {}  # o que o banco "tem agora", por consulta
 
     def cursor(self):
         return Cursor(self)
@@ -315,8 +319,10 @@ class Conexao:
 def test_ensaio_apaga_e_recarrega_mas_desfaz(dados):
     conn = Conexao()
     resumo = carga.carregar(conn, dados, apply=False, log=lambda _: None)
-    assert conn.pedidos[0].startswith("TRUNCATE publico.senadores")
-    assert "interno.verificacoes" in conn.pedidos[0]
+    truncate = [p for p in conn.pedidos if p.startswith("TRUNCATE")]
+    assert truncate == [conn.pedidos[len(carga.GUARDA) + 1]]  # depois de ler o que está no ar
+    assert truncate[0].startswith("TRUNCATE publico.senadores")
+    assert "interno.verificacoes" in truncate[0]
     assert conn.eventos == ["rollback"]
     assert resumo["publico.senadores"] == 3
 
@@ -356,3 +362,137 @@ def test_run_nao_mostra_a_senha(tmp_path, monkeypatch):
     carga.run(arquivo, url, apply=False, agora=AGORA, log=linhas.append)
     texto = "\n".join(linhas)
     assert "ep-x.neon.tech" in texto and "segredo" not in texto
+
+
+# --- guarda antes de gravar (D058) --------------------------------------------
+def estado(senadores=range(1, 82), **dados):
+    base = {nome: set() for nome in carga.GUARDA}
+    base.update(dados)
+    base["senadores"] = {(c,) for c in senadores}
+    return base
+
+
+def com_salario(codigos):
+    return {(c,) for c in codigos}
+
+
+def test_estado_novo_le_quem_tem_cada_dado(dados):
+    novo = carga.estado_novo(dados)
+    assert novo["senadores"] == {(1,), (2,), (3,)}
+    assert novo["verba"] == {(1, 2020)}
+    assert novo["fornecedores"] == {(1, 2020)}
+    assert novo["salário"] == {(1,)}
+    assert novo["equipe"] == {(1,)}
+    assert novo["endereço"] == {(1,), (2,)}
+    assert novo["telefones"] == {(1,)}
+    assert novo["e-mail"] == {(1,)}
+    assert novo["foto"] == {(1,)}
+    assert novo["mandato"] == {(1,), (2,)}
+    assert novo["moradia"] == {(1, 2026), (3, 2026)}
+
+
+def test_estado_no_ar_pergunta_so_quem_tem_o_dado_preenchido():
+    sql_email = "SELECT DISTINCT cod_senador FROM publico.contato WHERE email IS NOT NULL"
+    sql_verba = "SELECT DISTINCT cod_senador, ano FROM publico.despesas_mensais"
+    conn = Conexao(
+        no_ar={
+            sql_email: [(7,)],
+            sql_verba: [(7, 2026), (8, 2025)],
+            "SELECT cod_senador FROM publico.senadores": [(7,), (8,)],
+        }
+    )
+    with conn.cursor() as cur:
+        no_ar = carga.estado_no_ar(cur)
+    assert no_ar["e-mail"] == {(7,)}
+    assert no_ar["verba"] == {(7, 2026), (8, 2025)}
+    assert no_ar["senadores"] == {(7,), (8,)}
+    assert no_ar["salário"] == set()
+    assert all(p.startswith("SELECT") for p in conn.pedidos)
+
+
+def test_sem_queda_nao_avisa():
+    antes = estado(**{"salário": com_salario(range(1, 78))})
+    assert carga.quedas(antes, antes, range(2025, 2027)) == []
+
+
+def test_ate_quatro_perdas_em_81_passam():
+    antes = estado(**{"salário": com_salario(range(1, 78))})
+    depois = estado(**{"salário": com_salario(range(5, 78))})
+    assert carga.quedas(antes, depois, range(2025, 2027)) == []
+
+
+def test_cinco_perdas_em_81_acusam_e_dizem_o_dado():
+    antes = estado(**{"salário": com_salario(range(1, 78))})
+    depois = estado(**{"salário": com_salario(range(6, 78))})
+    avisos = carga.quedas(antes, depois, range(2025, 2027))
+    assert len(avisos) == 1 and avisos[0].startswith("salário: 5 de 81")
+
+
+def test_salario_sumir_de_todos_acusa():
+    antes = estado(**{"salário": com_salario(range(1, 78))})
+    assert carga.quedas(antes, estado(), range(2025, 2027))
+
+
+def test_quem_saiu_da_lista_nao_conta_como_perda():
+    # A virada de 2027: 54 saem, e os 27 que continuam mantêm o dado.
+    antes = estado(**{"equipe": com_salario(range(1, 82))})
+    depois = estado(senadores=range(55, 136), equipe=com_salario(range(55, 136)))
+    assert carga.quedas(antes, depois, range(2026, 2028)) == []
+
+
+def test_ganhar_dado_ou_senador_novo_nao_acusa():
+    antes = estado(**{"salário": com_salario(range(1, 70))})
+    depois = estado(senadores=range(1, 90), **{"salário": com_salario(range(1, 90))})
+    assert carga.quedas(antes, depois, range(2025, 2027)) == []
+
+
+def test_ano_que_saiu_do_projeto_nao_conta_como_perda():
+    antes = estado(verba={(c, a) for c in range(1, 82) for a in (2025, 2026)})
+    depois = estado(verba={(c, a) for c in range(1, 82) for a in (2026, 2027)})
+    assert carga.quedas(antes, depois, range(2026, 2028)) == []
+
+
+def test_perder_um_ano_que_continua_acusa():
+    antes = estado(verba={(c, a) for c in range(1, 82) for a in (2025, 2026)})
+    depois = estado(verba={(c, 2025) for c in range(1, 82)})
+    avisos = carga.quedas(antes, depois, range(2025, 2027))
+    assert avisos and avisos[0].startswith("verba: 81 de 81")
+
+
+def test_conta_senadores_e_nao_linhas():
+    # Três senadores perdem os dois anos: 6 linhas, mas 3 senadores (abaixo de 5% de 81).
+    todos = {(c, a) for c in range(1, 82) for a in (2025, 2026)}
+    antes = estado(verba=todos)
+    depois = estado(verba={(c, a) for c, a in todos if c > 3})
+    assert carga.quedas(antes, depois, range(2025, 2027)) == []
+
+
+def test_banco_vazio_nao_tem_o_que_perder():
+    assert carga.quedas(estado(senadores=()), estado(), range(2025, 2027)) == []
+
+
+def test_carga_com_queda_nao_apaga_nada_e_desfaz(dados, monkeypatch):
+    antes = estado(senadores=(1, 2, 3), **{"salário": {(1,), (2,), (3,)}})
+    monkeypatch.setattr(carga, "estado_no_ar", lambda cur: antes)
+    conn = Conexao()
+    with pytest.raises(carga.CargaError, match="salário: 2 de 3"):
+        carga.carregar(conn, dados, apply=True, log=lambda _: None)
+    assert not any(p.startswith("TRUNCATE") for p in conn.pedidos)
+    assert "commit" not in conn.eventos and conn.eventos[-1] == "rollback"
+
+
+def test_aceitar_queda_grava_e_registra_o_aviso(dados, monkeypatch):
+    antes = estado(senadores=(1, 2, 3), **{"salário": {(1,), (2,), (3,)}})
+    monkeypatch.setattr(carga, "estado_no_ar", lambda cur: antes)
+    conn, linhas = Conexao(), []
+    carga.carregar(conn, dados, apply=True, log=linhas.append, aceitar_queda=True)
+    assert conn.eventos == ["commit"]
+    assert any("queda aceita: salário" in linha for linha in linhas)
+
+
+def test_linha_de_comando_tem_a_opcao_de_aceitar_a_queda(monkeypatch):
+    chamadas = []
+    monkeypatch.setattr(carga, "url_do_ambiente", lambda nome: "postgresql://h/d")
+    monkeypatch.setattr(carga, "run", lambda *a, **k: chamadas.append(k))
+    assert carga.main(["--aceitar-queda"]) == 0
+    assert chamadas[0]["aceitar_queda"] is True and chamadas[0]["apply"] is False

@@ -11,7 +11,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 
 ## Índice
 
-| # | Decisão | Situação em 30/11/2026 |
+| # | Decisão | Situação em 03/12/2026 |
 |---|---|---|
 | D001 | Python para pipeline, análise e API | Vale |
 | D002 | PostgreSQL no Neon como banco | Vale |
@@ -49,7 +49,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D034 | Limpeza com validação, em SQLite local, sem nome nem documento de pessoa física | Vale |
 | D035 | Verificação automática da cota por categoria, na mesma foto dos dados | Vale (hoje só para o ano atual e o anterior, D048) |
 | D036 | Verificação automática da equipe do gabinete, por vínculo | Vale (a consequência foi substituída pela D037) |
-| D037 | Exibição por tipo de dado e freio de segurança | Vale |
+| D037 | Exibição por tipo de dado e freio de segurança | Vale (no salário, o freio conta só os prováveis defeitos, D058) |
 | D038 | Documento público de divergências, com prova em imagem | Vale |
 | D039 | Verificação automática da moradia, mês a mês | Vale |
 | D040 | Verificação automática do contato do gabinete | Vale |
@@ -70,6 +70,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050) |
 | D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
 | D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; verba, fornecedores, cadastro, foto e tela conferidos de forma independente; faltam o portal, o salário líquido e a repetibilidade) |
+| D058 | Freio do salário por causa da falha e guarda antes de gravar | Aceita (03/12/2026; implementada, ainda sem rodar com dados novos) |
 
 ---
 
@@ -464,6 +465,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Implementação:** a coluna `exibir` da tabela `verificacao_equipe` no banco limpo. Quem ler o banco (a API e o site) usa `exibir`, e **trata a ausência da tabela como "não verificado"**.
 - **Altera:** a consequência da D036 e o texto da regra de tudo ou nada na D025 (que continua valendo para dados que comparam).
 - **Status:** aceita.
+- **Atualização (03/12/2026):** no **salário**, o freio passou a contar só as falhas que podem ser defeito nosso ou mudança do Senado; e a carga ganhou uma guarda contra quedas em relação ao que está no ar. Ver a [D058](#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar).
 - **Atualização (19/11/2026):** "o gabinete oculto é listado na página Verificações" passa a valer **em contagem**: a página mostra quantos ficaram ocultos em cada verificação, com um motivo de uma lista fechada. **Nomes de senadores só aparecem na seção de divergências**, onde há prova em imagem ([D038](#d038-documento-público-de-divergências-com-prova-em-imagem)), o que concilia esta decisão com o `escopo.md` §4.5. Ver [D042](#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível).
 
 ## D038: Documento público de divergências, com prova em imagem
@@ -532,6 +534,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Limites:** (1) fonte única do valor. (2) A identificação vem do HTML do portal, que pode mudar; se mudar, o senador cai em `sem_explicacao`. (3) Suplentes que assumem no meio do mês têm folhas parciais e ficam ocultos até a folha completa. (4) Prova consistência e identidade, não é auditoria (D027). (5) O site não diz se o valor está dentro ou fora de qualquer regra (D024).
 - **Altera:** a ligação da D016 (nome completo da lista legislativa).
 - **Status:** aceita.
+- **Atualização (03/12/2026):** os dois pontos que a correção abaixo deixou em aberto foram decididos na [D058](#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar) (freio por causa e guarda antes de gravar).
 - **Correção (01/12/2026): o mês da folha é o mais recente que tem folha normal.** Até aqui o pipeline escolhia o mês mais recente com **qualquer** linha. Em 01/12/2026 a API já trazia a folha de 12/2026 (10.191 linhas, **todas suplementares**, a do 13º), sem a normal. Um ensaio sem gravar, com as funções do pipeline, mostrou o efeito: **0 de 81** passavam (80 por "0 folhas normais no mês" e 1 por "desligado"), e o salário sumiria do site para todos pelo freio da [D037](#d037-exibição-por-tipo-de-dado-e-freio-de-segurança). Com a folha de 11/2026 o resultado é o de 30/11: **77 de 81**. Agora `fetch_folha` só aceita um mês que tenha ao menos uma linha de folha normal (até 3 meses para trás, como antes), e recusa a coleta se nenhum tiver. **Não resolve:** o freio de 5% ainda conta falhas legítimas (folha suplementar com valores, duas matrículas, desligado) junto com defeitos nossos, e nada avisa quando o salário some de muitos senadores de uma vez. Os dois pontos ficam para decisões à parte, antes da atualização diária.
 
 ## D042: Banco no Neon, só dados agregados, dois esquemas e carga repetível
@@ -815,4 +818,20 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   3. **Salário:** o README diz que o valor tem uma fonte só e cinco provas internas, e a conferência por amostra feita por uma pessoa complementa. O pedido ao Senado fica opcional.
   4. **O verificador do portal não bloqueia a publicação** ([prova.md](prova.md#ordem-de-construção)): o site pode ir ao ar com as camadas que não dependem do portal, dizendo no README o que ainda falta.
   5. **Texto do README:** "o site mostra o que o Senado publica", e não "os dados estão corretos".
+- **Status:** aceita.
+
+## D058: Freio do salário por causa da falha e guarda antes de gravar
+
+- **Contexto:** o freio de segurança da [D037](#d037-exibição-por-tipo-de-dado-e-freio-de-segurança) esconde um dado descritivo de todos quando mais de 5% dos senadores falham. A ideia é que muitas falhas juntas indicam um defeito nosso ou uma mudança do Senado. No salário, porém, ele contava também falhas em que **o próprio Senado publica um fato que impede a ligação**. Em 30/11/2026 os 4 senadores sem salário eram todos desse tipo (3 com folha suplementar com valores e 1 que o portal informa como desligado): 4,9%, a **um caso** de o salário sumir de todos, sem defeito nenhum. Em 01/12/2026 a folha suplementar de dezembro mostrou outra falha, de outra natureza, que zeraria o salário de todos ([D041](#d041-verificação-automática-do-salário-pela-identidade-do-senador), já corrigida). Por último, nada impedia que uma carga com um dado derrubado apagasse da nuvem o que estava certo: a carga apaga e regrava tudo ([D043](#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)). A andamento de 01/12/2026 pedia as duas decisões antes da rotina diária.
+- **Decisão (03/12/2026, do mantenedor):**
+  1. **Freio por causa, no salário.** Cada falha recebe uma causa. **Não contam** para o freio as falhas em que o Senado publica um fato que impede a ligação: folha suplementar com valores no mês, duas ou mais matrículas com o mesmo nome na folha, e vínculo diferente de "parlamentar" ou situação diferente de "ativo" (por exemplo, "desligado"). **Contam** as que podem ser defeito nosso ou mudança do Senado: erro de coleta, página sem o link de subsídios ou fora do formato, nome civil fora da folha, UF diferente, mês sem folha normal para o senador, líquido que não é a soma dos componentes, valor não positivo e folha em formato inesperado. **Quem falha, por qualquer causa, continua sem salário**; muda só o que pode esconder o salário de todos. O limite continua 5%.
+  2. **Guarda antes de gravar, na carga.** Dentro da mesma transação, **antes de apagar as tabelas**, a carga lê quem tem cada dado no ar (verba e fornecedores por ano, salário, equipe, endereço, telefones, e-mail, foto, mandato e moradia por ano) e compara com o que vai gravar. Se, em algum dado, **mais de 5% dos senadores que continuam em exercício** perderiam o que tinham, **nada é gravado**: a carga explica qual dado caiu, o site continua com os dados anteriores, e só `--aceitar-queda`, depois de alguém conferir a causa, grava mesmo assim. Vale também no ensaio, que mostra a queda antes de qualquer gravação.
+     - **Não conta como perda:** quem saiu da lista ([D026](#d026-só-senadores-em-exercício); em fevereiro de 2027 até 54 podem sair de uma vez), um ano que a nova carga já não cobre (a virada do ano, [D048](#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), ganhar um dado e senador novo.
+     - **Conta senadores, e não linhas:** um senador que perde os dois anos da verba é uma perda.
+  3. **Pedidos ao portal:** contato, moradia e salário passam a pedir as páginas do portal de transparência com **2 pedidos simultâneos**, e não 8 (`PORTAL_WORKERS`, em `config.py`). O host dessas páginas mostra uma verificação de segurança a quem pede o `robots.txt` ([D057](#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)), e a rotina diária vai repetir esses pedidos todo dia. As APIs de dados abertos continuam com 8.
+- **Por quê:** o freio existe para pegar defeito nosso, e não para punir o site por um fato que o Senado publica; separar as causas é o que a moradia já fazia com o `pendente` ([D039](#d039-verificação-automática-da-moradia-mês-a-mês)). A guarda cobre o que o freio não vê: uma queda **entre um dia e o outro**, inclusive de uma causa que o freio não conta (se o Senado trocasse "ATIVO" por outra palavra para todos, cada senador cairia em "situação diferente", que não conta no freio, mas a guarda acusaria a queda). Comparar só quem continua evita que a troca de mandatos trave a carga.
+- **Descartado:** subir o limite do freio (esconderia defeitos de verdade); tirar o freio do salário (um defeito nosso poderia mostrar valores errados de quem passou nas provas por acaso); a guarda comparar o total de linhas (a saída de senadores e a virada do ano dariam falsos alarmes); uma migração para guardar a causa da falha no banco (a causa aparece na saída do comando e no texto do `detalhe`, que já fica no esquema interno).
+- **Limites:** os dois 5% são um julgamento, como o da D037, e não um número pesquisado. A classificação das causas foi feita com o que se conhece até 01/12/2026; uma causa nova cai em "conta no freio", que é o lado seguro. A guarda compara com **o que está no ar**, e não com um histórico: uma queda lenta, de poucos senadores por dia, passa por ela. A guarda só funciona se a rotina diária parar quando a carga recusar (a rotina ainda não existe).
+- **Testes:** 16 casos novos no salário (cada causa classificada, e o freio com fatos do Senado e defeitos misturados) e 15 na carga (leitura do que está no ar, limites de 4 e 5 em 81, saída de senadores, virada do ano, contagem por senador, a carga que não apaga nada quando a guarda recusa e a opção `--aceitar-queda`). Cada regra foi estragada de propósito, e os testes acusaram; uma mutação (contar linhas em vez de senadores) passou na primeira rodada, e o teste foi reforçado até acusá-la. 464 testes no total (eram 433).
+- **Não verificado:** a guarda contra o banco de verdade (só com o banco falso dos testes). O pipeline **não foi rodado** com a folha de 11/2026 desde a correção de 01/12/2026, nem com estas regras. A próxima carga mostra o resultado real, e só acontece com o OK do mantenedor.
 - **Status:** aceita.
