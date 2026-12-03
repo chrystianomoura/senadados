@@ -132,7 +132,7 @@ export function PerfilPagina({
           <div className="quem">
             <h1>{nome}</h1>
             <div className="tags">
-              <span className="tag">{nomePartido(perfil.partido)}</span>
+              <span className="tag partido">{nomePartido(perfil.partido)}</span>
               <span className="tag">
                 {perfil.uf} · {nomeEstado(perfil.uf)}
               </span>
