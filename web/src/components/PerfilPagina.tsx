@@ -525,6 +525,11 @@ export function PerfilPagina({
               Sobre os dados: de onde vêm e o que as palavras significam
             </Link>
           </p>
+          <p>
+            <Link href={comOrigem("/verificacoes/", { slug: perfil.slug, ano: ano === padrao ? null : ano })}>
+              Verificações: o que conferimos e o que ficou de fora
+            </Link>
+          </p>
         </div>
         <Rodape />
       </main>
