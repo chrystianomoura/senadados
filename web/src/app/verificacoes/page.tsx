@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Cabecalho } from "@/components/base";
 import { Rodape } from "@/components/Rodape";
-import { LinkComOrigem, Voltar } from "@/components/Voltar";
+import { LinkComOrigem } from "@/components/Voltar";
 import { CAPTURADO_EM, CASOS } from "@/lib/divergencias";
 import { destinos, metadados, verificacoes } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
@@ -24,9 +24,8 @@ export default function PaginaVerificacoes() {
 
   return (
     <>
-      <Cabecalho />
+      <Cabecalho volta={paraVoltar} />
       <main id="conteudo" className="verif">
-        <Voltar destinos={paraVoltar} />
         <h1>Verificações</h1>
         <p className="lead">
           O Senadados só mostra um número quando as publicações do Senado concordam entre si. Aqui está o
@@ -142,7 +141,6 @@ export default function PaginaVerificacoes() {
             <p className="no-site"><b>O que aparece no Senadados:</b> {c.noSite}</p>
           </section>
         ))}
-        <Voltar destinos={paraVoltar} />
       </main>
       <Rodape />
     </>

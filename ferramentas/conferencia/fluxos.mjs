@@ -1,6 +1,6 @@
 // Usa o site como uma pessoa usaria, num Chrome sem janela, com cliques de verdade: busca e filtros da página
 // inicial, troca de ano em todos os perfis, comparação de todos os senadores (em pares, nos dois anos, com os
-// números conferidos nos dados), seta de voltar, botões "Voltar", atalhos, cabeçalho, copiar o link, teclado e
+// números conferidos nos dados), seta de voltar (também em "Sobre os dados" e "Verificações"), atalhos, cabeçalho, copiar o link, teclado e
 // endereços que não existem. Cada fluxo roda no celular (320 e 375) e no computador (1280).
 //
 // Uso, depois de `npm run build` em web/:  node ferramentas/conferencia/fluxos.mjs
@@ -326,15 +326,15 @@ const FLUXOS = {
         await aba.js("for (const d of document.querySelectorAll('details')) d.open = true");
         await marca();
         await clica(seletor, `o link do perfil para ${destino}`);
-        await espera(`location.pathname === '${destino}' && !location.search && document.querySelector('.volta a')`, "abrir a página sem a origem no endereço");
+        await espera(`location.pathname === '${destino}' && !location.search && document.querySelector('header.top .seta')`, "abrir a página sem a origem no endereço");
         await dorme(300);
-        await clica(".volta a", "o botão Voltar");
-        await espera(`location.pathname === '${perfil}'`, "o botão Voltar levar ao perfil");
+        await clica("header.top .seta", "a seta de voltar");
+        await espera(`location.pathname === '${perfil}'`, "a seta levar ao perfil");
         await semRecarregar(`ida e volta de ${destino}`);
       } else itens.push({ tipo: "aviso", onde, texto: `o perfil não tem link para ${destino}` });
       await abre(destino);
-      await clica(".volta a", "o botão Voltar na página aberta direto");
-      await espera("location.pathname === '/'", "o botão Voltar levar ao início");
+      await clica("header.top .seta", "a seta na página aberta direto");
+      await espera("location.pathname === '/'", "a seta levar ao início");
       await abre(destino);
       const atalhos = await aba.js("[...new Set([...document.querySelectorAll('main a[href^=\"#\"]')].map((a) => a.getAttribute('href')))]");
       for (const href of atalhos) {

@@ -57,9 +57,16 @@ export function SetaVoltar() {
         }
       }}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M19 12H5M11 18l-6-6 6-6" />
-      </svg>
+      <DesenhoSeta />
     </Link>
+  );
+}
+
+/** O desenho da seta, o mesmo em todas as páginas que têm volta (D055, D052). */
+export function DesenhoSeta() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M19 12H5M11 18l-6-6 6-6" />
+    </svg>
   );
 }
