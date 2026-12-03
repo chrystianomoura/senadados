@@ -20,7 +20,7 @@ const PERGUNTAS = `${PORTAL}/perguntas-frequentes-1/sobre-os-senadores`;
 const LEGISLACAO = "https://www25.senado.leg.br/web/atividade/legislacao";
 
 /** Dia em que as frases do Senado citadas aqui foram lidas nas páginas dele. Muda junto com elas. */
-const FRASES_LIDAS_EM = "30/11/2026";
+const FRASES_LIDAS_EM = "03/12/2026";
 
 const FONTES = [
   {

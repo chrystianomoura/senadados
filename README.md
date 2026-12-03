@@ -6,13 +6,13 @@ O Senado Federal publica quanto cada senador usa da verba do mandato e quem rece
 
 Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não julga se algo está dentro ou fora da lei, e **só mostra o que se comprova** nos dados do próprio Senado.
 
-## Em que pé está (30/11/2026)
+## Em que pé está (03/12/2026)
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados | Teste completo (rodado em parte) e publicação do site |
+| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | Parte manual do teste e publicação do site (o Lighthouse roda depois de publicar) |
 | Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
-| Banco de dados na nuvem (Neon), com os dados de 03/12 | Atualização diária automática (hoje é feita à mão) |
+| Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Atualização diária automática (hoje é feita à mão) |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
 O site **ainda não está publicado**. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
@@ -75,7 +75,7 @@ Todo número tem origem oficial, uma consulta que o reproduz e uma data. Quando 
 - Uma informação **de cada senador** (contato, equipe) aparece para quem foi provado. Se falhar em mais de 5% deles, some para todos, porque o problema provavelmente é nosso ou do serviço do Senado.
 - O que não se comprova **não é mostrado**, sem selos na tela. A página "Verificações" diz quantos casos ficaram de fora.
 
-Exemplo, em 30/11/2026: na verba de 2026, 73 senadores com valores batem no centavo, e os outros 7 diferem só por despesas sem categoria, que o resumo do Senado não conta.
+Exemplo, em 03/12/2026: na verba de 2026, 73 senadores com valores batem no centavo, e os outros 7 diferem só por despesas sem categoria, que o resumo do Senado não conta.
 
 ## Como rodar
 

@@ -3,7 +3,7 @@
 // só caso que toca dado que o site mostra: os de 2008, 2009 e 2024 saíram com a regra dos dois anos (D048).
 
 /** Dia em que as imagens e os números dos casos foram capturados de novo. Muda junto com as imagens. */
-export const CAPTURADO_EM = "30/11/2026";
+export const CAPTURADO_EM = "03/12/2026";
 
 export interface Imagem {
   arquivo: string;
@@ -33,7 +33,7 @@ export const CASOS: Caso[] = [
         imagens: [{ arquivo: "01-portal-camilo-pessoal.png", alt: "Tela do portal de transparência: gabinete do senador Camilo Santana com 27 pessoas, todas comissionadas" }],
       },
       {
-        texto: "Na exportação da mesma página, gerada às 17h41 de 30/11/2026, o gabinete tem 28 pessoas: 27 comissionadas e 1 efetiva.",
+        texto: "Na exportação da mesma página, gerada às 19h49 de 03/12/2026, o gabinete tem 28 pessoas: 27 comissionadas e 1 efetiva.",
         imagens: [{ arquivo: "02-exportacao-camilo-pessoal.png", alt: "Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 28 pessoas, sendo 27 comissionadas e 1 efetiva" }],
       },
     ],
@@ -65,11 +65,11 @@ export const CASOS: Caso[] = [
     onde: "Página “Recursos Utilizados em 2026” do senador Hamilton Mourão, bloco “Cotas”, e o arquivo oficial de despesas de 2026.",
     blocos: [
       {
-        texto: "A tela mostra um total de cota de R$ 449.042,12, somando as sete categorias.",
-        imagens: [{ arquivo: "09-portal-mourao-2026.png", alt: "Tela do portal de transparência: cota de 2026 do senador Hamilton Mourão, com total de R$ 449.042,12" }],
+        texto: "A tela mostra um total de cota de R$ 462.386,11, somando as sete categorias.",
+        imagens: [{ arquivo: "09-portal-mourao-2026.png", alt: "Tela do portal de transparência: cota de 2026 do senador Hamilton Mourão, com total de R$ 462.386,11" }],
       },
       {
-        texto: "O arquivo oficial de 2026 soma R$ 484.042,12 para o mesmo senador. A diferença, de R$ 35.000,00, é exatamente a soma de 10 linhas em que a categoria da despesa está em branco.",
+        texto: "O arquivo oficial de 2026 soma R$ 497.386,11 para o mesmo senador. A diferença, de R$ 35.000,00, é exatamente a soma de 10 linhas em que a categoria da despesa está em branco.",
         imagens: [{ arquivo: "10-arquivo-mourao-2026.png", alt: "Linhas do arquivo oficial com categoria em branco para o senador Hamilton Mourão e a conta da diferença" }],
       },
     ],

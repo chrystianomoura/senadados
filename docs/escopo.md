@@ -2,7 +2,7 @@
 
 O que o Senadados vai entregar, tela por tela, e em que ordem. Este documento se baseia nos dados **medidos** (veja [fontes-de-dados.md](fontes-de-dados.md)) e nas decisões já tomadas (veja [decisoes.md](decisoes.md)). Onde algo ainda não foi verificado, está escrito.
 
-**Status:** escrito em 11/11/2026 e atualizado em 30/11/2026 (comparação de dois senadores, retratos da home com link, página "Sobre os dados", fim do ranking e do canal para reportar erro). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-03122026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
+**Status:** escrito em 11/11/2026 e atualizado em 03/12/2026 (antes, em 30/11: comparação de dois senadores, retratos da home com link, página "Sobre os dados", fim do ranking e do canal para reportar erro; em 03/12: os números do dia e a seta de voltar em "Sobre os dados" e "Verificações"). Os números do dia ficam em um lugar só, [andamento.md](andamento.md#o-que-está-provado-hoje-03122026). Muda conforme o projeto avançar; cada mudança relevante vira uma decisão registrada.
 
 ---
 
@@ -35,7 +35,7 @@ Regras que valem para todas as telas:
 
 Só os **senadores em exercício**, definidos todo dia pela lista oficial do Senado ([D026](decisoes.md#d026-só-senadores-em-exercício)).
 
-- **Em 30/11/2026:** 81 (70 titulares e 11 suplentes). Wellington Dias saiu da lista e Jussara Lima entrou; quem sai deixa o site e o banco, como a D026 manda.
+- **Em 03/12/2026:** 81 (70 titulares e 11 suplentes), os mesmos de 30/11, quando Wellington Dias saiu da lista e Jussara Lima entrou; quem sai deixa o site e o banco, como a D026 manda.
 - **Quando entra:** assim que aparece na lista. A página mostra "sem dados ainda" até haver dados.
 - **Quando sai:** deixa o site e a API no dia em que sai da lista. Em fevereiro de 2027, 54 mandatos terminam, então até 54 páginas podem sair de uma vez, dependendo de quem for reeleito.
 - **Histórico:** só o ano atual e o anterior, com troca de ano na página do senador ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Antes de 23/11/2026 era de 2008 em diante.
@@ -125,7 +125,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 2. **Anos sem fornecedor:** o bloco "Quem vendeu ou prestou serviço" só existe nos anos processados, o atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 e 2009, em que o dado não existia, saíram do escopo.
 3. **Pessoas físicas:** nunca com nome nem CPF; sempre agrupadas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
 4. **Equipe:** só números, nunca nomes ([D007](decisoes.md#d007-equipe-do-gabinete-só-em-números)).
-5. **Linhas sem categoria:** aparecem como "Sem categoria". O total da verba inclui essas linhas, e o site explica que o resumo do Senado não as conta (em 30/11/2026: 65 linhas, R$ 174.640,78 em 2026, entre os senadores em exercício).
+5. **Linhas sem categoria:** aparecem como "Sem categoria". O total da verba inclui essas linhas, e o site explica que o resumo do Senado não as conta (em 03/12/2026: 65 linhas, R$ 174.640,78 em 2026, entre os senadores em exercício).
 6. **Valores negativos:** somados normalmente, com a nota. A causa não foi confirmada.
 7. **Dado que não se comprova:** não aparece, e nunca é preenchido com estimativa. A página "Verificações" diz o que está pendente.
 8. **Nenhum termo jurídico:** o site não usa "legal", "ilegal", "irregular" nem "teto".
@@ -202,7 +202,7 @@ Metas a medir, não resultados já obtidos:
 | Item | Situação | O que fazer |
 |---|---|---|
 | Moradia: 3 casos pendentes (03/12/2026; eram 5 em 30/11) | Em 30/11 a causa provável era a página mensal ir só até outubro. **Em 03/12 ela já vai até novembro, e os 3 continuam**: para eles, a diferença de período não explica | A verificação diária reconfere. A causa desses 3 **não foi investigada** |
-| Salário | 4 sem explicação em 30/11/2026: 3 com folha suplementar com valores e 1 que o portal informa como desligado. Desde 03/12/2026 esses casos **não contam para o freio de 5%** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)), porque são fatos que o Senado publica | Ficam sem salário; a verificação diária reconfere |
+| Salário | 4 sem explicação em 03/12/2026 (os mesmos de 30/11): 3 com folha suplementar com valores e 1 que o portal informa como desligado. Desde 03/12/2026 esses casos **não contam para o freio de 5%** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)), porque são fatos que o Senado publica | Ficam sem salário; a verificação diária reconfere |
 | Equipe | **Verificada por gabinete**: 80 de 81 idênticos em 03/12/2026 (78 em 30/11; 77 em 23/11; 80 em 18/11). Sem explicação: Camilo Santana (1 efetivo a mais no resumo) | Perguntar ao Senado; quando explicarem, o gabinete aparece sozinho na próxima verificação |
 | Cota de outros anos | **Feito em 18/11/2026** ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)): 2010 a 2026 batiam e 2008 e 2009 não (o resumo de 2008 estava vazio e o de 2009 era menor que as despesas); **desde 23/11/2026 esses anos não são mais processados** (D048) | Nenhuma: os anos antigos saíram do escopo |
 | Linhas sem categoria | O Senado não explica por que o resumo as deixa de fora | Perguntar pelo canal oficial; mostrar com a explicação |
@@ -214,17 +214,17 @@ Metas a medir, não resultados já obtidos:
 
 ## 13. Ordem de construção
 
-| # | Etapa | Estado em 30/11/2026 |
+| # | Etapa | Estado em 03/12/2026 |
 |---|---|---|
 | 1 | Pipeline de despesas, com validação e testes | **Feito** ([D033](decisoes.md#d033-coleta-local-que-só-grava-quem-está-em-exercício), [D034](decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) |
 | 2 | **Camada de verificação** (cruzamentos, relatório, falha fechada) | **Feito** para cota, equipe, moradia, contato, salário ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados) a [D041](decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)) e perfil ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)) |
-| 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11, recarregado depois, a última vez em 30/11; a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
+| 3 | Banco e carga completa dos senadores em exercício | **Feito em 19/11/2026** (banco no ar com os dados provados de 18/11, recarregado depois, a última vez em 03/12, com o freio por causa e a guarda antes de gravar ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)); a atualização diária automática ainda falta; [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | 4 | **Contrato dos dados e exportador** (arquivos JSON gerados do esquema `publico`; [contrato](contrato-dos-dados.md); [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | **Feito em 19/11/2026**, rodando contra a produção |
 | 5 | Site: perfil, início, comparação, "Verificações" e "Sobre os dados" | **Telas feitas.** Perfil e início (20/11, [D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)), "Verificações" e troca de ano (23/11, [D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)), comparação (24/11, revista em 30/11, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) e "Sobre os dados" (30/11, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há canal para reportar erro ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)) nem ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | 6 | Destaque do mês de maior uso | **Feito em 20/11/2026** (cartão, gráfico e aviso no perfil) |
-| 7 | Automação diária e publicação | A fazer. Antes de publicar, o [teste completo](testes.md), preparado em 30/11 ([D056](decisoes.md#d056-teste-completo-antes-de-publicar)) e rodado em parte em 01/12, e a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)) |
+| 7 | Automação diária e publicação | A fazer. Antes de publicar, o [teste completo](testes.md), preparado em 30/11 ([D056](decisoes.md#d056-teste-completo-antes-de-publicar)) e com a parte automática toda rodada em 03/12, menos o Lighthouse, que roda depois de publicar (falta a parte manual), e a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)) |
 | 8 | API (depois do site; [D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)) | A fazer |
-| 9 | Revisão final da documentação | A fazer (revisões parciais em 23 e 30/11/2026, a última antes da publicação) |
+| 9 | Revisão final da documentação | A fazer (revisões parciais em 23/11, 30/11 e 03/12/2026, a última antes da publicação) |
 
 A ordem foi alterada em 19/11/2026: o site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 

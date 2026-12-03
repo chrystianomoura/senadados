@@ -184,7 +184,7 @@ Medido em 11/11/2026 e **fora do site** pela regra de escopo (D026) ou por ficar
 
 ## Páginas citadas em "Sobre os dados"
 
-Lidas em **30/11/2026** para a página [`/sobre-os-dados/`](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem). Não alimentam o pipeline: as frases são **copiadas à mão** para `web/src/app/sobre-os-dados/page.tsx` e não se atualizam sozinhas.
+Lidas em **30/11/2026** e **relidas em 03/12/2026**, sem mudança nas cinco frases citadas, para a página [`/sobre-os-dados/`](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem). Não alimentam o pipeline: as frases são **copiadas à mão** para `web/src/app/sobre-os-dados/page.tsx` e não se atualizam sozinhas.
 
 | Página (em `www12.senado.leg.br`, salvo indicação) | O que a página do site usa |
 |---|---|
