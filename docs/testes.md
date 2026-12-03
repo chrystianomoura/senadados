@@ -8,7 +8,7 @@ Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, 
 
 - Estar na `main`, sem mudanças pendentes (`git status`).
 - Ter os dados do dia em `web/dados/`, as cópias das fotos em `web/public/fotos/`, o banco local em `data/` e o `.env` (veja o [pipeline](../pipeline/README.md)).
-- Ter o Node 22 ou mais novo, o Chrome e o `uv`. O Lighthouse roda pelo `npx` e precisa já estar baixado.
+- Ter o Node 22 ou mais novo, o Chrome e o `uv`. O Lighthouse roda pelo `npx` e precisa já estar baixado, mas só depois de publicar (veja abaixo).
 
 ## 2. Parte automática
 
@@ -32,7 +32,7 @@ sh ferramentas/conferencia/testar.sh
 | `permissoes-do-banco` | O que cada papel do banco consegue e não consegue fazer |
 | `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada valor do perfil contra o arquivo de dados, sem tolerância** (gráfico mês a mês, categorias, fornecedores, contato, moradia, mandato e datas, com `tela.mjs`), e estraga o dado de propósito em cada perfil para exigir que a tela acuse |
 | `fluxos` | O uso com cliques de verdade, em dois celulares (320 e 375 pontos) e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis, comparação de todos os senadores nos dois anos (com os números conferidos e sem um cair por cima do outro), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
-| `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca |
+| `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca. **Só depois de publicar** ([D056](decisoes.md#d056-teste-completo-antes-de-publicar), 03/12/2026): o servidor local não comprime nem guarda em cache como o site no ar, então a etapa só roda com `BASE` (seção 4) e, sem ela, é pulada sem contar como falha |
 
 Os relatórios ficam em `ferramentas/saida/teste/` (fora do git). Cada script também roda sozinho; o começo de cada arquivo diz como, e como testar só uma parte.
 

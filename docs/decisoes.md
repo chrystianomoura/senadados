@@ -798,6 +798,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** sem custo e sem dependência nova ([AGENTS.md](../AGENTS.md), seção 7); comparar cada número da tela com o arquivo de dados cobre todos os senadores, e não uma amostra.
 - **Descartado:** Playwright ou Cypress (dependência e navegadores baixados, para um site que é feito de arquivos prontos); testar só uma amostra de páginas.
 - **Limite:** a parte automática usa só o Chrome. Safari, Firefox, celular de verdade e leitor de tela ficam na parte manual.
+- **Atualização (03/12/2026): o Lighthouse só roda depois da publicação**, por decisão do mantenedor. No servidor local não há compressão nem cache como no Cloudflare, e as notas variam entre as rodadas (veja os achados em [testes.md](testes.md)), então a medida que vale é a do site no ar. O `testar.sh` só roda a etapa `lighthouse` com `BASE` apontando para o site publicado; sem ela, a etapa é pulada sem contar como falha.
 - **Status:** aceita.
 
 ## D057: Prova dos dados, promessas escritas primeiro e um teste para cada uma
