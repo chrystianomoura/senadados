@@ -45,6 +45,7 @@ if [ "$FOTOS" = 1 ] && [ -d data/raw/api ] && [ -d web/dados ]; then
 fi
 if [ -f .env ] && [ -f data/limpo/senadados.sqlite ]; then
   etapa dados uv run --project pipeline --env-file .env python ferramentas/conferencia/dados.py
+  etapa repetibilidade uv run --project pipeline --env-file .env python ferramentas/conferencia/repetir.py
   etapa permissoes-do-banco uv run --project pipeline --env-file .env python ferramentas/conferencia/permissoes.py
 else
   echo "dados                 PULADA (falta .env ou data/)"
