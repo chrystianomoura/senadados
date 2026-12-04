@@ -3,7 +3,7 @@
 // só caso que toca dado que o site mostra: os de 2008, 2009 e 2024 saíram com a regra dos dois anos (D048).
 
 /** Dia em que as imagens e os números dos casos foram capturados de novo. Muda junto com as imagens. */
-export const CAPTURADO_EM = "03/12/2026";
+export const CAPTURADO_EM = "04/12/2026";
 
 export interface Imagem {
   arquivo: string;
@@ -33,7 +33,7 @@ export const CASOS: Caso[] = [
         imagens: [{ arquivo: "01-portal-camilo-pessoal.png", alt: "Tela do portal de transparência: gabinete do senador Camilo Santana com 27 pessoas, todas comissionadas" }],
       },
       {
-        texto: "Na exportação da mesma página, gerada às 19h49 de 03/12/2026, o gabinete tem 28 pessoas: 27 comissionadas e 1 efetiva.",
+        texto: "Na exportação da mesma página, gerada às 12h12 de 04/12/2026, o gabinete tem 28 pessoas: 27 comissionadas e 1 efetiva.",
         imagens: [{ arquivo: "02-exportacao-camilo-pessoal.png", alt: "Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 28 pessoas, sendo 27 comissionadas e 1 efetiva" }],
       },
     ],
