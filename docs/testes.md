@@ -2,6 +2,8 @@
 
 Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar). A prova de que os **dados** foram conferidos, com as promessas e o manifesto de cada dado exibido, está em [prova.md](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), proposta).
 
+**Atualização (03/12/2026):** o site foi publicado e testado no ar (seção 8); a parte automática passou inteira, e o M10 também (seção 7).
+
 **Situação em 01/12/2026:** o roteiro e os scripts estão prontos. **O teste completo ainda não foi feito por inteiro**, mas rodaram em 01/12: o `paginas.mjs` nas sete larguras (1.106 aberturas; 1 erro, o nome sem espaços que alargava o perfil a 320 pontos, corrigido no pull request #19), a comparação a 320 pontos do `fluxos.mjs` (2.769 verificações, 0 erros), o `brutos.py` (10.122 campos, 0 erros) e os testes de Python (433) e do site (79). **Não rodaram** o `testar.sh` inteiro (a etapa `dados` e a `permissoes-do-banco` precisam do `.env`), o `lighthouse` e a parte manual.
 
 ## 1. Antes de começar
@@ -104,8 +106,8 @@ O ensaio dos scripts numa amostra, e a medição que o seguiu, mostraram estes p
 | Na comparação, os títulos pulavam um nível | `lighthouse` | Resolvido ([D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
 | "De onde vem este número" com menos de 24 pontos de altura para o toque | `paginas` | Resolvido ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)) |
 | Em telas estreitas, números sobrepostos e nomes cortados na comparação, e a abertura cortada | `paginas` (os números sobrepostos só apareceram olhando a tela) | Resolvido; o `fluxos` passou a acusar número sobreposto, em 320 pontos também |
-| Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` | Comparar depois da publicação |
-| Em "Verificações", no computador, a tabela pode se mover enquanto a página carrega (as imagens de prova não têm o tamanho declarado e as fontes chegam depois); a nota varia entre as rodadas | `lighthouse` | A resolver |
+| Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` | **Resolvido** com a publicação: 100 no site publicado (03/12/2026) |
+| Em "Verificações", no computador, a tabela pode se mover enquanto a página carrega (as imagens de prova não têm o tamanho declarado e as fontes chegam depois); a nota varia entre as rodadas | `lighthouse` | A resolver. No site publicado (03/12/2026), "Verificações" no computador e "Sobre os dados" no celular tiraram 90 em desempenho, pelo mesmo motivo (conteúdo que se move ao carregar) |
 | Em 320 pontos, o perfil da Leany Lemos ganha rolagem lateral (362 de 320 pontos) quando a guia "Quem vendeu ou prestou serviço?" abre: o nome da única empresa dela, `A.GOMESREZENDEDASILVALTDA`, tem 25 caracteres sem espaço e a quebra de palavra do CSS (`overflow-wrap: break-word`) não diminui a largura mínima da coluna | `paginas`, em varredura completa (01/12/2026); a amostra do ensaio não a pegou | **Resolvido** no pull request #19 (`overflow-wrap: anywhere`, em 01/12/2026). Depois da correção, 0 erros em 320, 375, 768, 1.280 e 1.920 pontos e na comparação a 320 pontos |
 | O perfil não tem link para "Verificações" (aviso, nas três larguras). O perfil leva só a "Sobre os dados", como a [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) diz; o `fluxos` procura os dois | `fluxos` (03/12/2026, dados de 03/12) | **Resolvido** no mesmo dia: o perfil ganhou o link, a pedido do mantenedor ([D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) |
 
@@ -121,3 +123,12 @@ Dez senadores sorteados (semente `20261203`): Chico Rodrigues, Davi Alcolumbre, 
 
 **Resultado: o M10 passou**, nos 10 sorteados, em todos os dados conferidos.
 
+## 8. Site publicado (03/12/2026)
+
+Contra `https://senadados.pages.dev`, com os dados de 03/12/2026:
+
+- **Endereços e cabeçalhos:** as páginas respondem, um endereço inexistente devolve 404, e a política de conteúdo, o `nosniff` e a `referrer-policy` chegam.
+- **`paginas.mjs`:** 1.106 aberturas nas sete larguras e 154 perfis comparados com os dados, 0 erros e 0 avisos; 28 de 28 mutações da tela e 911 de 911 dados estragados acusados.
+- **`fluxos.mjs`:** 10.341 verificações, 0 erros e 0 avisos. Uma primeira rodada, com o mantenedor longe do computador, deu 14 erros, todos "a marca subir ao topo" (a rolagem suave não chegou ao topo em 8 segundos); a mesma parte, sozinha, passou quatro vezes, e a rodada completa repetida passou inteira. A causa provável, **não confirmada**, é a tela apagada travar a rolagem suave.
+- **Lighthouse 13.7.0**, cinco páginas no celular e no computador: 100 em acessibilidade, boas práticas e busca em todas; desempenho 100 em oito e 90 em duas ("Verificações" no computador e "Sobre os dados" no celular), pelo conteúdo que se move ao carregar (achado da seção 6).
+- **Falta, do mantenedor:** M9 (rede lenta no celular) e o "Copiar o link", que pedem o site publicado com `https`.

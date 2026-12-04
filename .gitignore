@@ -42,3 +42,6 @@ ferramentas/saida/
 
 # Imagens de prova copiadas de docs/evidencias/ a cada dev e build (D038)
 web/public/evidencias/
+
+# Cache local do wrangler, a ferramenta que publica o site no Cloudflare Pages (D003)
+.wrangler/

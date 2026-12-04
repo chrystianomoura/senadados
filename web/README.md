@@ -38,6 +38,12 @@ Abra `http://localhost:3000`. Para gerar as páginas prontas em `out/`:
 npm run build
 ```
 
+Para publicar em `senadados.pages.dev` (Cloudflare Pages, [D003](../docs/decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)), depois do build e das conferências, a partir da raiz do repositório e com o login do `wrangler` na conta do mantenedor:
+
+```bash
+npx wrangler pages deploy web/out --project-name senadados --branch main
+```
+
 Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formatação, de busca, dos anos, das verificações, da comparação e da seta de voltar de "Sobre os dados" e "Verificações", com Vitest).
 
 ## Como é organizado
