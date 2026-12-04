@@ -11,12 +11,12 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 
 ## Índice
 
-| # | Decisão | Situação em 03/12/2026 |
+| # | Decisão | Situação em 04/12/2026 |
 |---|---|---|
 | D001 | Python para pipeline, análise e API | Vale |
 | D002 | PostgreSQL no Neon como banco | Vale |
 | D003 | Site em Next.js estático no Cloudflare Pages | Vale |
-| D004 | FastAPI no Render; o site não depende dela | Vale (limites gratuitos a reconfirmar) |
+| D004 | FastAPI no Render; o site não depende dela | Vale para uma versão futura: a API não foi feita na versão 1 (limites gratuitos a reconfirmar se for feita) |
 | D005 | API como fonte principal, CSV para conferência | Vale |
 | D006 | Modelo de anomalias | Adiada para a versão 2 (veja D030) |
 | D007 | Equipe do gabinete só em números | Vale |
@@ -68,10 +68,13 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D053 | Sem canal para reportar erro nem registro de correções | Aceita (30/11/2026) |
 | D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050; desde 03/12 também em "Sobre os dados" e "Verificações", e trocar de ano não conta mais como página) |
-| D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
-| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; verba, fornecedores, cadastro, foto e tela conferidos de forma independente; faltam o portal, o salário líquido e a repetibilidade) |
+| D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; parte automática rodada inteira em 03 e 04/12/2026, com 0 erros; da parte manual, só o M10) |
+| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita e concluída (04/12/2026: P01 a P10 com teste que passa e sabe falhar; a seção foi para o README) |
 | D058 | Freio do salário por causa da falha e guarda antes de gravar | Aceita (03/12/2026; implementada e rodada na carga do mesmo dia) |
-| D059 | Atualização diária no GitHub Actions, com registro no git | Aceita (03/12/2026; ligada em 04/12/2026) |
+| D059 | Atualização diária no GitHub Actions, com registro no git | Aceita (03/12/2026; ligada em 04/12/2026; agendada em UTC desde o mesmo dia) |
+| D060 | Licença MIT para o código e CC BY 4.0 para os textos | Aceita (04/12/2026) |
+| D061 | Relatório da prova publicado em `data/`, pela rotina diária | Aceita (04/12/2026) |
+| D062 | Cartão de compartilhamento, com uma imagem só para o site | Aceita (04/12/2026; opção creme, escolhida numa página de teste) |
 
 ---
 
@@ -489,6 +492,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Atualização (23/11/2026):** as 11 imagens foram **refeitas** com a captura de 23/11/2026 (telas e exportações do Senado fotografadas num Chrome sem janela, e as tabelas "montagem do Senadados" refeitas dos arquivos oficiais baixados no dia). Os mesmos cinco casos continuam valendo; mudaram só números de Hamilton Mourão (o total na tela passou a R$ 448.186,05 e o do arquivo, a R$ 483.186,05, com a mesma diferença de R$ 35.000,00) e as horas. As **contagens sobre todos os gabinetes** (80 de 81 e 79 de 81) são de 18/11/2026 e **não foram refeitas**; o texto diz isso. A página "Verificações" do site mostra o dia da captura e avisa que, se o Senado atualizar os dados, o que está lá pode deixar de valer. Os prints não se atualizam sozinhos: quando o Senado mudar um caso, as imagens precisam ser refeitas à mão.
 - **Atualização (30/11/2026):** as imagens foram **refeitas** de novo, às 17h41, com as mesmas ferramentas. Os cinco casos continuam valendo. Mudaram os números de dois: no caso 2, a tela passou a mostrar 24 pessoas e a exportação, 19 (eram 22 e 17); no caso 4, o total da tela passou a R$ 449.042,12 e o do arquivo, a R$ 484.042,12, com a mesma diferença de R$ 35.000,00. As contagens sobre todos os gabinetes continuam sendo as de 18/11/2026.
 - **Atualização (03/12/2026), antes de publicar:** as imagens foram **refeitas** de novo, às 19h49, com as mesmas ferramentas, para a publicação sair com prints do mesmo dia dos dados. Os cinco casos continuam valendo. Mudou só o caso 4: o total da tela passou a R$ 462.386,11 e o do arquivo, a R$ 497.386,11, com a mesma diferença de R$ 35.000,00 (10 linhas sem categoria); o arquivo bate com o total de 2026 do site, carregado no mesmo dia. Os casos 1 e 2 têm os mesmos números (27 e 28; 24 e 19), e os casos 3 e 5, as mesmas somas e as mesmas 4 datas. As contagens sobre todos os gabinetes continuam sendo as de 18/11/2026.
+- **Atualização (04/12/2026), no encerramento da versão 1:** as imagens foram **refeitas** de novo, às 12h12, com as mesmas ferramentas. Os cinco casos continuam valendo, **com os mesmos números de 03/12** (27 e 28 pessoas; 24 e 19; os totais de 2008 e 2009; R$ 462.386,11 e R$ 497.386,11 no caso 4; 4 datas impossíveis), conferidos à mão contra as imagens e, nos casos 3 e 4, contra os arquivos baixados no dia.
 
 ## D039: Verificação automática da moradia, mês a mês
 
@@ -871,6 +875,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - O ensaio completo rodou em 04/12/2026 (branch `ci/atualizacao-diaria`, com os segredos): carga ensaiada e desfeita sem queda acusada, exportação, build e conferências com 0 erros (154 perfis comparados com os dados, 28 de 28 mutações acusadas), em 17min45s; com a tela conferida só em 320 e 1.280 pontos, o mesmo ensaio levou 6min29s, também com 0 erros. A publicação e o registro só rodam na `main`.
 - **Status:** aceita.
 - **Resultado (04/12/2026):** depois do merge, a rotina foi rodada à mão com "publicar". Gravou na Neon os dados de 04/12/2026 (guarda sem queda), passou nas conferências com 0 erros (`privacidade.py`, `site.py`, `brutos.py`, `dados.py` e `paginas.mjs`, com 154 perfis comparados com os dados), publicou em senadados.pages.dev e gravou a primeira linha de `data/atualizacoes.md`, num commit do `github-actions[bot]`. Tudo em 8min21s. A partir daí, roda sozinha às 7h17.
+- **Ajuste (04/12/2026):** na primeira manhã, a execução agendada das 7h17 **não aconteceu** (nenhuma execução "schedule" no histórico do GitHub). O agendamento usava o fuso escrito (`timezone: America/Sao_Paulo`); passou a ser em UTC, `17 10 * * *`, que é 7h17 em Brasília, sem horário de verão desde 2019. A causa exata não foi confirmada; o horário em UTC é o formato que o GitHub documenta há mais tempo.
 
 ## D060: Licença MIT para o código e CC BY 4.0 para os textos
 
@@ -895,4 +900,16 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** é a mesma ideia do registro diário: o histórico do git vira a prova pública de cada dia, sem serviço novo e sem custo. Gravar só quando publicou evita que um dia parado apague o relatório que vale para o site no ar.
 - **Descartado:** (a), porque o README não teria o que citar; (b), porque ficaria velho e dependeria de alguém lembrar.
 - **Limites:** o relatório repete a linha de resumo de cada conferência, cortada em 400 caracteres, e não as listas de erros; a execução de cada dia, no GitHub, guarda a saída completa. Não é auditoria (P10).
+- **Status:** aceita.
+
+## D062: Cartão de compartilhamento, com uma imagem só para o site
+
+- **Contexto:** até 04/12/2026, o site não tinha as tags de compartilhamento (Open Graph). Um link colado no WhatsApp, nas redes ou num e-mail aparecia só com o título, sem imagem.
+- **Opções:** três desenhos para a imagem, mostrados ao mantenedor numa página de teste local, com a conversa do WhatsApp simulada nos temas claro e escuro: (A) creme, com as cores do site; (B) escuro, como o ícone; (C) verde da marca. Também se pensou numa imagem por senador, com a foto oficial.
+- **Decisão (04/12/2026, do mantenedor): (A).**
+  1. Uma imagem de 1200 × 630 para todo o site (`web/public/compartilhamento.png`): o nome com o anel verde, a frase da página inicial ("O que o Senado publica sobre cada senador, de forma simples."), o endereço e "Fonte: Senado Federal". Gerada por `ferramentas/marca/gerar_compartilhamento.mjs`, no Chrome, com as fontes do próprio site, sem dependência nova.
+  2. Cada página leva título, descrição e endereço próprios no cartão (`web/src/lib/compartilhar.ts`): "Esperidião Amin · Senadados" e a descrição do perfil, por exemplo.
+- **Por quê:** é o jeito como a maioria das pessoas vai chegar ao site, por um link num grupo. A mesma imagem para todos evita escolher um senador ou um número para destacar (neutralidade, [D051](#d051-sem-ranking-entre-os-senadores)) e não depende da foto do Senado, que pode mudar.
+- **Descartado:** uma imagem por senador, com a foto (81 imagens a gerar a cada troca de foto, e o rosto de uma pessoa ao lado de um assunto de gastos pode sugerir mais do que o site diz); (B) e (C), pela escolha do mantenedor.
+- **Limite:** a aparência foi conferida numa simulação; o WhatsApp guarda o cartão de um link por um tempo, e um link já compartilhado antes pode continuar sem imagem até essa cópia vencer (não verificado quanto tempo).
 - **Status:** aceita.

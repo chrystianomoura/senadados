@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 
 import { AnotaHistorico } from "@/components/Historico";
+import { SITE, compartilhar } from "@/lib/compartilhar";
 
 import "./globals.css";
 
@@ -32,9 +33,13 @@ const bricolage = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: { default: "Senadados", template: "%s · Senadados" },
-  description:
+  ...compartilhar(
+    null,
     "Os valores que o Senado publica sobre os senadores em exercício, explicados para qualquer pessoa.",
+    "/",
+  ),
   // Os arquivos ficam em public/ e são gerados por ferramentas/marca/gerar_icones.mjs (D029).
   applicationName: "Senadados",
   manifest: "/manifest.webmanifest",

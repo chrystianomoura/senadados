@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { Cabecalho } from "@/components/base";
 import { PerfilPagina } from "@/components/PerfilPagina";
+import { compartilhar } from "@/lib/compartilhar";
 import { anoPadrao, anosDisponiveis } from "@/lib/anos";
 import { metadados, perfil, slugs } from "@/lib/dados";
 import { tituloNome } from "@/lib/formato";
@@ -26,10 +27,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, ano } = await params;
-  return {
-    title: `${tituloNome(perfil(slug).nome)}, ${ano}`,
-    description: `Uso da verba e fornecedores de ${tituloNome(perfil(slug).nome)} em ${ano}, com os valores que o Senado publica.`,
-  };
+  return compartilhar(
+    `${tituloNome(perfil(slug).nome)}, ${ano}`,
+    `Uso da verba e fornecedores de ${tituloNome(perfil(slug).nome)} em ${ano}, com os valores que o Senado publica.`,
+    `/senador/${slug}/${ano}/`,
+  );
 }
 
 export default async function PaginaDoSenadorEmOutroAno({ params }: Props) {

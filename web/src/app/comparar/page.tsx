@@ -3,14 +3,16 @@ import type { Metadata } from "next";
 import { Cabecalho } from "@/components/base";
 import { Rodape } from "@/components/Rodape";
 import { Comparador } from "@/components/Comparador";
+import { compartilhar } from "@/lib/compartilhar";
 import { resumir } from "@/lib/comparar";
 import { lista, metadados, perfil } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
 
-export const metadata: Metadata = {
-  title: "Comparar senadores",
-  description: "Coloque dois senadores lado a lado e veja, pergunta por pergunta, o que o Senado publica sobre cada um.",
-};
+export const metadata: Metadata = compartilhar(
+  "Comparar senadores",
+  "Coloque dois senadores lado a lado e veja, pergunta por pergunta, o que o Senado publica sobre cada um.",
+  "/comparar/",
+);
 
 // Comparação de dois senadores, lado a lado (D021, D050).
 export default function Comparar() {

@@ -1,80 +1,53 @@
 # Andamento do projeto
 
-Resumo do que existe, do que foi provado e do que vem a seguir. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md).
+Resumo do que existe e do que foi provado. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md). Daqui para baixo, as seções com data são o **registro histórico** de como se chegou até aqui.
 
-**Última atualização:** 03/12/2026 (freio do salário por causa da falha e guarda antes de gravar, [D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar); pedidos ao portal reduzidos de 8 para 2); antes, 01/12/2026 (prova dos dados: conferência independente da verba, dos fornecedores, do cadastro, das fotos e da tela; correção da escolha do mês da folha do salário e de um defeito de layout; tudo em pull requests); antes, 30/11/2026 (teste completo preparado, seta de voltar; revisão antes da publicação: página "Sobre os dados", fim do ranking e do canal para reportar erro; no mesmo dia, comparação revisada, retratos da home com link, CPF retirado dos nomes de empresa e dados atualizados); antes, 24/11/2026 (comparação de dois senadores, D050) e 23/11/2026 (revisão geral depois da foto e do mandato, da regra de dois anos, da moradia de 2025 e da página "Verificações").
+**Última atualização:** 04/12/2026, no encerramento da versão 1.
 
 ## Em uma frase
 
-O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 03/12/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **está publicado em [senadados.pages.dev](https://senadados.pages.dev) desde 03/12/2026**, depois do [teste completo](testes.md). A atualização diária está **ligada desde 04/12/2026** ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): a primeira publicação pela rotina foi rodada à mão nesse dia, e as seguintes saem sozinhas às 7h17; a API vem depois ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Em paralelo, a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), aceita em 01/12/2026) já confere, de forma independente do pipeline e para os 81 senadores, a verba, os fornecedores, o cadastro, as fotos e a tela; faltam a leitura do portal, o salário líquido e a repetibilidade.
+**A versão 1 do Senadados está entregue (04/12/2026).** O site está no ar em [senadados.pages.dev](https://senadados.pages.dev), com início, perfil de cada senador em exercício (ano atual e anterior), comparação de dois senadores, "Verificações" e "Sobre os dados". Ele se atualiza sozinho todo dia às 7h17 de Brasília, do download dos dados do Senado à publicação, e cada número que aparece passou pelas verificações entre as bases do Senado e por uma conferência independente do pipeline, com um teste que sabe falhar. **A única parte do plano que não foi feita é a API**, que fica para uma versão futura, **sem data prevista** ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
-## Para quem assume (passagem de 01/12/2026)
-
-Leia isto primeiro, depois o [AGENTS.md](../AGENTS.md) e o [prova.md](prova.md). Tudo o que foi feito em 01/12 está na `main` (pull requests #18 a #21).
-
-**Onde as coisas estão**
-
-- A decisão do dia é a [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma). O contrato do que o README poderá prometer, o manifesto de cada dado e o rascunho da seção "Por que dá para confiar nos dados" estão em [prova.md](prova.md). **O rascunho não está no README de propósito:** só entra quando cada frase tiver um teste que passa, com os números do relatório.
-- As conferências novas, **independentes do pipeline**: `ferramentas/conferencia/brutos.py` (verba, fornecedores, cadastro, contato, fotos) e `ferramentas/conferencia/tela.mjs` (o que o perfil mostra, usado pelo `paginas.mjs`). Resultado com os dados de 30/11: 10.122 campos e 154 perfis com 0 erros, e todas as mutações acusadas. Com os de 03/12: 9.963 campos (sem baixar as fotos oficiais) e 154 perfis nas sete larguras, também com 0 erros; o `fluxos.mjs` passou com 0 erros e 3 avisos (o perfil não tinha link para "Verificações"). O perfil ganhou o link no mesmo dia, e as duas conferências rodaram de novo com 0 erros e 0 avisos.
-- Os dados locais (`data/raw/`, `data/limpo/`, `web/dados/`, `web/out/`, `web/public/fotos/`) **não vão para o git**. Na máquina do mantenedor eles são de **03/12/2026**, e o banco da Neon também. Os scripts de conferência dependem deles.
-
-**Como conferir que está tudo certo** (a partir da raiz; detalhes em [testes.md](testes.md) e [ferramentas/README.md](../ferramentas/README.md))
-
-```bash
-python3 ferramentas/conferencia/brutos.py --mutacoes
-```
-
-```bash
-LARGURAS=1280 node ferramentas/conferencia/paginas.mjs
-```
-
-```bash
-cd pipeline && uv run pytest -q
-```
-
-A varredura de `paginas.mjs` em todas as larguras leva cerca de 14 minutos; em uma largura, cerca de 2. A etapa `fotos-oficiais` baixa 22 MB e só roda com `FOTOS=1`.
-
-**O que falta, em ordem de importância**
-
-1. ~~**Antes de ligar a atualização diária:** o freio de 5% e a guarda antes de publicar.~~ **Feito em 03/12/2026** ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)): no salário, o freio conta só os prováveis defeitos, e a carga não grava se mais de 5% dos senadores que continuam perderiam um dado que está no ar. **Rodado em 03/12/2026**, com o OK do mantenedor: coleta, limpeza, verificações e carga na Neon. O salário passou para os mesmos 77, e os 4 que falharam são fatos do Senado (nenhum conta para o freio). A guarda leu o banco de verdade e não achou queda acima do limite (só a moradia de 2026 de 2 senadores, que viraram pendentes). Os arquivos do site foram gerados de novo no mesmo dia, e as conferências de ponta a ponta passaram com 0 erros ([verificacoes.md](verificacoes.md#recarga-de-03122026)).
-2. ~~**Fechar as lacunas da prova**~~ **Feito em 04/12/2026**, a comparação de dois senadores também (`comparacao.mjs`, 13 de 13 mutações) ([prova.md](prova.md)): o salário líquido entre banco e JSON (`dados.py`), a página inicial, "Verificações" e "Sobre os dados" na tela (`outras.mjs`), o manifesto de cobertura (P01, `manifesto.py`), a conferência no sentido inverso (P04, `reverso.py`) e a repetibilidade (P07, `repetir.py`). A comparação de dois senadores continua só com o `fluxos.mjs`. O próximo passo da prova é gerar o relatório e só então passar a seção "Por que dá para confiar nos dados" para o README.
-3. **Rodar o teste completo** (`sh ferramentas/conferencia/testar.sh`) com o `.env`, o Lighthouse e a parte manual M1 a M13 ([testes.md](testes.md)). O `.env` é do mantenedor; o agente não o abre. **Em 03/12/2026**, com os dados do dia, passaram uma a uma todas as etapas automáticas menos o Lighthouse (que baixa o pacote pelo `npx` e espera o OK do mantenedor): lint e testes do pipeline e das ferramentas (464), tipos e testes do site (79), `npm audit` (0 vulnerabilidades), build, `links.py` (511 links), `privacidade.py`, `site.py`, `brutos.py`, `dados.py`, `permissoes.py`, `paginas.mjs` nas sete larguras e `fluxos.mjs`, todas com 0 erros. O aviso do `fluxos` (perfil sem link para "Verificações") foi resolvido com o link novo ([D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)); depois dele, `paginas.mjs` (1.106 aberturas) e `fluxos.mjs` (10.263 verificações) deram 0 erros e 0 avisos. Depois da seta em "Sobre os dados" e "Verificações" e dos prints de 03/12 (19h49), rodaram de novo: tipos e testes do site (79), build, `site.py`, `privacidade.py`, `links.py`, `fluxos.mjs` (10.263 verificações) e `paginas.mjs` (1.106 aberturas; 28 de 28 mutações e 911 de 911 dados estragados acusados), todos com 0 erros e 0 avisos. O M10 rodou em 03/12 para 10 senadores sorteados: verba, equipe, moradia, contato e salário iguais ao portal (o salário conferido pelo mantenedor, porque o portal o mostra só depois de um reCAPTCHA; [testes.md](testes.md#7-m10-em-03122026-dados-de-0312)). Falta a parte manual ([testes.md](testes.md)). O Lighthouse fica para depois da publicação, por decisão do mantenedor ([D056](decisoes.md#d056-teste-completo-antes-de-publicar)).
-4. ~~**Publicação** (Cloudflare Pages)~~ **feita em 03/12/2026**, em [senadados.pages.dev](https://senadados.pages.dev) ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). Faltam a rotina diária (GitHub Actions) e a API ([escopo.md](escopo.md#13-ordem-de-construção)).
-5. ~~**Leitura do portal (P05)**~~ **feita em 04/12/2026** (`portal.py`): 81 páginas lidas, 617 de 617 mutações acusadas, 3 diferenças na equipe causadas pela mudança entre a coleta e a leitura. Roda na rotina diária depois da publicação, sem bloqueá-la (D057, decisão 4).
-6. ~~Opcional: nove arquivos de Python reprovavam em `ruff format --check`.~~ **Feito em 04/12/2026**, em commit à parte: o pipeline e as ferramentas passam no `ruff format --check`, sem mudança de comportamento (464 testes passam).
-
-**Cuidados e armadilhas**
-
-- **Nunca contorne um controle de bot do Senado.** A consulta de remuneração exige reCAPTCHA (o salário fica com fonte única, [prova.md](prova.md#salário-caminhos-legítimos)) e o host `www6g` mostra "Verificando sua conexão" no `robots.txt`. Se aparecer um desafio, pare e avise. Desde 03/12/2026 o pipeline pede as páginas desse host 2 por vez (`PORTAL_WORKERS`, D058), e não mais 8.
-- **O salário e o salário líquido:** a conferência humana por amostra (3 senadores de teste, depois cerca de 10) é do mantenedor, pelo link "Ver subsídios do Senador" da página de cada senador. Ele estava preocupado com o esforço e com a imagem do projeto; a resposta combinada foi testar com 3 e cronometrar, e desistir (dizendo "fonte única, com cinco provas internas") se for pesado.
-- **`python3` neste ambiente é a 3.9:** o `brutos.py` usa só a biblioteca padrão por isso. O pipeline precisa do `uv` (Python 3.12). O modo `--fotos-oficiais` precisa do Pillow: rode por `uv run --project pipeline python -I`.
-- **Carga e Neon:** nada foi gravado na Neon em 01/12. Qualquer carga segue a D043 (ensaio primeiro, depois `--apply`) e pede o OK do mantenedor. Coleta, limpeza e verificações precisam ser do **mesmo dia**.
-- **Conferir duas vezes:** um teste que passa de primeira pode estar vazio. Estrague o dado de propósito e exija que o teste acuse (veja as mutações em `brutos.py` e em `tela.mjs`).
-- **Regras do projeto que importam:** commits em português, um assunto por commit e **sem linha de autoria de IA**; `push`, pull request e `merge` só quando o mantenedor pedir; o que não foi verificado é escrito como "não verificado".
-- **Como o mantenedor prefere:** explicações curtas e didáticas, opinião sincera (inclusive "isso não vale a pena"), e nenhuma promessa que o teste não sustente.
-
-## O que existe hoje
+## O que foi entregue
 
 | Parte | Estado |
 |---|---|
-| Escopo, regras, protótipo da página e identidade visual | Prontos (11 e 12/11) |
-| Coleta das despesas e da lista de senadores | Pronta |
-| Validação (Pandera) e limpeza das despesas | Prontas |
-| Verificação da **cota** | Pronta |
-| Verificação da **equipe** do gabinete | Pronta |
-| Verificação da **moradia** | Pronta |
-| Verificação do **contato** (endereço, telefones, e-mail) | Pronta |
-| Verificação do **salário** | Pronta |
-| Verificação do **perfil** (foto e mandato) | **Pronta (23/11/2026, D045):** 81 de 81 idênticos nos dois campos |
-| Documento público de divergências nos dados do Senado | Pronto; imagens refeitas em 03/12/2026, às 19h49 |
-| Banco no Neon | **No ar** desde 19/11, recarregado em 03/12/2026 com 2025 e 2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível), [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)). Atualizado pela rotina diária desde 04/12/2026 ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) |
-| Exportador dos JSON do site | **Pronto**, contra a produção: 84 arquivos, cerca de 590 KB em 03/12/2026 ([contrato](contrato-dos-dados.md), versão 2) |
-| Site (`web/`) | **Início, perfil do senador (com troca de ano), comparação de dois senadores, "Verificações" e "Sobre os dados"**, com os dados reais ([D046](decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest), [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado), [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)). Não há ranking ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) |
-| Conferência independente da verba, dos fornecedores, do cadastro e das fotos | **Pronta (01/12/2026):** `ferramentas/conferencia/brutos.py` recalcula tudo a partir do que o Senado publicou, sem usar o pipeline: 10.122 campos, 0 erros, 39 mutações acusadas ([prova.md](prova.md), [verificacoes.md](verificacoes.md#do-dado-bruto-ao-site-01122026)) |
-| Conferência da tela do perfil | **Pronta (01/12/2026):** `tela.mjs`, sem tolerância, nos 154 perfis; 28 mutações e 909 dados estragados de propósito, todos acusados |
-| API, automação diária | **Não começaram** |
+| Escopo, regras, protótipo e identidade visual | Concluídos ([escopo.md](escopo.md), [D029](decisoes.md#d029-identidade-visual)) |
+| Pipeline: coleta, validação, limpeza e as verificações da cota, da equipe, da moradia, do contato, do salário e do perfil | Concluído ([pipeline/README.md](../pipeline/README.md)); 464 testes de Python |
+| Freio por causa da falha e guarda antes de gravar | Concluídos ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)) |
+| Banco no Neon | No ar desde 19/11/2026, atualizado pela rotina diária ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
+| Exportador dos dados do site | Concluído ([contrato-dos-dados.md](contrato-dos-dados.md)) |
+| Site | No ar desde 03/12/2026: início, perfil (com a troca de ano), comparação, "Verificações" e "Sobre os dados"; cartão com imagem ao compartilhar um link ([D062](decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)); 79 testes de TypeScript |
+| Documento público de divergências nos dados do Senado | Concluído; cinco casos com imagens, refeitas em 04/12/2026, às 12h12 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)) |
+| Prova dos dados | Concluída ([prova.md](prova.md), [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): manifesto (P01), verba, fornecedores, cadastro e fotos a partir dos brutos, a tela de todas as páginas e a comparação (P03), o sentido inverso (P04), a leitura do portal (P05), as mutações (P06) e a repetibilidade (P07). Relatório do último dia publicado em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md) ([D061](decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)) |
+| Atualização diária | Ligada desde 04/12/2026, às 7h17 de Brasília ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), com uma linha por execução em [data/atualizacoes.md](../data/atualizacoes.md) |
+| Licença | MIT para o código e CC BY 4.0 para os textos ([D060](decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos)) |
+| **API** | **Não feita.** Fica para uma versão futura, sem data prevista |
 
-O código está em [pipeline/](../pipeline/README.md), com 433 testes de Python (430 até 30/11 e 3 da escolha do mês da folha, em 01/12; os 430: 270 em 18/11, 70 da carga, das migrações, dos papéis e do exportador, 59 da verificação do perfil, das fotos, dos anos e da moradia do ano anterior, e 31 da retirada do CPF dos nomes) e 79 de TypeScript no site (contados em 30/11) e 95% de cobertura nos módulos de verificação (a cobertura é de 18/11 e não foi medida de novo). Os dados ficam em `data/` e **não vão para o git**.
+Fora do escopo, por decisão: ranking entre os senadores ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) e canal para reportar erro ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)).
+
+## Teste final (04/12/2026)
+
+Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros: lint, 464 testes do pipeline, tipos e 79 testes do site, `npm audit`, build, links dos documentos, privacidade, HTML, manifesto, sentido inverso, brutos, banco, repetibilidade, permissões do banco, `paginas.mjs` (1.106 aberturas nas sete larguras, 157 páginas comparadas com os dados) e `fluxos.mjs` (10.341 verificações). Mutações: 1.013 de 1.013 acusadas. A leitura do portal (P05) rodou ao vivo em 04/12: 81 páginas, 617 de 617 mutações acusadas. O resultado está em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md). O Lighthouse do site publicado está em [testes.md](testes.md).
+
+## Como o projeto segue sozinho
+
+- **Todo dia, às 7h17:** a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
+- **Quem sai do mandato sai do site, e quem entra aparece**, pela lista oficial do Senado (D026), sem mexer no código.
+- **A virada do ano é automática:** o site mostra o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e as conferências leem o ano dos próprios dados.
+- **Casos que o Senado resolve sozinho, acompanhados pela rotina:** os 3 pendentes da moradia de 2026 (Esperidião Amin, Flávio Arns e Sargento Reginauro; o dado fica de fora só para os três), a equipe de 1 gabinete e o salário de 4 senadores. A investigação de cada um está em [Limites conhecidos](#limites-conhecidos).
+
+## Para quem quiser continuar
+
+Leia o [AGENTS.md](../AGENTS.md), o [README.md](../README.md) e o [prova.md](prova.md). Os dados locais (`data/raw/`, `data/limpo/`, `web/dados/`, `web/out/`, `web/public/fotos/`) **não vão para o git**: refaça-os com o pipeline ([Como rodar tudo, do zero](#como-rodar-tudo-do-zero)). Antes de mexer em qualquer coisa, rode `sh ferramentas/conferencia/testar.sh`.
+
+**Cuidados que continuam valendo:**
+
+- **Nunca contorne um controle de bot do Senado.** A consulta de remuneração exige reCAPTCHA (o salário fica com fonte única, [prova.md](prova.md#salário-caminhos-legítimos)) e o host `www6g` pode mostrar "Verificando sua conexão". Se aparecer um desafio, pare e avise.
+- **Carga e Neon:** qualquer carga à mão segue a D043 (ensaio primeiro, depois `--apply`). Coleta, limpeza e verificações precisam ser do **mesmo dia**.
+- **Conferir duas vezes:** um teste que passa de primeira pode estar vazio. Estrague o dado de propósito e exija que o teste acuse.
+- **No Mac, a tela não pode apagar durante o teste:** com ela apagada, o Chrome deixa de desenhar as páginas. O `testar.sh` já mantém a tela acesa.
+- **Regras do projeto:** commits em português, um assunto por commit e sem linha de autoria de IA; o que não foi verificado é escrito como "não verificado".
 
 ## Mudança de 23/11/2026: só o ano atual e o anterior
 
@@ -92,7 +65,7 @@ Detalhes em [pipeline/README.md](../pipeline/README.md#rodar-tudo-na-ordem). Em 
 
 Uma execução completa, feita em 18/11/2026 numa pasta vazia, **reproduziu todos os números da medição daquele dia**. Ocupava 68 MB de dados brutos e 34 MB no banco local, com 19 anos. **Com dois anos (23/11/2026): 17 MB de dados brutos e 9 MB no banco local.**
 
-## O que está provado hoje (03/12/2026)
+## O que estava provado em 03/12/2026
 
 Com só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) e a moradia dos dois anos ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)). São 81 senadores em exercício: 70 titulares e 11 suplentes. O que mudou desde 30/11 está em [verificacoes.md](verificacoes.md#recarga-de-03122026).
 
@@ -171,26 +144,14 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 - **A varredura completa acha o que a amostra não acha.** Só ao abrir as 158 páginas em sete larguras apareceu o perfil que alargava a 320 pontos, por um nome de empresa de 25 caracteres sem espaço.
 - **"O mês mais recente que tem linhas" não é "a folha do mês".** Em 01/12 a API já trazia a folha de dezembro com 10.191 linhas, todas suplementares (a do 13º): a verificação teria escondido o salário dos 81. A escolha do mês passou a exigir uma folha normal.
 
-## Pendências conhecidas
+## Limites conhecidos
 
-As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções) tirou o que restava). **Infraestrutura e acabamento que faltam** (a ordem está em [escopo.md](escopo.md#13-ordem-de-construção)):
+Não são tarefas abertas: são limites da versão 1, escritos para ninguém ser surpreendido. **A única parte do plano não feita é a API.**
 
-- **Rotina diária (GitHub Actions):** **montada em 03/12/2026** ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), em `.github/workflows/atualizacao-diaria.yml`: todo dia às 7h17 de Brasília, do download à publicação, parando em qualquer falha. Um ensaio sem segredos nos computadores do GitHub mostrou que o Senado os aceita. Os quatro segredos foram criados pelo mantenedor ([.github/README.md](../.github/README.md)), e o ensaio completo passou em 04/12/2026 (carga ensaiada e desfeita, conferências com 0 erros). **Ligada em 04/12/2026:** depois do merge, a primeira execução de verdade (à mão, com "publicar") gravou e publicou os dados de 04/12/2026, com conferências em 0 erros, e o robô gravou a primeira linha de [`data/atualizacoes.md`](../data/atualizacoes.md).
-- **Teste completo antes de publicar:** o roteiro e os scripts estão em [testes.md](testes.md). Em 01/12 rodaram em parte (veja a situação lá); falta o `testar.sh` inteiro (com o `.env`) e a parte manual; o Lighthouse roda só depois de publicar (D056).
-- **Publicação no Cloudflare Pages:** **feita em 03/12/2026**, pelo envio direto da pasta `web/out` (o build precisa dos arquivos de dados e das cópias das fotos, que não vão para o git). A política de conteúdo chega no site publicado. Cada atualização dos dados exige gerar o site e enviar de novo, à mão, até a rotina diária existir.
-- **API:** depois do site.
-- **Limites dos planos gratuitos:** os da **Neon** foram reconfirmados na página oficial em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)). Os do Cloudflare Pages foram relidos nas páginas oficiais em 30/11 e 03/12/2026 ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). Os da Render e do GitHub Actions seguem de fonte secundária e precisam ser reconfirmados.
-- **Licença:** ~~ainda não escolhida~~ **escolhida em 04/12/2026** ([D060](decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos)): MIT para o código e CC BY 4.0 para os textos.
-- **Revisão final dos documentos**, no fim (houve uma antes da publicação, em 30/11).
-
-**Decidido em 03/12/2026 ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)):** no salário, só os prováveis defeitos contam para o freio, e a carga tem uma guarda que não grava quando mais de 5% dos senadores que continuam perderiam um dado que está no ar. O histórico da pendência, como estava em 01/12/2026:
-
-- **Freio de 5%:** em 30/11/2026 o salário aparece para 77 senadores, com 4 sem explicação (4,9%); **um quinto caso o esconderia de todos**. A equipe aparece para 78 gabinetes, com 3 sem explicação (3,7%) ([D037](decisoes.md#d037-exibição-por-tipo-de-dado-e-freio-de-segurança)). A defasagem entre as listas do Senado pode cruzar esse limite sem erro no nosso código. Decidido esperar a rotina diária gerar dados e só então avaliar separar as falhas por causa. **Em 01/12/2026** surgiu uma segunda razão, de outra natureza: a folha suplementar de dezembro, que fez a verificação escolher um mês sem folha normal (corrigido, D041). Antes de ligar a rotina diária, falta ainda uma **guarda antes de publicar**: se o número de senadores com um dado cair de repente em relação ao que está no ar, a carga não grava e avisa, e o site continua com os dados do dia anterior.
-
-**Casos que só o Senado explica, ou que se resolvem sozinhos:**
+**Casos que só o Senado explica, ou que se resolvem sozinhos** (o dado fica de fora só para quem não passou, e a rotina diária confere de novo todo dia):
 
 - **Equipe, 1 gabinete (03/12/2026):** Camilo Santana (o resumo traz 1 efetivo que a lista de servidores não tem). Fabiano Contarato e Marcio Bittar, de 30/11, voltaram a conferir.
-- **Moradia, 3 pendentes (03/12/2026):** Esperidião Amin, Flávio Arns e Sargento Reginauro. Em 30/11 eram 5, e a causa provável era a página mensal ir só até outubro. **Investigado em 04/12/2026, com os dados brutos de 03/12:**
+- **Moradia, 3 pendentes (03/12/2026; os mesmos com os dados de 04/12):** Esperidião Amin, Flávio Arns e Sargento Reginauro. Em 30/11 eram 5, e a causa provável era a página mensal ir só até outubro. **Investigado em 04/12/2026, com os dados brutos de 03/12:**
   - Para os três, três fontes concordam que **usaram o auxílio-moradia**: o resumo da API ("Utilizou"), a tela do portal ("Utilizou", em 11, 7 e 3 meses) e a página mensal (auxílio em novembro de 2026). Só a lista do mês da API (`/senadores/auxilio-moradia-imoveis-funcionais`, que diz quem usa **agora**, em dezembro) diz que não usam nenhum benefício.
   - **A diferença é só no auxílio-moradia.** Na página mensal, 4 senadores usaram o auxílio em novembro (os três e Renzo Braz); a lista de dezembro marca o auxílio só para Renzo Braz, o mais recente deles (desde outubro). No imóvel funcional, a lista e a página mensal concordam (62 na página em novembro, 63 na lista).
   - **Causa: não verificada.** Há duas leituras possíveis, e os dados públicos de hoje não separam uma da outra: (a) os três deixaram de receber o auxílio em dezembro, e a lista está à frente da página mensal; (b) a lista do mês não registra o auxílio de quem o recebe há mais tempo. A regra atual (pendente, o dado fica de fora só para os três) já trata os dois casos sem mostrar nada errado.
@@ -199,19 +160,19 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 - **Equipe e salário de 2025:** ficam de fora. As provas atuais não passam para o ano anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)).
 - **Anos de 2008 a 2024:** deixaram de ser processados ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); as medições antigas ficam como registro histórico.
 
-**Pontos pequenos:**
+**Limites da versão 1:**
 
-- **Prints do documento de divergências:** são de 03/12/2026, às 19h49, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão. Fabiano Contarato e Marcio Bittar, que ficaram sem equipe em 30/11, não têm print; em 03/12 os dois voltaram a conferir.
-- **Foto:** ~~o crédito aparece só ao passar o mouse (não em telas de toque)~~ **corrigido em 04/12/2026:** o crédito virou uma linha visível abaixo do nome, com o texto do arquivo de dados, e o `paginas.mjs` confere essa linha em cada perfil. O piscar das fotos ao rolar continua **sem a causa confirmada**: não consegui reproduzi-lo, e um print não mostra o piscar.
-- **Navegadores e aparelhos:** Safari, Firefox e um celular de verdade não foram verificados (o celular foi simulado no navegador).
-- **Cópias das fotos:** falta rodar o passo na rotina diária e no build de publicação.
-- **Ordem da rotina diária:** a carga grava no Neon antes das conferências (`brutos.py` e `dados.py` comparam o banco com o que foi baixado no dia, por isso vêm depois). Se uma conferência falha, nada é publicado, mas o banco fica com os dados novos e o site com os anteriores até a próxima execução que passar. Não corrigido; registrado em 04/12/2026.
+- **O que não foi verificado:** Safari, Firefox e um celular de verdade (o celular foi simulado no navegador, em 320, 375 e 430 pontos). O roteiro manual M1 a M13 fica em [testes.md](testes.md) para quem quiser fazê-lo; só o M10 foi feito (03/12/2026).
+- **Ordem da rotina diária:** a carga grava no Neon antes das conferências (`brutos.py` e `dados.py` comparam o banco com o que foi baixado no dia, por isso vêm depois). Se uma conferência falha, nada é publicado, mas o banco fica com os dados novos e o site com os anteriores até a próxima execução que passar. O site, que é o que o cidadão vê, nunca mostra um dado que não passou.
+- **Prints do documento de divergências:** são de 04/12/2026, às 12h12, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão.
+- **Limites dos planos gratuitos:** os da Neon foram reconfirmados em 19/11/2026, os do Cloudflare Pages em 30/11 e 03/12, e os do GitHub Actions em 03/12/2026, nas páginas oficiais. A rotina usa uma fração de cada um.
+- **A prova mostra consistência, não é auditoria:** o site mostra o que o Senado publica, e não diz se o Senado está certo (P10).
 
 ## O banco no Neon (feito em 19/11/2026)
 
 Etapa 3 da ordem de construção, concluída: o projeto `senadados` na Neon (plano gratuito, `aws-us-east-2`, PostgreSQL 18) tem os esquemas `publico` e `interno`, os papéis `sd_carga` (escreve) e `sd_leitura` (só lê o `publico`), as migrações 001 e 002 e os dados provados de 18/11/2026. As decisões estão na [D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível) e na [D043](decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar); o que foi conferido na produção (permissões, soma das despesas igual à do SQLite, 20 MB) está na D043.
 
-## Próximo passo: publicação e atualização diária (etapa 7)
+## Ordem de construção do site (concluída)
 
 O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). A ordem:
 
@@ -225,9 +186,9 @@ O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-
 8. **Comparação de dois senadores** (**feita em 24/11/2026**, [D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)): `/comparar/`, lado a lado, com busca, link da escolha, barra fixa com os dois e botão no perfil.
 9. **Página "Sobre os dados"** (**feita em 30/11/2026**, [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)): de onde vêm os dados, o que as palavras significam, o que o site não faz, como pesquisar e como citar.
 10. **Sem ranking** ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) **e sem canal para reportar erro** ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)), desde 30/11/2026.
-11. **A fazer, nesta ordem:** teste completo ([testes.md](testes.md)), publicação no Cloudflare Pages, rotina diária e API.
+11. **Feitos:** teste completo ([testes.md](testes.md)), publicação no Cloudflare Pages (03/12/2026), rotina diária (04/12/2026) e prova dos dados (04/12/2026). **A API ficou para uma versão futura, sem data prevista.**
 
-**A atualização diária** (etapa 7) está montada ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga, exportação, build, conferências e publicação, e grava uma linha em [`data/atualizacoes.md`](../data/atualizacoes.md); as URLs de `sd_carga` e `sd_leitura` e o token da Cloudflare viram segredos do repositório. Os limites do GitHub Actions foram lidos nas páginas oficiais em 03/12/2026. Os do Cloudflare Pages foram relidos no mesmo dia ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). A API fica depois do site, e a hospedagem dela só precisa ser decidida então (a D004 escolheu a Render, com os limites lidos em 19/11/2026).
+**A atualização diária** está ligada desde 04/12/2026 ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga, exportação, build, conferências e publicação, e grava uma linha em [`data/atualizacoes.md`](../data/atualizacoes.md) e o relatório da prova em [`data/relatorio-da-prova.md`](../data/relatorio-da-prova.md). Se um dia a API for feita, a hospedagem dela ainda precisa ser decidida (a D004 escolheu a Render, com os limites lidos em 19/11/2026, que precisariam ser relidos).
 
 ## Registro dos commits de 18/11/2026
 
@@ -424,3 +385,17 @@ Na branch `chore/pendencias-de-04-12`, a partir da `fix/conferencia-anos-dinamic
 | `feat: publica o relatório da prova em data/ pela rotina diária` | `relatorio.py` e a D061: a rotina guarda a saída de cada conferência e grava `data/relatorio-da-prova.md` nos dias publicados; o `testar.sh` mantém a tela do Mac acesa |
 
 **Teste completo em 04/12/2026** (`testar.sh` e a varredura e os fluxos refeitos com a tela acesa, dados de 03/12): todas as etapas passaram, 0 erros. `paginas.mjs`: 1.106 aberturas nas sete larguras, 157 páginas comparadas com os dados. `fluxos.mjs`: 10.341 verificações. Mutações: 1.013 de 1.013 acusadas (veja [data/relatorio-da-prova.md](../data/relatorio-da-prova.md)). Uma rodada anterior, com a tela do Mac apagando, deu 17 páginas sem resposta do Chrome e 12 falhas de "a marca subir ao topo", e nenhuma diferença de dado; com a tela acesa, 0. A leitura do portal não foi refeita: as páginas guardadas são da foto de 04/12, e o site local é de 03/12.
+
+## Registro do encerramento da versão 1 (04/12/2026)
+
+Na branch `chore/encerramento`, depois do merge dos pull requests #30 e #31:
+
+| Título do commit | O quê |
+|---|---|
+| `feat(web): mostra um cartão com imagem ao compartilhar um link` | A D062: título, descrição e imagem de cada página ao compartilhar; a opção creme, escolhida numa página de teste local |
+| `docs: refaz as imagens de prova em 04/12/2026` | As 11 imagens de novo, às 12h12; os cinco casos com os mesmos números de 03/12, conferidos à mão |
+| `ci: agenda a rotina diária em UTC` | A execução agendada das 7h17 não aconteceu na primeira manhã; o horário passou a ser `17 10 * * *` em UTC |
+| `test: confere que o que ficou de fora é contado em Verificações (P09)` | `fora.py`: a última promessa parcial da prova; 0 erros, 5 de 5 mutações |
+| `docs: registra a entrega da versão 1 e reescreve o README` | Todos os documentos passam a descrever a versão entregue; só a API fica de fora, sem data |
+
+Também em 04/12/2026: os 3 pendentes da moradia foram olhados de novo com os dados de 04/12 (os mesmos três; a página mensal de dezembro, no começo de janeiro, decide, e a rotina confere sozinha), e o piscar das fotos ao rolar foi dado como resolvido pelo mantenedor.
