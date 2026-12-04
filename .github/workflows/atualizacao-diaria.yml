@@ -120,6 +120,7 @@ jobs:
           p="uv run --project pipeline python"
           $p ferramentas/conferencia/privacidade.py
           $p ferramentas/conferencia/site.py
+          $p ferramentas/conferencia/reverso.py --mutacoes
           # No ensaio o banco continua com os dados de ontem, e estas duas comparam o que foi
           # baixado hoje com o banco; só valem quando a carga foi gravada.
           if [ "$PUBLICAR" = true ]; then
