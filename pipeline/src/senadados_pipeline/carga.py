@@ -61,45 +61,94 @@ MOTIVOS = {
 TABELAS = {
     "publico.senadores": ("cod_senador", "nome", "tipo", "uf", "partido"),
     "publico.despesas_mensais": (
-        "cod_senador", "ano", "mes", "categoria", "valor_centavos", "qtd_despesas",
+        "cod_senador",
+        "ano",
+        "mes",
+        "categoria",
+        "valor_centavos",
+        "qtd_despesas",
     ),
     "publico.fornecedores_anuais": (
-        "cod_senador", "ano", "cnpj", "nome", "valor_centavos", "qtd_despesas",
+        "cod_senador",
+        "ano",
+        "cnpj",
+        "nome",
+        "valor_centavos",
+        "qtd_despesas",
     ),
     "publico.fornecedores_agrupados_anuais": (
-        "cod_senador", "ano", "tipo", "qtd_despesas", "total_centavos", "maior_centavos",
+        "cod_senador",
+        "ano",
+        "tipo",
+        "qtd_despesas",
+        "total_centavos",
+        "maior_centavos",
     ),
     "publico.contato": ("cod_senador", "endereco", "telefones", "email"),
     "publico.perfil": ("cod_senador", "foto_url", "mandato_inicio", "mandato_fim"),
     "publico.equipe": ("cod_senador", "ano", "pessoas"),
     "publico.moradia_verificada": ("cod_senador", "ano"),
     "publico.moradia_meses": (
-        "cod_senador", "ano", "mes", "auxilio_moradia", "imovel_funcional",
+        "cod_senador",
+        "ano",
+        "mes",
+        "auxilio_moradia",
+        "imovel_funcional",
     ),
     "publico.salario": (
-        "cod_senador", "ano", "mes", "remuneracao_basica_centavos",
+        "cod_senador",
+        "ano",
+        "mes",
+        "remuneracao_basica_centavos",
         "remuneracao_liquida_centavos",
     ),
     "publico.verificacoes_resumo": (
-        "verificacao", "ano", "identicos", "explicados", "pendentes", "ocultos", "verificado_em",
+        "verificacao",
+        "ano",
+        "identicos",
+        "explicados",
+        "pendentes",
+        "ocultos",
+        "verificado_em",
     ),
     "publico.verificacoes_motivos": ("verificacao", "ano", "situacao", "motivo", "qtd"),
     "publico.metadados": ("chave", "valor"),
     "interno.verificacao_cota": (
-        "cod_senador", "ano", "despesas_centavos", "resumo_centavos", "sem_categoria_centavos",
-        "resultado", "detalhe",
+        "cod_senador",
+        "ano",
+        "despesas_centavos",
+        "resumo_centavos",
+        "sem_categoria_centavos",
+        "resultado",
+        "detalhe",
     ),
     "interno.verificacao_equipe": (
-        "cod_senador", "ano", "equipe_resumo", "equipe_lista", "resultado", "detalhe", "exibir",
+        "cod_senador",
+        "ano",
+        "equipe_resumo",
+        "equipe_lista",
+        "resultado",
+        "detalhe",
+        "exibir",
     ),
     "interno.verificacao_moradia": ("cod_senador", "ano", "resultado", "detalhe", "exibir"),
     "interno.verificacao_salario": (
-        "cod_senador", "ano", "mes", "resultado", "detalhe", "exibir",
+        "cod_senador",
+        "ano",
+        "mes",
+        "resultado",
+        "detalhe",
+        "exibir",
     ),
     "interno.verificacao_contato": ("cod_senador", "campo", "resultado", "detalhe", "exibir"),
     "interno.verificacao_perfil": ("cod_senador", "campo", "resultado", "detalhe", "exibir"),
     "interno.verificacoes": (
-        "nome", "ano", "identicos", "explicados", "sem_explicacao", "verificado_em",
+        "nome",
+        "ano",
+        "identicos",
+        "explicados",
+        "sem_explicacao",
+        "verificado_em",
     ),
 }
 
@@ -137,9 +186,7 @@ def _tudo(db: sqlite3.Connection, sql: str) -> list[tuple]:
 
 
 def _como_bool(linhas: list[tuple], posicoes: tuple[int, ...]) -> list[tuple]:
-    return [
-        tuple(bool(v) if i in posicoes else v for i, v in enumerate(linha)) for linha in linhas
-    ]
+    return [tuple(bool(v) if i in posicoes else v for i, v in enumerate(linha)) for linha in linhas]
 
 
 def _quando(texto: str) -> datetime:
@@ -235,9 +282,7 @@ def selecionar(db: sqlite3.Connection, agora: datetime) -> dict[str, list[tuple]
                     ON e.cod_senador = c.cod_senador AND e.campo = 'email'
             ORDER BY c.cod_senador""",
     )
-    dados["publico.contato"] = [
-        linha for linha in contato if any(v is not None for v in linha[1:])
-    ]
+    dados["publico.contato"] = [linha for linha in contato if any(v is not None for v in linha[1:])]
 
     # Perfil: a tabela local já só tem o que foi provado (foto e mandato, cada um com o seu freio).
     dados["publico.perfil"] = [
@@ -288,9 +333,13 @@ def selecionar(db: sqlite3.Connection, agora: datetime) -> dict[str, list[tuple]
     )
     dados["publico.verificacoes_resumo"] = [
         (
-            nome, ano, identicos, explicados,
+            nome,
+            ano,
+            identicos,
+            explicados,
             pendentes_moradia.get(ano, 0) if nome == "moradia" else 0,
-            sem_explicacao, _quando(quando),
+            sem_explicacao,
+            _quando(quando),
         )
         for nome, ano, identicos, explicados, sem_explicacao, quando in _tudo(
             db,

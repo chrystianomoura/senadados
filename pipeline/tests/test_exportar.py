@@ -26,7 +26,8 @@ def dados_base():
         ],
         "fornecedores_anuais": [
             (1, 2026, f"22.222.222/{i:04d}-22", f"EMPRESA {i}", 100 * i, 1) for i in range(1, 13)
-        ] + [(1, 2026, CNPJ, "ALFA LTDA", 5000, 4)],
+        ]
+        + [(1, 2026, CNPJ, "ALFA LTDA", 5000, 4)],
         "fornecedores_agrupados_anuais": [
             (1, 2026, "pessoa_fisica", 2, 400, 300),
             (1, 2026, "outro", 1, 50, 50),
@@ -36,8 +37,12 @@ def dados_base():
             (2, None, None, "sen.ana@senado.leg.br"),
         ],
         "perfil": [
-            (1, "https://legis.senado.leg.br/senadores/fotos-oficiais/1", date(2023, 2, 1),
-             date(2031, 1, 31)),
+            (
+                1,
+                "https://legis.senado.leg.br/senadores/fotos-oficiais/1",
+                date(2023, 2, 1),
+                date(2031, 1, 31),
+            ),
             (2, None, date(2019, 2, 1), date(2027, 1, 31)),
         ],
         "equipe": [(1, 2025, 10), (1, 2026, 15)],
@@ -72,7 +77,11 @@ def test_slug_tira_acento_e_liga_com_hifen():
 def test_a_lista_tem_um_item_por_senador_em_ordem_de_codigo(saida):
     assert [s["codigo"] for s in saida["senadores"]] == [1, 2, 3]
     assert saida["senadores"][0] == {
-        "codigo": 1, "slug": "alan-rick", "nome": "ALAN RICK", "tipo": "Titular", "uf": "AC",
+        "codigo": 1,
+        "slug": "alan-rick",
+        "nome": "ALAN RICK",
+        "tipo": "Titular",
+        "uf": "AC",
         "partido": "REPUBLICANOS",
         "foto_url": "https://legis.senado.leg.br/senadores/fotos-oficiais/1",
     }
@@ -80,8 +89,11 @@ def test_a_lista_tem_um_item_por_senador_em_ordem_de_codigo(saida):
 
 def test_metadados(saida):
     assert saida["metadados"] == {
-        "versao_contrato": 2, "data_referencia": "2026-11-18",
-        "carregado_em": "2026-11-19T12:00:00+00:00", "anos": "2008-2026", "senadores": 3,
+        "versao_contrato": 2,
+        "data_referencia": "2026-11-18",
+        "carregado_em": "2026-11-19T12:00:00+00:00",
+        "anos": "2008-2026",
+        "senadores": 3,
         "fonte": "Senado Federal, dados abertos",
     }
 
@@ -93,7 +105,10 @@ def test_quem_e_leva_a_foto_com_credito_e_o_mandato_com_anos_e_datas(saida):
             "credito": "Foto oficial publicada pelo Senado Federal",
         },
         "mandato": {
-            "inicio": 2023, "fim": 2031, "inicio_data": "2023-02-01", "fim_data": "2031-01-31",
+            "inicio": 2023,
+            "fim": 2031,
+            "inicio_data": "2023-02-01",
+            "fim_data": "2031-01-31",
         },
     }
 
@@ -115,7 +130,10 @@ def test_a_lista_so_traz_foto_url_de_quem_tem_foto_provada(saida):
 
 def test_salario_vale_o_mes_mais_recente(saida):
     assert saida["perfis"]["alan-rick"]["salario"] == {
-        "ano": 2026, "mes": 10, "basica_centavos": 4600000, "liquida_centavos": 3100000,
+        "ano": 2026,
+        "mes": 10,
+        "basica_centavos": 4600000,
+        "liquida_centavos": 3100000,
     }
     assert saida["perfis"]["ana-paula-lobato"]["salario"] is None
 
@@ -127,7 +145,8 @@ def test_cota_por_ano_com_meses_categorias_e_maior_mes(saida):
     assert a["parcial"] is True and anos[2025]["parcial"] is False
     assert a["total_centavos"] == 4500
     assert a["meses"] == [
-        {"mes": 1, "total_centavos": 1500}, {"mes": 2, "total_centavos": 1500},
+        {"mes": 1, "total_centavos": 1500},
+        {"mes": 2, "total_centavos": 1500},
         {"mes": 3, "total_centavos": 1500},
     ]
     assert a["maior_mes"] == {"mes": 1, "total_centavos": 1500}  # empate: o mês mais cedo
@@ -155,7 +174,10 @@ def test_fornecedores_so_as_10_maiores_empresas_e_conta_o_total(saida):
     f = saida["perfis"]["alan-rick"]["fornecedores"]["anos"][0]
     assert f["total_empresas"] == 13 and len(f["empresas"]) == 10
     assert f["empresas"][0] == {
-        "cnpj": CNPJ, "nome": "ALFA LTDA", "qtd_despesas": 4, "total_centavos": 5000,
+        "cnpj": CNPJ,
+        "nome": "ALFA LTDA",
+        "qtd_despesas": 4,
+        "total_centavos": 5000,
     }
     valores = [e["total_centavos"] for e in f["empresas"]]
     assert valores == sorted(valores, reverse=True)
@@ -166,7 +188,10 @@ def test_agrupados_nao_levam_nome_nem_documento(saida):
     assert [g["tipo"] for g in f["agrupados"]] == ["outro", "pessoa_fisica"]  # ordem alfabética
     pessoas = f["agrupados"][1]
     assert pessoas == {
-        "tipo": "pessoa_fisica", "qtd_despesas": 2, "total_centavos": 400, "maior_centavos": 300,
+        "tipo": "pessoa_fisica",
+        "qtd_despesas": 2,
+        "total_centavos": 400,
+        "maior_centavos": 300,
     }
     assert set(pessoas) == {"tipo", "qtd_despesas", "total_centavos", "maior_centavos"}
 
@@ -178,14 +203,17 @@ def test_equipe_vale_o_ano_mais_recente(saida):
 
 def test_contato_separa_os_telefones_e_ignora_linha_vazia(saida):
     assert saida["perfis"]["alan-rick"]["contato"] == {
-        "endereco": "Anexo 1", "telefones": ["(61) 3303-0001", "(61) 3303-0002"],
+        "endereco": "Anexo 1",
+        "telefones": ["(61) 3303-0001", "(61) 3303-0002"],
         "email": "sen.alan@senado.leg.br",
     }
 
 
 def test_contato_parcial_mantem_so_o_que_foi_provado(saida):
     assert saida["perfis"]["ana-paula-lobato"]["contato"] == {
-        "endereco": None, "telefones": [], "email": "sen.ana@senado.leg.br",
+        "endereco": None,
+        "telefones": [],
+        "email": "sen.ana@senado.leg.br",
     }
 
 
@@ -224,8 +252,15 @@ def test_moradia_provada_sem_uso_tem_meses_vazio_e_nao_provada_e_nula(saida):
 def test_verificacoes_so_tem_contagens_e_motivos_sem_nomes(saida):
     v = saida["verificacoes"]
     assert v["resumo"][0]["verificado_em"] == "2026-11-19T12:00:00+00:00"
-    assert v["motivos"] == [{"verificacao": "cota", "ano": 2009, "situacao": "oculto",
-                             "motivo": "motivo da lista fechada", "qtd": 5}]
+    assert v["motivos"] == [
+        {
+            "verificacao": "cota",
+            "ano": 2009,
+            "situacao": "oculto",
+            "motivo": "motivo da lista fechada",
+            "qtd": 5,
+        }
+    ]
 
 
 def test_recusa_dois_senadores_com_o_mesmo_endereco():

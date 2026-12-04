@@ -871,3 +871,28 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - O ensaio completo rodou em 04/12/2026 (branch `ci/atualizacao-diaria`, com os segredos): carga ensaiada e desfeita sem queda acusada, exportação, build e conferências com 0 erros (154 perfis comparados com os dados, 28 de 28 mutações acusadas), em 17min45s; com a tela conferida só em 320 e 1.280 pontos, o mesmo ensaio levou 6min29s, também com 0 erros. A publicação e o registro só rodam na `main`.
 - **Status:** aceita.
 - **Resultado (04/12/2026):** depois do merge, a rotina foi rodada à mão com "publicar". Gravou na Neon os dados de 04/12/2026 (guarda sem queda), passou nas conferências com 0 erros (`privacidade.py`, `site.py`, `brutos.py`, `dados.py` e `paginas.mjs`, com 154 perfis comparados com os dados), publicou em senadados.pages.dev e gravou a primeira linha de `data/atualizacoes.md`, num commit do `github-actions[bot]`. Tudo em 8min21s. A partir daí, roda sozinha às 7h17.
+
+## D060: Licença MIT para o código e CC BY 4.0 para os textos
+
+- **Contexto:** até 04/12/2026 o repositório, público, não tinha licença. Sem licença, ninguém tem permissão legal de reusar o código, o que contraria a ideia do projeto (transparência e portfólio).
+- **Opções:** MIT (permissiva e curta); Apache 2.0 (permissiva, com cláusula de patentes que o projeto não precisa); AGPL-3.0 (obriga quem publicar uma versão modificada do site a abrir o código, o que protege a ideia de transparência, mas afasta reuso e é mais pesada de explicar).
+- **Decisão (04/12/2026, do mantenedor):**
+  1. **Código: MIT** ([LICENSE](../LICENSE)), em nome de Chrystiano Moura.
+  2. **Textos e documentação: CC BY 4.0** (os `.md`, os textos do site e as imagens de prova montadas pelo projeto): reuso e adaptação livres, citando o Senadados.
+  3. **Dados do Senado e telas do portal reproduzidas nas imagens de prova:** ficam fora das duas licenças. Seguem as condições do Senado, que pedem no máximo a citação da fonte ([D009](#d009-citação-da-fonte-em-toda-página)).
+- **Por quê:** a MIT é a mais simples e conhecida para um projeto de portfólio, sem custo nem obrigação para quem reusa além de manter o aviso. A CC BY é a licença usual para texto que se quer ver citado.
+- **Status:** aceita.
+
+## D061: Relatório da prova publicado em `data/`, pela rotina diária
+
+- **Contexto:** o passo 7 da [prova](prova.md#ordem-de-construção) pede um relatório que junte o resultado de cada conferência, com a data, antes de a seção ir para o README. O gerador (`ferramentas/conferencia/relatorio.py`) existe desde 04/12/2026, mas o relatório ficava em `ferramentas/saida/`, fora do git, e o README não tinha o que citar.
+- **Opções:** (a) deixar fora do git e citar só o `docs/prova.md`; (b) gravar à mão, de tempos em tempos, em `docs/`; (c) a rotina diária gravar o relatório do dia em `data/`, no commit que ela já faz ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
+- **Decisão (04/12/2026, do mantenedor): (c).**
+  1. A etapa de conferências da rotina guarda a saída de cada conferência em `ferramentas/saida/teste/` (com `tee`; uma falha continua parando a rotina). A leitura do portal (P05) também.
+  2. Uma etapa nova roda `relatorio.py --rotina` e entrega o arquivo ao job `registro`, que o copia para [`data/relatorio-da-prova.md`](../data/relatorio-da-prova.md) **só quando a atualização publicou**. Num dia que parou, fica o relatório do último dia publicado, que descreve o site que continua no ar; a linha de `data/atualizacoes.md` diz que parou.
+  3. Com `--rotina`, o que a rotina não roda por tempo ([D056](#d056-teste-completo-antes-de-publicar)) aparece como "não roda na rotina", e não como falha: os testes do código e os fluxos de clique. Eles rodam no `testar.sh`, e a última rodada completa fica em `docs/andamento.md`. O relatório nunca para a rotina: quem para são as próprias conferências.
+  4. A primeira versão do arquivo foi gerada à mão, em 04/12/2026, da rodada completa do `testar.sh`, para o README ter o que citar desde já. As próximas são da rotina.
+- **Por quê:** é a mesma ideia do registro diário: o histórico do git vira a prova pública de cada dia, sem serviço novo e sem custo. Gravar só quando publicou evita que um dia parado apague o relatório que vale para o site no ar.
+- **Descartado:** (a), porque o README não teria o que citar; (b), porque ficaria velho e dependeria de alguém lembrar.
+- **Limites:** o relatório repete a linha de resumo de cada conferência, cortada em 400 caracteres, e não as listas de erros; a execução de cada dia, no GitHub, guarda a saída completa. Não é auditoria (P10).
+- **Status:** aceita.

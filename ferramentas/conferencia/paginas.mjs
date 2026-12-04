@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { RAIZ, lerJson, navegador, relatorio, servidor } from "./chrome.mjs";
+import { conferirOutras, lerOutras, mutacoesOutras } from "./outras.mjs";
 import { conferirTela, lerTela, mutacoes } from "./tela.mjs";
 
 const LARGURAS = (process.env.LARGURAS ?? "320,375,430,768,1024,1280,1920").split(",").map(Number);
@@ -18,6 +19,9 @@ const AMOSTRA = Number(process.env.AMOSTRA ?? 0);
 
 const lista = lerJson("senadores.json");
 const meta = lerJson("metadados.json");
+const dadosOutras = { meta, lista, verif: lerJson("verificacoes.json") };
+const OUTRAS = ["/", "/verificacoes/", "/sobre-os-dados/"];
+const lidasOutras = {};
 const anoDosDados = Number(meta.data_referencia.slice(0, 4));
 const senadores = AMOSTRA ? lista.slice(0, AMOSTRA) : lista;
 
@@ -128,6 +132,7 @@ function lerPerfil() {
     cartoes,
     guias: [...document.querySelectorAll("details.q")].map((d) => d.id),
     foto: document.querySelector(".ficha img")?.getAttribute("src") ?? null,
+    credito: t(document.querySelector(".ficha .credito")) || null,
     texto: t(document.querySelector("main")),
   };
 }
@@ -184,6 +189,8 @@ function comparaPerfil(caminho, slug, v) {
   if (v.dl.Cargo !== p.tipo) erro(`cargo "${v.dl.Cargo}" para ${p.tipo}`);
   if (p.quem_e?.foto && !v.foto?.includes(`/fotos/${p.codigo}-g.webp`)) erro(`foto: ${v.foto}`);
   if (!p.quem_e?.foto && v.foto) erro("há foto sem dado de foto");
+  const credito = p.quem_e?.foto ? `${p.quem_e.foto.credito}.` : null;
+  if (v.credito !== credito) erro(`crédito da foto: tela "${v.credito}", dado "${credito}"`);
 
   const cota = p.cota?.anos.find((a) => a.ano === ano) ?? null;
   const salario = p.salario?.ano === ano ? p.salario : null;
@@ -255,6 +262,12 @@ try {
         const achados = await aba.js(`(${auditoria})(${largura < 768})`);
         await aba.sossego();
         for (const a of [...achados, ...aba.reclamacoes()]) itens.push({ ...a, onde });
+        if (i === 0 && OUTRAS.includes(caminho)) {
+          const outra = await aba.js(`(${lerOutras})()`);
+          lidasOutras[caminho] = outra;
+          conferidas++;
+          for (const e of conferirOutras(outra, dadosOutras)) itens.push({ tipo: "erro", onde, texto: `dados: ${e}` });
+        }
         if (lido) {
           conferidas++;
           for (const a of comparaPerfil(caminho, slug, lido)) itens.push({ ...a, onde });
@@ -285,11 +298,22 @@ else {
     else itens.push({ tipo: "erro", onde: "mutações da tela", texto: `mutação não acusada: ${nome}` });
   }
 }
+// o mesmo para a página inicial, "Verificações" e "Sobre os dados" (outras.mjs)
+let outrasAcusadas = 0;
+const todasOutras = mutacoesOutras();
+for (const [pagina, nome, estraga] of todasOutras) {
+  if (!lidasOutras[pagina]) { itens.push({ tipo: "erro", onde: "mutações das outras páginas", texto: `${pagina} não foi lida` }); continue; }
+  const copia = JSON.parse(JSON.stringify(lidasOutras[pagina]));
+  estraga(copia);
+  if (conferirOutras(copia, dadosOutras).length) outrasAcusadas++;
+  else itens.push({ tipo: "erro", onde: "mutações das outras páginas", texto: `mutação não acusada: ${nome}` });
+}
 relatorio("paginas", [
   `endereço testado: ${base}`,
   `dados de ${meta.data_referencia}`,
   `páginas: ${paginas.length} | larguras: ${LARGURAS.join(", ")} | aberturas: ${abertas}`,
-  `perfis comparados com os dados: ${conferidas}`,
+  `páginas comparadas com os dados: ${conferidas} (perfis, a página inicial, "Verificações" e "Sobre os dados")`,
+  `mutações da página inicial, "Verificações" e "Sobre os dados" acusadas: ${outrasAcusadas} de ${todasOutras.length}`,
   `o teste sabe falhar? mutações da tela acusadas: ${mutacoesAcusadas} de ${todasMutacoes.length}`,
   `dados estragados de propósito em cada perfil, acusados pela tela: ${varredura.acusadas} de ${varredura.feitas}`,
 ], itens);

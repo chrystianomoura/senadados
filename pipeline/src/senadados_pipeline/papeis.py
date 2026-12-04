@@ -37,8 +37,13 @@ def montar_url(url_dono: str, papel: str, senha: str) -> str:
     servidor = partes.hostname or ""
     porta = f":{partes.port}" if partes.port else ""
     return urlunsplit(
-        (partes.scheme, f"{papel}:{quote(senha, safe='')}@{servidor}{porta}", partes.path,
-         partes.query, partes.fragment)
+        (
+            partes.scheme,
+            f"{papel}:{quote(senha, safe='')}@{servidor}{porta}",
+            partes.path,
+            partes.query,
+            partes.fragment,
+        )
     )
 
 

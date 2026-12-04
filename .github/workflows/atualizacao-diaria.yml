@@ -117,18 +117,25 @@ jobs:
         run: |
           echo conferencias > "$RUNNER_TEMP/etapa"
           set -e
+          # Cada saída fica também em ferramentas/saida/teste/, de onde o relatório da prova a lê (D061).
+          mkdir -p ferramentas/saida/teste
           p="uv run --project pipeline python"
-          $p ferramentas/conferencia/privacidade.py
-          $p ferramentas/conferencia/site.py
+          roda() { nome=$1; shift; "$@" 2>&1 | tee "ferramentas/saida/teste/$nome.log"; }
+          roda privacidade $p ferramentas/conferencia/privacidade.py
+          roda html $p ferramentas/conferencia/site.py
+          roda manifesto $p ferramentas/conferencia/manifesto.py --mutacoes
+          roda reverso $p ferramentas/conferencia/reverso.py --mutacoes
+          # Limpeza e exportação rodadas de novo, duas vezes, com os mesmos dados: a saída não pode mudar (P07).
+          roda repetibilidade $p ferramentas/conferencia/repetir.py
           # No ensaio o banco continua com os dados de ontem, e estas duas comparam o que foi
           # baixado hoje com o banco; só valem quando a carga foi gravada.
           if [ "$PUBLICAR" = true ]; then
-            $p ferramentas/conferencia/brutos.py
-            $p ferramentas/conferencia/dados.py
+            roda brutos $p ferramentas/conferencia/brutos.py
+            roda dados $p ferramentas/conferencia/dados.py
           fi
           # Todas as páginas na menor tela de celular e no computador, comparando cada perfil com os dados.
           # As sete larguras levam 15 minutos e ficam para quando o código muda (D056).
-          LARGURAS=320,1280 CHROME="$(command -v google-chrome)" node ferramentas/conferencia/paginas.mjs
+          LARGURAS=320,1280 CHROME="$(command -v google-chrome)" roda paginas node ferramentas/conferencia/paginas.mjs
 
       - name: publicação
         if: env.PUBLICAR == 'true'
@@ -138,6 +145,28 @@ jobs:
         run: |
           echo publicacao > "$RUNNER_TEMP/etapa"
           npx --yes wrangler@4.171.0 pages deploy web/out --project-name senadados --branch main
+
+      # A leitura do portal (P05 de docs/prova.md) compara o site com o que o portal do Senado mostra ao cidadão,
+      # 1 página por senador, 10 segundos entre elas (cerca de 14 minutos). Não bloqueia a publicação (D057,
+      # decisão 4): uma diferença aparece aqui no registro da execução, mas o resultado do dia não muda.
+      - name: leitura do portal (não bloqueia)
+        if: env.PUBLICAR == 'true'
+        continue-on-error: true
+        run: python3 ferramentas/conferencia/portal.py --mutacoes 2>&1 | tee ferramentas/saida/teste/portal.log
+
+      # O relatório da prova (D061) junta o que cada conferência disse. Só vai para data/ (job registro)
+      # quando o site foi publicado, para descrever sempre o site que está no ar.
+      - name: relatório da prova
+        if: always() && env.PUBLICAR == 'true'
+        run: python3 ferramentas/conferencia/relatorio.py --rotina --saida relatorio-da-prova.md
+
+      - uses: actions/upload-artifact@v4
+        if: always() && env.PUBLICAR == 'true'
+        with:
+          name: relatorio-da-prova
+          path: relatorio-da-prova.md
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: resultado
         id: resultado
@@ -157,7 +186,8 @@ jobs:
           echo "$texto"
           echo "resultado=$texto" >> "$GITHUB_OUTPUT"
 
-  # Um commit por execução de verdade, só com uma linha em data/atualizacoes.md. Deixa o
+  # Um commit por execução de verdade, com uma linha em data/atualizacoes.md e, quando publicou, o
+  # relatório da prova do dia em data/relatorio-da-prova.md (D061). Deixa o
   # histórico como diário das atualizações e conta como atividade do repositório (o GitHub
   # desliga rotinas agendadas de repositório público depois de 60 dias sem atividade).
   registro:
@@ -171,6 +201,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+      - uses: actions/download-artifact@v4
+        if: needs.atualizacao.result == 'success'
+        continue-on-error: true
+        with:
+          name: relatorio-da-prova
+          path: ${{ runner.temp }}/relatorio
       - name: grava a linha do dia
         env:
           RESULTADO: "${{ needs.atualizacao.outputs.resultado || 'Não publicado, a rotina parou antes de começar' }}"
@@ -181,5 +217,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/atualizacoes.md
+          # Só quando publicou; num dia que parou, fica o relatório do último dia publicado.
+          if [ -f "$RUNNER_TEMP/relatorio/relatorio-da-prova.md" ]; then
+            cp "$RUNNER_TEMP/relatorio/relatorio-da-prova.md" data/relatorio-da-prova.md
+            git add data/relatorio-da-prova.md
+          fi
           git commit -m "data: registra a atualização de $dia" -m "Gerado pela rotina diária (D059): $RESULTADO."
           git push

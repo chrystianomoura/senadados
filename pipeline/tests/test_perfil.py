@@ -16,14 +16,23 @@ FOTO = "https://legis.senado.leg.br/senadores/fotos-oficiais/{}"
 JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 1020
 
 
-def item(code=1, nome="Fulano", uf="AC", partido="P1", inicio="2023-02-01", fim="2031-01-31",
-         segunda=True):
+def item(
+    code=1,
+    nome="Fulano",
+    uf="AC",
+    partido="P1",
+    inicio="2023-02-01",
+    fim="2031-01-31",
+    segunda=True,
+):
     mandato = {"PrimeiraLegislaturaDoMandato": {"DataInicio": inicio, "DataFim": "2027-01-31"}}
     if segunda:
         mandato["SegundaLegislaturaDoMandato"] = {"DataInicio": "2027-02-01", "DataFim": fim}
     return {
         "IdentificacaoParlamentar": {
-            "CodigoParlamentar": str(code), "NomeParlamentar": nome, "UfParlamentar": uf,
+            "CodigoParlamentar": str(code),
+            "NomeParlamentar": nome,
+            "UfParlamentar": uf,
             "SiglaPartidoParlamentar": partido,
             "UrlFotoParlamentar": f"http://www.senado.leg.br/senadores/img/fotos-oficiais/senador{code}.jpg",
             "EmailParlamentar": "privado@senado.leg.br",
@@ -36,10 +45,21 @@ def payload(*items):
     return {"ListaParlamentarEmExercicio": {"Parlamentares": {"Parlamentar": list(items)}}}
 
 
-API1 = {"codigoParlamentar": 1, "nomeParlamentar": "FULANO", "uf": "AC", "partido": "P1",
-        "mandato": "2023 / 2031"}
-LEGIS1 = {"nome": "Fulano", "uf": "AC", "partido": "P1", "foto_url": "x",
-          "inicio": "2023-02-01", "fim": "2031-01-31"}
+API1 = {
+    "codigoParlamentar": 1,
+    "nomeParlamentar": "FULANO",
+    "uf": "AC",
+    "partido": "P1",
+    "mandato": "2023 / 2031",
+}
+LEGIS1 = {
+    "nome": "Fulano",
+    "uf": "AC",
+    "partido": "P1",
+    "foto_url": "x",
+    "inicio": "2023-02-01",
+    "fim": "2031-01-31",
+}
 FOTO_OK = {"url": FOTO.format(1), "ok": True, "motivo": None}
 
 
@@ -52,8 +72,15 @@ def test_parse_legis_pega_inicio_da_primeira_e_fim_da_ultima_legislatura():
 
 
 @pytest.mark.parametrize(
-    "ruim", [{}, {"ListaParlamentarEmExercicio": {}}, payload(), payload({"x": 1}),
-             payload(item(1), item(1)), payload(item(1, inicio="01/02/2023"))]
+    "ruim",
+    [
+        {},
+        {"ListaParlamentarEmExercicio": {}},
+        payload(),
+        payload({"x": 1}),
+        payload(item(1), item(1)),
+        payload(item(1, inicio="01/02/2023")),
+    ],
 )
 def test_parse_legis_recusa_formato_inesperado(ruim):
     with pytest.raises(ColetaError):
@@ -70,7 +97,8 @@ def resposta_ok(request):
         return httpx.Response(301, headers={"location": FOTO.format(1)})
     assert request.headers["range"] == "bytes=0-1023"
     return httpx.Response(
-        206, content=JPEG,
+        206,
+        content=JPEG,
         headers={"content-type": "image/jpeg", "content-range": "bytes 0-1023/241034"},
     )
 
@@ -92,12 +120,30 @@ def test_foto_aceita_resposta_completa_com_content_length():
     ("resposta", "trecho"),
     [
         (httpx.Response(404), "resposta 404"),
-        (httpx.Response(206, content=JPEG, headers={"content-type": "text/html",
-                        "content-range": "bytes 0-1023/241034"}), "não JPEG"),
-        (httpx.Response(206, content=b"<html>" + b"x" * 1018, headers={
-            "content-type": "image/jpeg", "content-range": "bytes 0-1023/241034"}), "começa"),
-        (httpx.Response(206, content=JPEG, headers={"content-type": "image/jpeg",
-                        "content-range": "bytes 0-1023/2000"}), "pequena"),
+        (
+            httpx.Response(
+                206,
+                content=JPEG,
+                headers={"content-type": "text/html", "content-range": "bytes 0-1023/241034"},
+            ),
+            "não JPEG",
+        ),
+        (
+            httpx.Response(
+                206,
+                content=b"<html>" + b"x" * 1018,
+                headers={"content-type": "image/jpeg", "content-range": "bytes 0-1023/241034"},
+            ),
+            "começa",
+        ),
+        (
+            httpx.Response(
+                206,
+                content=JPEG,
+                headers={"content-type": "image/jpeg", "content-range": "bytes 0-1023/2000"},
+            ),
+            "pequena",
+        ),
         (httpx.Response(206, content=JPEG, headers={"content-type": "image/jpeg"}), "tamanho"),
     ],
 )
@@ -111,8 +157,11 @@ def test_foto_recusa_endereco_de_outro_codigo_ou_de_fora_do_senado():
     assert not r["ok"] and "código" in r["motivo"]
 
     def de_fora(request):
-        return httpx.Response(206, content=JPEG, headers={
-            "content-type": "image/jpeg", "content-range": "bytes 0-1023/241034"})
+        return httpx.Response(
+            206,
+            content=JPEG,
+            headers={"content-type": "image/jpeg", "content-range": "bytes 0-1023/241034"},
+        )
 
     r = p.check_foto(client_foto(de_fora), 1, "https://outro.exemplo.com/fotos/1")
     assert not r["ok"] and "não é o do Senado" in r["motivo"]
@@ -228,8 +277,9 @@ def client_completo(lista):
 
 def test_run_confere_grava_so_o_provado_e_guarda_a_lista_como_o_senado_publica(tmp_path):
     raw, database = setup(tmp_path)
-    fields, extras = p.run(raw, database, client_completo(payload(item(1, "Fulano"))), TODAY,
-                           clock=lambda: NOW)
+    fields, extras = p.run(
+        raw, database, client_completo(payload(item(1, "Fulano"))), TODAY, clock=lambda: NOW
+    )
     assert {f.campo: f.resultado for f in fields} == {"foto": v.IDENTICAL, "mandato": v.IDENTICAL}
     assert extras == []
     with closing(sqlite3.connect(database)) as connection:
@@ -247,8 +297,13 @@ def test_run_confere_grava_so_o_provado_e_guarda_a_lista_como_o_senado_publica(t
 
 def test_run_avisa_de_quem_so_esta_na_lista_legislativa(tmp_path):
     raw, database = setup(tmp_path)
-    _fields, extras = p.run(raw, database, client_completo(payload(item(1, "Fulano"), item(9))),
-                            TODAY, clock=lambda: NOW)
+    _fields, extras = p.run(
+        raw,
+        database,
+        client_completo(payload(item(1, "Fulano"), item(9))),
+        TODAY,
+        clock=lambda: NOW,
+    )
     assert extras == [9]
 
 

@@ -117,10 +117,7 @@ export function PerfilPagina({
     <div className="lay">
       <aside>
         <div className="ficha">
-          <div
-            className="av"
-            title={perfil.quem_e?.foto ? `${perfil.quem_e.foto.credito}.` : undefined}
-          >
+          <div className="av">
             <FotoSenador
               codigo={perfil.codigo}
               grande
@@ -137,6 +134,8 @@ export function PerfilPagina({
                 {perfil.uf} · {nomeEstado(perfil.uf)}
               </span>
             </div>
+            {/* O crédito fica visível, e não só ao passar o mouse, para chegar também às telas de toque. */}
+            {perfil.quem_e?.foto ? <p className="credito">{perfil.quem_e.foto.credito}.</p> : null}
           </div>
           <dl>
             <dt>Cargo</dt>

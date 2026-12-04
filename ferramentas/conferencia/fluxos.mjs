@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { RAIZ, dorme, lerJson, navegador, relatorio, servidor } from "./chrome.mjs";
+import { conferirLado, mutacoesComparacao } from "./comparacao.mjs";
 
 const LARGURAS = (process.env.LARGURAS ?? "320,375,1280").split(",").map(Number);
 const AMOSTRA = Number(process.env.AMOSTRA ?? 0);
@@ -28,6 +29,8 @@ const comDoisAnos = senadores.find((s) => outrosAnos(s.slug).length)?.slug ?? pr
 const { base, fechar } = await servidor();
 const aba = await navegador(base);
 const itens = [];
+// metades da comparação já lidas e conferidas, para estragar de propósito no fim (o teste sabe falhar)
+const amostrasComparacao = [];
 let onde = "";
 let verificacoes = 0;
 
@@ -260,6 +263,11 @@ const FLUXOS = {
           item("equipe", equipe, (l) => parseInt(l.v, 10) === equipe.pessoas, "equipe");
           item("moradia", moradia, (l) => l.v !== "Sem informação", "moradia");
           item("categorias", cota?.categorias.length, (l) => l.v !== "Sem informação", "categorias");
+          // cada metade, sem tolerância, pelas regras escritas de novo em comparacao.mjs
+          const lido = Object.fromEntries(Object.entries(v.cartoes).map(([id, lados]) => [id, lados[lado]]));
+          const erros = conferirLado(p, ano, anoDosDados, lido);
+          for (const e of erros) confere(false, `comparação: ${e}`);
+          if (!erros.length && amostrasComparacao.length < 40) amostrasComparacao.push({ p, ano, lido });
         }
       }
     }
@@ -440,8 +448,23 @@ try {
   await aba.fecha();
   fechar();
 }
+let comparacaoAcusadas = 0;
+let comparacaoFeitas = 0;
+for (const [nome, estraga] of mutacoesComparacao()) {
+  const alvo = amostrasComparacao.find(({ lido }) => estraga(JSON.parse(JSON.stringify(lido))) !== false);
+  if (!alvo) {
+    if (!SO || SO.includes("comparacao")) itens.push({ tipo: "aviso", onde: "mutações da comparação", texto: `nenhuma amostra para: ${nome}` });
+    continue;
+  }
+  const copia = JSON.parse(JSON.stringify(alvo.lido));
+  estraga(copia);
+  comparacaoFeitas++;
+  if (conferirLado(alvo.p, alvo.ano, anoDosDados, copia).length) comparacaoAcusadas++;
+  else itens.push({ tipo: "erro", onde: "mutações da comparação", texto: `mutação não acusada: ${nome}` });
+}
 relatorio("fluxos", [
   `endereço testado: ${base}`,
   `dados de ${meta.data_referencia}`,
   `senadores: ${senadores.length} | larguras: ${LARGURAS.join(", ")} | verificações feitas: ${verificacoes}`,
+  `o teste sabe falhar? mutações da comparação acusadas: ${comparacaoAcusadas} de ${comparacaoFeitas}`,
 ], itens);

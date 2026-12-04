@@ -126,9 +126,7 @@ def banco(tmp_path, *, quando="2026-11-23T10:00:00-03:00"):
     database = tmp_path / "limpo.sqlite"
     with closing(sqlite3.connect(database)) as connection, connection:
         connection.execute("CREATE TABLE perfil (cod_senador INTEGER, foto_url TEXT)")
-        connection.executemany(
-            "INSERT INTO perfil VALUES (?, ?)", [(1, "https://x/1"), (2, None)]
-        )
+        connection.executemany("INSERT INTO perfil VALUES (?, ?)", [(1, "https://x/1"), (2, None)])
         connection.execute(
             "CREATE TABLE verificacoes (nome TEXT, ano INTEGER, identicos INTEGER, "
             "explicados INTEGER, sem_explicacao INTEGER, verificado_em TEXT)"

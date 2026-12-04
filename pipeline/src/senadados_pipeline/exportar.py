@@ -34,13 +34,15 @@ MAX_EMPRESAS = 10
 # Nome oficial da categoria -> nome curto para o cidadão (tabela de docs/fontes-de-dados.md).
 # Categoria nova do Senado não está aqui: o nome oficial vale nos dois campos.
 NOMES_CURTOS = {
-    "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes":
-        "Locomoção, hospedagem e alimentação",
+    "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes": (
+        "Locomoção, hospedagem e alimentação"
+    ),
     "Contratação de consultorias, assessorias, pesquisas, trabalhos técnicos e outros serviços "
     "de apoio ao exercício do mandato parlamentar": "Consultorias e serviços de apoio ao mandato",
     "Divulgação da atividade parlamentar": "Divulgação da atividade parlamentar",
-    "Aluguel de imóveis para escritório político, compreendendo despesas concernentes a eles.":
-        "Aluguel do escritório político",
+    (
+        "Aluguel de imóveis para escritório político, compreendendo despesas concernentes a eles."
+    ): "Aluguel do escritório político",
     "Passagens aéreas, aquáticas e terrestres nacionais": "Passagens dentro do Brasil",
     "Aquisição de material de consumo para uso no escritório político, inclusive aquisição ou "
     "locação de software, despesas postais, aquisição de publicações, locação de móveis e de "
@@ -58,7 +60,8 @@ LEITURAS = {
         "cod_senador, ano, mes, categoria",
     ),
     "fornecedores_anuais": (
-        "cod_senador, ano, cnpj, nome, valor_centavos, qtd_despesas", "cod_senador, ano, cnpj"
+        "cod_senador, ano, cnpj, nome, valor_centavos, qtd_despesas",
+        "cod_senador, ano, cnpj",
     ),
     "fornecedores_agrupados_anuais": (
         "cod_senador, ano, tipo, qtd_despesas, total_centavos, maior_centavos",
@@ -69,7 +72,8 @@ LEITURAS = {
     "equipe": ("cod_senador, ano, pessoas", "cod_senador, ano"),
     "moradia_verificada": ("cod_senador, ano", "cod_senador, ano"),
     "moradia_meses": (
-        "cod_senador, ano, mes, auxilio_moradia, imovel_funcional", "cod_senador, mes"
+        "cod_senador, ano, mes, auxilio_moradia, imovel_funcional",
+        "cod_senador, mes",
     ),
     "salario": (
         "cod_senador, ano, mes, remuneracao_basica_centavos, remuneracao_liquida_centavos",
@@ -80,7 +84,8 @@ LEITURAS = {
         "verificacao, ano",
     ),
     "verificacoes_motivos": (
-        "verificacao, ano, situacao, motivo, qtd", "verificacao, ano, situacao, motivo"
+        "verificacao, ano, situacao, motivo, qtd",
+        "verificacao, ano, situacao, motivo",
     ),
     "metadados": ("chave, valor", "chave"),
 }
@@ -288,8 +293,14 @@ def montar(dados: dict[str, list[tuple]]) -> dict:
     lista, perfis = [], {}
     for cod, nome, tipo, uf, partido in dados["senadores"]:
         endereco = slug(nome)
-        base = {"codigo": cod, "slug": endereco, "nome": nome, "tipo": tipo, "uf": uf,
-                "partido": partido}
+        base = {
+            "codigo": cod,
+            "slug": endereco,
+            "nome": nome,
+            "tipo": tipo,
+            "uf": uf,
+            "partido": partido,
+        }
         quem_e = bloco_quem_e(perfis_quem_e.get(cod))
         # A lista da home mostra a foto (decidido em 23/11/2026); o endereço só vai se foi provado.
         com_foto = bool(quem_e and quem_e["foto"])
@@ -318,8 +329,15 @@ def montar(dados: dict[str, list[tuple]]) -> dict:
         "perfis": perfis,
         "verificacoes": {
             "resumo": [
-                {"verificacao": v, "ano": a, "identicos": i, "explicados": e, "pendentes": p,
-                 "ocultos": o, "verificado_em": _iso(q)}
+                {
+                    "verificacao": v,
+                    "ano": a,
+                    "identicos": i,
+                    "explicados": e,
+                    "pendentes": p,
+                    "ocultos": o,
+                    "verificado_em": _iso(q),
+                }
                 for v, a, i, e, p, o, q in dados["verificacoes_resumo"]
             ],
             "motivos": [
