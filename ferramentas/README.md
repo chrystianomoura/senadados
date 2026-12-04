@@ -71,4 +71,4 @@ uv run --project pipeline python ferramentas/pesquisa/anos_anteriores.py moradia
 
 - O lint vale como o do pipeline (`ferramentas/ruff.toml`), menos as linhas longas de texto: `uv run --project pipeline ruff check ferramentas`.
 - Os scripts daqui não têm testes próprios: cada um termina dizendo o que achou, e a leitura dessa saída faz parte da conferência.
-- `dados.py` fixa os anos 2025 e 2026 na conferência dos dados brutos; mude quando o ano virar.
+- `dados.py` não fixa ano nem número de senadores: os anos são o da data de referência dos dados e o anterior (D048), e o número de senadores é o da lista oficial baixada no mesmo dia (D026). Até 04/12/2026 os anos 2025 e 2026 e os 81 senadores estavam fixos, e a rotina diária pararia em 01/01/2027.

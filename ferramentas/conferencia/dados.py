@@ -5,7 +5,9 @@ mandato) e, de forma independente do pipeline, as despesas brutas em data/raw/ c
 
 Uso, a partir da raiz (precisa do .env, com DATABASE_URL_LEITURA, e dos dados de web/dados/ e data/):
   uv run --project pipeline --env-file .env python ferramentas/conferencia/dados.py
-Termina com a contagem de ERROS; zero é o esperado. Os anos 2025 e 2026 estão fixos na conferência dos brutos.
+Termina com a contagem de ERROS; zero é o esperado. Nada de ano nem de número de senadores fixo no código: os anos
+são o da data de referência dos dados e o anterior (D048), e o número de senadores é o da lista oficial baixada no
+mesmo dia (D026). Assim a conferência continua valendo na virada do ano e quando um senador entra ou sai.
 """
 
 import collections
@@ -34,6 +36,16 @@ def ok(cond, msg):
         erros.append(msg)
 
 
+D = ROOT / "web/dados"
+lista = json.load(open(D / "senadores.json"))
+meta = json.load(open(D / "metadados.json"))
+# Só o ano dos dados e o anterior (D048); quantos senadores, pela lista oficial do mesmo dia (D026).
+ANO = int(meta["data_referencia"][:4])
+ANOS = (ANO - 1, ANO)
+oficiais = len(json.load(open(ROOT / "data/raw/senadores_atuais.json"))["data"])
+print(f"anos esperados: {ANOS[0]} e {ANOS[1]} | senadores na lista oficial: {oficiais}")
+
+
 # 1) banco na nuvem x banco local
 for ano, soma in q(
     "SELECT ano, SUM(valor_centavos) FROM publico.despesas_mensais GROUP BY ano ORDER BY ano"
@@ -45,13 +57,12 @@ for ano, soma in q(
     print(f"cota {ano}: nuvem {soma / 100:,.2f} | local {loc / 100:,.2f}")
     ok(soma == loc, f"soma da cota {ano} difere")
 nuv = {r[0]: r[1] for r in q("SELECT 'sen', count(*) FROM publico.senadores")}
-ok(nuv["sen"] == 81, "senadores != 81")
-print(
-    "anos no banco:",
-    [r[0] for r in q("SELECT DISTINCT ano FROM publico.despesas_mensais ORDER BY 1")],
-    "| anos fornecedores:",
-    [r[0] for r in q("SELECT DISTINCT ano FROM publico.fornecedores_anuais ORDER BY 1")],
-)
+ok(nuv["sen"] == oficiais, f"senadores na nuvem ({nuv['sen']}) != lista oficial ({oficiais})")
+anos_verba_db = [r[0] for r in q("SELECT DISTINCT ano FROM publico.despesas_mensais ORDER BY 1")]
+anos_forn = [r[0] for r in q("SELECT DISTINCT ano FROM publico.fornecedores_anuais ORDER BY 1")]
+print("anos no banco:", anos_verba_db, "| anos fornecedores:", anos_forn)
+ok(set(anos_verba_db) <= set(ANOS), f"verba de ano fora de {ANOS}: {anos_verba_db}")
+ok(set(anos_forn) <= set(ANOS), f"fornecedores de ano fora de {ANOS}: {anos_forn}")
 res_n = {
     (v, a): (i, e, p, o)
     for v, a, i, e, p, o in q(
@@ -75,13 +86,12 @@ print(
 )
 
 # 2) exportação (JSON) x banco da nuvem
-D = ROOT / "web/dados"
-lista = json.load(open(D / "senadores.json"))
-meta = json.load(open(D / "metadados.json"))
 ok(
-    len(lista) == 81 and meta["versao_contrato"] == 2 and meta["anos"] == "2025-2026",
-    "metadados/lista",
+    len(lista) == oficiais == meta["senadores"],
+    "lista do site, metadados e lista oficial com tamanhos diferentes",
 )
+ok(meta["versao_contrato"] == 2, "versão do contrato")
+ok(meta["anos"] == f"{ANOS[0]}-{ANOS[1]}", f"metadados.anos {meta['anos']} != {ANOS[0]}-{ANOS[1]}")
 cota_db = collections.defaultdict(int)
 for c, a, v in q(
     "SELECT cod_senador, ano, SUM(valor_centavos) FROM publico.despesas_mensais GROUP BY 1,2"
@@ -147,7 +157,7 @@ print("blocos de cota conferidos contra o banco:", n_cota, "| moradia:", n_mor)
 
 # 3) cadeia inteira: despesas brutas do Senado -> JSON (independente do pipeline)
 tot = collections.defaultdict(int)
-for ano in (2025, 2026):
+for ano in ANOS:
     rows = json.load(open(ROOT / f"data/raw/api/ceaps_{ano}.json"))
     for r in rows:
         tot[(int(r["codSenador"]), ano)] += round(float(r["valorReembolsado"]) * 100)
