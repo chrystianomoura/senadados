@@ -392,6 +392,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** quem pegar o projeto precisa achar cada coisa em um lugar só, e achados fora do escopo viram ruído. Apagar o que não vale mais segue D026.
 - **Alternativas descartadas:** manter as páginas de exploração "por histórico" (o git não as tem ainda, mas as decisões já registram o raciocínio); um único documento grande (difícil de manter coerente).
 - **Status:** aceita.
+- **Exceção (04/12/2026):** a pasta `.github/` não tem `README.md` próprio. O GitHub mostra um `README.md` de `.github/` no lugar do README da raiz, na página do repositório, e isso escondeu o README principal de 03 a 04/12/2026. A explicação da rotina fica em `.github/workflows/README.md`.
 
 ## D033: Coleta local que só grava quem está em exercício
 
