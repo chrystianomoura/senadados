@@ -882,3 +882,17 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   3. **Dados do Senado e telas do portal reproduzidas nas imagens de prova:** ficam fora das duas licenças. Seguem as condições do Senado, que pedem no máximo a citação da fonte ([D009](#d009-citação-da-fonte-em-toda-página)).
 - **Por quê:** a MIT é a mais simples e conhecida para um projeto de portfólio, sem custo nem obrigação para quem reusa além de manter o aviso. A CC BY é a licença usual para texto que se quer ver citado.
 - **Status:** aceita.
+
+## D061: Relatório da prova publicado em `data/`, pela rotina diária
+
+- **Contexto:** o passo 7 da [prova](prova.md#ordem-de-construção) pede um relatório que junte o resultado de cada conferência, com a data, antes de a seção ir para o README. O gerador (`ferramentas/conferencia/relatorio.py`) existe desde 04/12/2026, mas o relatório ficava em `ferramentas/saida/`, fora do git, e o README não tinha o que citar.
+- **Opções:** (a) deixar fora do git e citar só o `docs/prova.md`; (b) gravar à mão, de tempos em tempos, em `docs/`; (c) a rotina diária gravar o relatório do dia em `data/`, no commit que ela já faz ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
+- **Decisão (04/12/2026, do mantenedor): (c).**
+  1. A etapa de conferências da rotina guarda a saída de cada conferência em `ferramentas/saida/teste/` (com `tee`; uma falha continua parando a rotina). A leitura do portal (P05) também.
+  2. Uma etapa nova roda `relatorio.py --rotina` e entrega o arquivo ao job `registro`, que o copia para [`data/relatorio-da-prova.md`](../data/relatorio-da-prova.md) **só quando a atualização publicou**. Num dia que parou, fica o relatório do último dia publicado, que descreve o site que continua no ar; a linha de `data/atualizacoes.md` diz que parou.
+  3. Com `--rotina`, o que a rotina não roda por tempo ([D056](#d056-teste-completo-antes-de-publicar)) aparece como "não roda na rotina", e não como falha: os testes do código e os fluxos de clique. Eles rodam no `testar.sh`, e a última rodada completa fica em `docs/andamento.md`. O relatório nunca para a rotina: quem para são as próprias conferências.
+  4. A primeira versão do arquivo foi gerada à mão, em 04/12/2026, da rodada completa do `testar.sh`, para o README ter o que citar desde já. As próximas são da rotina.
+- **Por quê:** é a mesma ideia do registro diário: o histórico do git vira a prova pública de cada dia, sem serviço novo e sem custo. Gravar só quando publicou evita que um dia parado apague o relatório que vale para o site no ar.
+- **Descartado:** (a), porque o README não teria o que citar; (b), porque ficaria velho e dependeria de alguém lembrar.
+- **Limites:** o relatório repete a linha de resumo de cada conferência, cortada em 400 caracteres, e não as listas de erros; a execução de cada dia, no GitHub, guarda a saída completa. Não é auditoria (P10).
+- **Status:** aceita.

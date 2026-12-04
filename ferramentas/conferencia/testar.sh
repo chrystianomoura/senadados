@@ -6,6 +6,10 @@
 # A etapa "dados" precisa do .env (o próprio `uv` o carrega) e de data/; sem eles, ela é pulada e avisada.
 # A etapa "lighthouse" só roda com BASE=https://... (o site publicado, D056); sem ela, é pulada.
 cd "$(dirname "$0")/../.." || exit 1
+# No Mac, a tela não apaga enquanto o teste roda: com ela apagada, o Chrome deixa de desenhar as páginas, a
+# rolagem suave para e há páginas sem resposta (04/12/2026: 17 páginas sem resposta e 12 falhas do cabeçalho
+# com a tela apagando; 0 na rodada completa com ela acesa). O caffeinate só vale enquanto este script roda.
+command -v caffeinate >/dev/null 2>&1 && caffeinate -d -i -w $$ &
 S=ferramentas/saida/teste
 mkdir -p "$S"
 falhas=""
@@ -64,6 +68,10 @@ else
   # D056 (03/12/2026): o Lighthouse só mede o site publicado; sem BASE, não é falha
   echo "lighthouse            PULADA (roda só depois de publicar, com BASE=https://...)"
 fi
+
+# junta o resultado de todas as etapas num relatório só, com a data (docs/prova.md, passo 7)
+python3 ferramentas/conferencia/relatorio.py > "$S/relatorio.log" 2>&1
+echo "relatório da prova: ferramentas/saida/relatorio-da-prova.md"
 
 echo
 if [ -z "$falhas" ]; then

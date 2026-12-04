@@ -11,7 +11,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 | Pronto | Ainda falta |
 |---|---|
 | Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | |
-| Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
+| Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Os testes à mão: celular de verdade, Safari e Firefox ([docs/testes.md](docs/testes.md)) |
 | Banco de dados na nuvem (Neon) e atualização diária automática, às 7h17 ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) | |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
@@ -24,7 +24,7 @@ O site está **publicado em [senadados.pages.dev](https://senadados.pages.dev)**
 | Saber o que o site mostra, tela por tela | [docs/escopo.md](docs/escopo.md) |
 | Saber o que já foi feito e o que vem depois | [docs/andamento.md](docs/andamento.md) |
 | Conferir os números | [docs/verificacoes.md](docs/verificacoes.md) |
-| Ver como se prova que o site mostra o que o Senado publica | [docs/prova.md](docs/prova.md) |
+| Ver como se prova que o site mostra o que o Senado publica | [docs/prova.md](docs/prova.md) e o [relatório do último dia publicado](data/relatorio-da-prova.md) |
 | Ver onde os dados do Senado não batem, com prints | [docs/divergencias-nos-dados-do-senado.md](docs/divergencias-nos-dados-do-senado.md) |
 | Entender por que cada coisa foi decidida | [docs/decisoes.md](docs/decisoes.md) |
 | Rodar o projeto | [Como rodar](#como-rodar) |
@@ -74,6 +74,7 @@ Todo número tem origem oficial, uma consulta que o reproduz e uma data. Quando 
 - Uma informação que **compara** o grupo todo de senadores só aparece se todos a tiverem e os dados baterem para todos.
 - Uma informação **de cada senador** (contato, equipe) aparece para quem foi provado. Se falhar em mais de 5% deles, some para todos, porque o problema provavelmente é nosso ou do serviço do Senado.
 - O que não se comprova **não é mostrado**, sem selos na tela. A página "Verificações" diz quantos casos ficaram de fora.
+- Depois de gerar o site, outra parte do projeto, escrita à parte do pipeline, confere a tela contra o que o Senado publicou, e cada conferência é estragada de propósito para mostrar que sabe falhar ([docs/prova.md](docs/prova.md)). O resultado de cada dia publicado fica em [data/relatorio-da-prova.md](data/relatorio-da-prova.md) ([D061](docs/decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)).
 
 Exemplo, em 03/12/2026: na verba de 2026, 73 senadores com valores batem no centavo, e os outros 7 diferem só por despesas sem categoria, que o resumo do Senado não conta.
 

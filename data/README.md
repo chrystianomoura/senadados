@@ -1,6 +1,6 @@
 # Dados
 
-Esta pasta guarda os dados baixados do Senado para análise e conferência. **Nada daqui vai para o git**: o repositório guarda o código que gera os dados, não os dados ([D014](../docs/decisoes.md#d014-dados-crus-fora-do-git)). Só dois arquivos são versionados: este e o [`atualizacoes.md`](atualizacoes.md), o registro de cada execução da rotina diária ([D059](../docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), que não traz dado nenhum, só a data, o resultado e o link da execução.
+Esta pasta guarda os dados baixados do Senado para análise e conferência. **Nada daqui vai para o git**: o repositório guarda o código que gera os dados, não os dados ([D014](../docs/decisoes.md#d014-dados-crus-fora-do-git)). Só três arquivos são versionados: este, o [`atualizacoes.md`](atualizacoes.md), o registro de cada execução da rotina diária ([D059](../docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), que não traz dado nenhum, só a data, o resultado e o link da execução, e o [`relatorio-da-prova.md`](relatorio-da-prova.md), o resultado de cada conferência no último dia publicado ([D061](../docs/decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)), que traz só a linha de resumo de cada conferência.
 
 ## `raw/` (local, ignorado pelo git)
 
