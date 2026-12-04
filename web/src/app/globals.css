@@ -11,9 +11,10 @@
   --rodape: 84px;
   --lime: #c8f53a;
   --limesoft: #eef8c2;
-  --serif: "Fraunces Variable", Georgia, serif;
-  --sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --marca: "Bricolage Grotesque Variable", sans-serif;
+  /* as famílias vêm do next/font, em layout.tsx, já com a fonte reserva de mesmas medidas */
+  --serif: var(--fonte-serif);
+  --sans: var(--fonte-sans);
+  --marca: var(--fonte-marca);
 }
 
 * { box-sizing: border-box; }
