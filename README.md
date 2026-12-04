@@ -10,12 +10,12 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | Parte manual do teste e publicação do site (o Lighthouse roda depois de publicar) |
+| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | Parte manual do teste que só se faz no site publicado (rede lenta e "Copiar o link") |
 | Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
 | Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Atualização diária automática (hoje é feita à mão) |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
-O site **ainda não está publicado**. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
+O site está **publicado em [senadados.pages.dev](https://senadados.pages.dev)** desde 03/12/2026, com os dados desse dia. A atualização ainda é feita à mão. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
 
 ## Por onde começar
 
@@ -161,7 +161,7 @@ A regra: **nada entra "porque é moderno"**, e o custo precisa ser **zero**, por
 | **psycopg** | Ligar o Python ao banco | Basta para migrações e carga ([D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) |
 | **Pillow** | Cópias menores das fotos | As fotos oficiais são pesadas para o celular ([D047](docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) |
 | **Next.js com TypeScript** | O site | Um endereço por senador, rápido e bom no celular ([D046](docs/decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)) |
-| **Cloudflare Pages** (ainda não publicado) | Hospedar o site | Páginas prontas, plano gratuito sem a restrição de uso não comercial da Vercel |
+| **Cloudflare Pages** (publicado em 03/12/2026) | Hospedar o site | Páginas prontas, plano gratuito sem a restrição de uso não comercial da Vercel |
 | **FastAPI** (a construir) | A API | Gera sozinha a documentação. O site não depende dela, porque o plano gratuito de hospedagem dorme quando fica parado |
 | **GitHub Actions** (a construir) | Atualização diária | Gratuito para repositórios públicos |
 | **pytest, ruff, uv e Vitest** | Testes e qualidade | Uma correção não quebra outra coisa sem aviso |
