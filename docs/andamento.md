@@ -6,7 +6,7 @@ Resumo do que existe, do que foi provado e do que vem a seguir. É o documento p
 
 ## Em uma frase
 
-O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 03/12/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **ainda não está publicado**, e não há API nem atualização diária automática. Próximo passo: o [teste completo](testes.md), preparado em 30/11 e executado só em parte em 01/12; depois, a publicação e a atualização diária ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Em paralelo, a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), aceita em 01/12/2026) já confere, de forma independente do pipeline e para os 81 senadores, a verba, os fornecedores, o cadastro, as fotos e a tela; faltam a leitura do portal, o salário líquido e a repetibilidade.
+O pipeline que coleta, limpa e **prova** os dados do Senado funciona, os dados provados estão no banco (carga de 03/12/2026) e o site já tem início, perfil, comparação, "Verificações" e "Sobre os dados". Ele **está publicado em [senadados.pages.dev](https://senadados.pages.dev) desde 03/12/2026**, depois do [teste completo](testes.md). A atualização diária está montada ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) e liga depois do ensaio com os segredos; a API vem depois ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Em paralelo, a [prova dos dados](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), aceita em 01/12/2026) já confere, de forma independente do pipeline e para os 81 senadores, a verba, os fornecedores, o cadastro, as fotos e a tela; faltam a leitura do portal, o salário líquido e a repetibilidade.
 
 ## Para quem assume (passagem de 01/12/2026)
 
@@ -175,7 +175,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 
 As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções) tirou o que restava). **Infraestrutura e acabamento que faltam** (a ordem está em [escopo.md](escopo.md#13-ordem-de-construção)):
 
-- **Rotina diária (GitHub Actions):** o pipeline roda à mão. A rotina deve repetir coleta, limpeza, verificações, carga, exportação, cópias das fotos e build. Fica para o fim.
+- **Rotina diária (GitHub Actions):** **montada em 03/12/2026** ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), em `.github/workflows/atualizacao-diaria.yml`: todo dia às 7h17 de Brasília, do download à publicação, parando em qualquer falha. Um ensaio sem segredos nos computadores do GitHub mostrou que o Senado os aceita. **Falta:** o mantenedor criar os quatro segredos ([.github/README.md](../.github/README.md)), um ensaio completo e o merge, que liga o agendamento.
 - **Teste completo antes de publicar:** o roteiro e os scripts estão em [testes.md](testes.md). Em 01/12 rodaram em parte (veja a situação lá); falta o `testar.sh` inteiro (com o `.env`) e a parte manual; o Lighthouse roda só depois de publicar (D056).
 - **Publicação no Cloudflare Pages:** **feita em 03/12/2026**, pelo envio direto da pasta `web/out` (o build precisa dos arquivos de dados e das cópias das fotos, que não vão para o git). A política de conteúdo chega no site publicado. Cada atualização dos dados exige gerar o site e enviar de novo, à mão, até a rotina diária existir.
 - **API:** depois do site.
@@ -222,7 +222,7 @@ O site vem antes da API ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-
 10. **Sem ranking** ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)) **e sem canal para reportar erro** ([D053](decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)), desde 30/11/2026.
 11. **A fazer, nesta ordem:** teste completo ([testes.md](testes.md)), publicação no Cloudflare Pages, rotina diária e API.
 
-**A atualização diária** (etapa 7) é uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga e exportação; as URLs de `sd_carga` e `sd_leitura` viram segredos do repositório. Antes de publicar, reconfirmar os limites do Cloudflare Pages e do GitHub Actions. A API fica depois do site, e a hospedagem dela só precisa ser decidida então (a D004 escolheu a Render, com os limites lidos em 19/11/2026).
+**A atualização diária** (etapa 7) está montada ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): uma rotina do GitHub Actions que repete coleta, limpeza, verificações, carga, exportação, build, conferências e publicação, e grava uma linha em [`data/atualizacoes.md`](../data/atualizacoes.md); as URLs de `sd_carga` e `sd_leitura` e o token da Cloudflare viram segredos do repositório. Os limites do GitHub Actions foram lidos nas páginas oficiais em 03/12/2026. Os do Cloudflare Pages foram relidos no mesmo dia ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). A API fica depois do site, e a hospedagem dela só precisa ser decidida então (a D004 escolheu a Render, com os limites lidos em 19/11/2026).
 
 ## Registro dos commits de 18/11/2026
 
@@ -379,3 +379,12 @@ Na branch `data/freio-e-guarda`, ainda sem pull request:
 **Rodado no mesmo dia**, com o OK do mantenedor: coleta, limpeza, verificações, carga em ensaio e depois gravada na Neon (dados de 03/12/2026). O registro está em [verificacoes.md](verificacoes.md#recarga-de-03122026).
 | `docs: registra a recarga de 03/12/2026 com o freio por causa e a guarda` | Os números do dia em `verificacoes.md`, `andamento.md`, README e AGENTS |
 | `docs: registra o site gerado com os dados de 03/12/2026 e as conferências` | Exportador, fotos e build refeitos; `dados.py`, `brutos.py`, `site.py`, `privacidade.py` e `paginas.mjs` (1.280 pontos) com 0 erros |
+
+Na branch `ci/atualizacao-diaria`, a partir da `main` depois da publicação:
+
+| Título do commit | O quê |
+|---|---|
+| `docs: registra o M9 e o "Copiar o link" como aprovados` | A última parte manual do teste, conferida pelo mantenedor no celular |
+| `ci: adiciona a atualização diária no GitHub Actions` | A D059: a rotina das 7h17, o registro em `data/atualizacoes.md` e o `.github/README.md` com os segredos |
+
+Antes, a branch `ci/teste-atualizacao` (só no GitHub, sem merge) rodou coleta, limpeza e verificações nos computadores do GitHub, sem segredos, em 3min19s, com os mesmos números do dia.
