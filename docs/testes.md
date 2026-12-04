@@ -139,3 +139,11 @@ Contra `https://senadados.pages.dev`, com os dados de 03/12/2026:
 - **`fluxos.mjs`:** 10.341 verificações, 0 erros e 0 avisos. Uma primeira rodada, com o mantenedor longe do computador, deu 14 erros, todos "a marca subir ao topo" (a rolagem suave não chegou ao topo em 8 segundos); a mesma parte, sozinha, passou quatro vezes, e a rodada completa repetida passou inteira. A causa provável, **não confirmada**, é a tela apagada travar a rolagem suave. **Em 04/12/2026** o mesmo aconteceu (17 páginas sem resposta do Chrome no `paginas.mjs` e 12 falhas do cabeçalho, com a tela apagando várias vezes), e a rodada completa com a tela acesa passou com 0 erros. Desde então o `testar.sh` mantém a tela do Mac acesa enquanto roda (`caffeinate`).
 - **Lighthouse 13.7.0**, cinco páginas no celular e no computador: 100 em acessibilidade, boas práticas e busca em todas; desempenho 100 em oito e 90 em duas ("Verificações" no computador e "Sobre os dados" no celular), pelo conteúdo que se move ao carregar (achado da seção 6).
 - **M9 e "Copiar o link", do mantenedor:** passaram em 03/12/2026, no celular, com o site publicado. Na rede lenta nada ficou ilegível enquanto carregava, e o botão copiou o endereço da página.
+
+## 9. Versão 1 publicada (04/12/2026, dados de 04/12)
+
+Contra `https://senadados.pages.dev`, depois da publicação pela rotina diária ([execução de 04/12/2026, 12h56](https://github.com/chrystianomoura/senadados/actions/runs/47365728966)):
+
+- **Lighthouse 13.7.0**, as mesmas cinco páginas no celular e no computador: **100 em tudo** (desempenho, acessibilidade, boas práticas e busca), nas dez medições. As duas notas 90 de 03/12 subiram para 100.
+- **Cartão de compartilhamento** ([D062](decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)): o título e a imagem chegam no HTML publicado, e a imagem responde (1200 × 630, 58 KB). A aparência no WhatsApp foi conferida numa simulação; num WhatsApp de verdade, **não verificado** por esta conferência.
+- **As conferências da rotina**, no [relatório do dia](../data/relatorio-da-prova.md): todas com 0 erros; a leitura do portal leu as 81 páginas, com 0 divergências e 640 de 640 mutações acusadas; 1.611 de 1.611 mutações somadas.
