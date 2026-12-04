@@ -390,4 +390,4 @@ Na branch `ci/atualizacao-diaria`, a partir da `main` depois da publicação:
 | `ci: confere a tela em duas larguras na rotina diária` | `paginas.mjs` em 320 e 1.280 pontos todo dia; as sete larguras ficam para quando o código muda |
 | `ci: tira o gatilho de ensaio da branch da rotina diária` | O gatilho servia só para os dois ensaios de 04/12/2026, que passaram (17min45s e 6min29s) |
 
-Antes, a branch `ci/teste-atualizacao` (só no GitHub, sem merge) rodou coleta, limpeza e verificações nos computadores do GitHub, sem segredos, em 3min19s, com os mesmos números do dia.
+Antes, a branch `ci/teste-atualizacao` (sem merge, apagada em 04/12/2026 depois de cumprir o papel) rodou coleta, limpeza e verificações nos computadores do GitHub, sem segredos, em 3min19s, com os mesmos números do dia.
