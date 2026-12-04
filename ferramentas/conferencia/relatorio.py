@@ -64,7 +64,7 @@ PROMESSAS = {
     ),
     "P09": (
         "O que ficou de fora é contado em Verificações",
-        [("paginas.mjs (outras.mjs)", "paginas")],
+        [("fora.py", "fora"), ("paginas.mjs (outras.mjs)", "paginas")],
     ),
     "P10": ("O limite é dito: não é auditoria", []),
 }

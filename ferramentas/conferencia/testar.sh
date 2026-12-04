@@ -37,6 +37,7 @@ etapa links-dos-docs python3 ferramentas/conferencia/links.py
 etapa privacidade python3 ferramentas/conferencia/privacidade.py
 etapa html python3 ferramentas/conferencia/site.py
 etapa manifesto python3 ferramentas/conferencia/manifesto.py --mutacoes
+etapa fora python3 ferramentas/conferencia/fora.py --mutacoes
 etapa reverso python3 ferramentas/conferencia/reverso.py --mutacoes
 if [ -d data/raw/api ] && [ -d web/dados ]; then
   etapa brutos python3 ferramentas/conferencia/brutos.py --mutacoes

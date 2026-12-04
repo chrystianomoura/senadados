@@ -125,6 +125,7 @@ jobs:
           roda privacidade $p ferramentas/conferencia/privacidade.py
           roda html $p ferramentas/conferencia/site.py
           roda manifesto $p ferramentas/conferencia/manifesto.py --mutacoes
+          roda fora $p ferramentas/conferencia/fora.py --mutacoes
           roda reverso $p ferramentas/conferencia/reverso.py --mutacoes
           # Limpeza e exportação rodadas de novo, duas vezes, com os mesmos dados: a saída não pode mudar (P07).
           roda repetibilidade $p ferramentas/conferencia/repetir.py
