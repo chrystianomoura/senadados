@@ -10,12 +10,12 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | Parte manual do teste que só se faz no site publicado (rede lenta e "Copiar o link") |
+| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | |
 | Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
-| Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Atualização diária automática (hoje é feita à mão) |
+| Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Ligar a atualização diária automática: a rotina está montada e passou no ensaio completo ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), liga com o merge |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
-O site está **publicado em [senadados.pages.dev](https://senadados.pages.dev)** desde 03/12/2026, com os dados desse dia. A atualização ainda é feita à mão. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
+O site está **publicado em [senadados.pages.dev](https://senadados.pages.dev)** desde 03/12/2026, com os dados desse dia. A atualização ainda é feita à mão; a rotina diária, às 7h17, está montada ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) passou no ensaio completo de 04/12/2026 e liga quando entrar na `main`. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
 
 ## Por onde começar
 
@@ -163,7 +163,7 @@ A regra: **nada entra "porque é moderno"**, e o custo precisa ser **zero**, por
 | **Next.js com TypeScript** | O site | Um endereço por senador, rápido e bom no celular ([D046](docs/decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)) |
 | **Cloudflare Pages** (publicado em 03/12/2026) | Hospedar o site | Páginas prontas, plano gratuito sem a restrição de uso não comercial da Vercel |
 | **FastAPI** (a construir) | A API | Gera sozinha a documentação. O site não depende dela, porque o plano gratuito de hospedagem dorme quando fica parado |
-| **GitHub Actions** (a construir) | Atualização diária | Gratuito para repositórios públicos |
+| **GitHub Actions** | Atualização diária, às 7h17 ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) | Gratuito para repositórios públicos (página oficial, 03/12/2026) |
 | **pytest, ruff, uv e Vitest** | Testes e qualidade | Uma correção não quebra outra coisa sem aviso |
 
 **Descartado:** Excel e Power BI (não mostram código nem decisões), R (fraco para criar a API), JavaScript para tratar os dados (ecossistema menor), ORM e Alembic (complexidade sem ganho para poucas migrações) e Streamlit (limita o endereço por senador, o uso no celular e o visual).

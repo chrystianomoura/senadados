@@ -18,7 +18,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 | Exportador dos dados do site | Pronto, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
 | Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)), "Verificações" e "Sobre os dados". **Publicado em [senadados.pages.dev](https://senadados.pages.dev) em 03/12/2026** ([D003](docs/decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). Não há ranking ([D051](docs/decisoes.md#d051-sem-ranking-entre-os-senadores)) |
 | Prova dos dados | **Em andamento** ([docs/prova.md](docs/prova.md), [D057](docs/decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): a verba, os fornecedores, o cadastro, as fotos e a tela dos 81 senadores já são conferidos de forma independente do pipeline (`ferramentas/conferencia/brutos.py` e `tela.mjs`), e o teste sabe falhar. Faltam a leitura do portal, o salário líquido e a repetibilidade |
-| Falta | Atualização diária automática e API. Do teste ([docs/testes.md](docs/testes.md)), só a parte manual que depende do site publicado (rede lenta e "Copiar o link"). O freio do salário por causa e a guarda antes de gravar estão feitos e rodaram na carga de 03/12 ([D058](docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)). Não há ranking (D051) nem canal para reportar erro (D053) |
+| Falta | Ligar a atualização diária automática (rotina montada em `.github/`, [D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git): o ensaio completo passou em 04/12/2026, liga com o merge) e a API. O freio do salário por causa e a guarda antes de gravar estão feitos e rodaram na carga de 03/12 ([D058](docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)). Não há ranking (D051) nem canal para reportar erro (D053) |
 
 O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
 
@@ -31,7 +31,7 @@ O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dado
 - os `README.md` de cada pasta (`data/`, `design/`, `pipeline/`, `web/`, `ferramentas/`);
 - o código de `pipeline/`, `web/` e `ferramentas/`, as migrações em `pipeline/migracoes/` e os testes.
 
-Arquivos com segredos (`.env` e parecidos) **não** são lidos: o agente nunca os abre nem os repete. Se algo não puder ser lido, o agente diz o que ficou de fora, em vez de supor o conteúdo (princípio 3).
+Arquivos com segredos (`.env` e parecidos) **não** são lidos: o agente nunca os abre nem os repete. **Única exceção (03/12/2026):** a pedido do mantenedor, o agente pode copiar um valor do `.env` direto para a área de transferência, sem exibi-lo, para o mantenedor colar num segredo do GitHub. Se algo não puder ser lido, o agente diz o que ficou de fora, em vez de supor o conteúdo (princípio 3).
 
 **Por quê:** as regras deste projeto estão espalhadas (cada decisão tem um porquê em `decisoes.md`, e o código segue regras que só os documentos explicam). Quem trabalha sem ler tudo repete decisões já descartadas, quebra regras de exibição (D025, D037) ou deixa documentos desatualizados.
 
@@ -160,7 +160,7 @@ senadados/
 ├── api/             # (a criar) FastAPI
 ├── web/             # site (Next.js, TypeScript): início, perfil, comparação, verificações e sobre os dados
 ├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados, testar o site e pesquisas
-└── .github/         # (a criar) automações
+└── .github/         # automações: a atualização diária (D059)
 ```
 
 As pastas "a criar" nascem quando forem necessárias, não antes. Toda pasta criada ganha um `README.md` curto dizendo o que é ([D032](docs/decisoes.md#d032-organização-do-repositório-e-dos-documentos)).

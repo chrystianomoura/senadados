@@ -1,0 +1,185 @@
+# Atualização diária (D059): baixa os dados do Senado, confere, grava no Neon, gera o site,
+# confere de novo e publica. Qualquer falha para a rotina, e o site continua com os dados
+# anteriores (falha fechada). A guarda da carga (D058) não grava se um dado sumiria de mais
+# de 5% dos senadores que continuam.
+#
+# Só a execução agendada, ou a manual com "publicar" marcado, grava e publica. As outras
+# fazem tudo em ensaio: a carga é desfeita no fim e nada é publicado.
+#
+# Segredos do repositório (criados pelo mantenedor, nunca no código): DATABASE_URL_CARGA,
+# DATABASE_URL_LEITURA, CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+name: atualização diária
+
+on:
+  schedule:
+    # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora.
+    - cron: "17 7 * * *"
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Gravar no banco e publicar o site (sem isto, só ensaia)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: atualizacao-diaria
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # O dia dos dados é o de Brasília, e não o do computador do GitHub (que usa o horário UTC).
+  TZ: America/Sao_Paulo
+  PUBLICAR: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true) }}
+
+jobs:
+  atualizacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      resultado: ${{ steps.resultado.outputs.resultado }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # a conferência de privacidade lê o histórico do git
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: prepara o ambiente
+        env:
+          DATABASE_URL_CARGA: ${{ secrets.DATABASE_URL_CARGA }}
+          DATABASE_URL_LEITURA: ${{ secrets.DATABASE_URL_LEITURA }}
+        run: |
+          echo ambiente > "$RUNNER_TEMP/etapa"
+          # o endereço do banco não aparece no registro público da execução
+          python3 -c "import os, urllib.parse as u; [print('::add-mask::' + (u.urlsplit(os.environ[v]).hostname or '')) for v in ('DATABASE_URL_CARGA', 'DATABASE_URL_LEITURA') if os.environ.get(v)]"
+          pipx install uv
+          cd pipeline && uv sync
+          cd ../web && npm ci
+
+      - name: coleta
+        working-directory: pipeline
+        run: |
+          echo coleta > "$RUNNER_TEMP/etapa"
+          uv run python -m senadados_pipeline.coleta --sobrescrever
+
+      - name: limpeza
+        working-directory: pipeline
+        run: |
+          echo limpeza > "$RUNNER_TEMP/etapa"
+          uv run python -m senadados_pipeline.limpeza
+
+      - name: verificações
+        working-directory: pipeline
+        run: |
+          for etapa in verificacao equipe moradia contato salario perfil fotos; do
+            echo "$etapa" > "$RUNNER_TEMP/etapa"
+            echo "::group::$etapa"
+            uv run python -m "senadados_pipeline.$etapa"
+            echo "::endgroup::"
+          done
+
+      - name: carga no banco
+        working-directory: pipeline
+        env:
+          DATABASE_URL_CARGA: ${{ secrets.DATABASE_URL_CARGA }}
+        run: |
+          echo carga > "$RUNNER_TEMP/etapa"
+          if [ "$PUBLICAR" = true ]; then
+            uv run python -m senadados_pipeline.carga --apply
+          else
+            uv run python -m senadados_pipeline.carga
+          fi
+
+      - name: exportação dos dados do site
+        working-directory: pipeline
+        env:
+          DATABASE_URL_LEITURA: ${{ secrets.DATABASE_URL_LEITURA }}
+        run: |
+          echo exportacao > "$RUNNER_TEMP/etapa"
+          uv run python -m senadados_pipeline.exportar
+
+      - name: geração do site
+        working-directory: web
+        run: |
+          echo site > "$RUNNER_TEMP/etapa"
+          npm run build
+
+      - name: conferências
+        env:
+          DATABASE_URL_LEITURA: ${{ secrets.DATABASE_URL_LEITURA }}
+        run: |
+          echo conferencias > "$RUNNER_TEMP/etapa"
+          set -e
+          p="uv run --project pipeline python"
+          $p ferramentas/conferencia/privacidade.py
+          $p ferramentas/conferencia/site.py
+          # No ensaio o banco continua com os dados de ontem, e estas duas comparam o que foi
+          # baixado hoje com o banco; só valem quando a carga foi gravada.
+          if [ "$PUBLICAR" = true ]; then
+            $p ferramentas/conferencia/brutos.py
+            $p ferramentas/conferencia/dados.py
+          fi
+          # Todas as páginas na menor tela de celular e no computador, comparando cada perfil com os dados.
+          # As sete larguras levam 15 minutos e ficam para quando o código muda (D056).
+          LARGURAS=320,1280 CHROME="$(command -v google-chrome)" node ferramentas/conferencia/paginas.mjs
+
+      - name: publicação
+        if: env.PUBLICAR == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          echo publicacao > "$RUNNER_TEMP/etapa"
+          npx --yes wrangler@4.171.0 pages deploy web/out --project-name senadados --branch main
+
+      - name: resultado
+        id: resultado
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = success ]; then
+            dados=$(python3 -c "import json; m = json.load(open('web/dados/metadados.json')); print(m['data_referencia'], m['senadores'])")
+            set -- $dados
+            if [ "$PUBLICAR" = true ]; then
+              texto="Publicado: dados de $1, $2 senadores"
+            else
+              texto="Ensaio sem publicar: tudo passou"
+            fi
+          else
+            texto="Não publicado: parou na etapa \"$(cat "$RUNNER_TEMP/etapa" 2>/dev/null || echo início)\"; o site continua com os dados anteriores"
+          fi
+          echo "$texto"
+          echo "resultado=$texto" >> "$GITHUB_OUTPUT"
+
+  # Um commit por execução de verdade, só com uma linha em data/atualizacoes.md. Deixa o
+  # histórico como diário das atualizações e conta como atividade do repositório (o GitHub
+  # desliga rotinas agendadas de repositório público depois de 60 dias sem atividade).
+  registro:
+    needs: atualizacao
+    if: always() && needs.atualizacao.result != 'cancelled' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: grava a linha do dia
+        env:
+          RESULTADO: "${{ needs.atualizacao.outputs.resultado || 'Não publicado, a rotina parou antes de começar' }}"
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          dia=$(date +%d/%m/%Y)
+          echo "| $dia $(date +%H:%M) | $RESULTADO | [ver]($EXECUCAO) |" >> data/atualizacoes.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/atualizacoes.md
+          git commit -m "data: registra a atualização de $dia" -m "Gerado pela rotina diária (D059): $RESULTADO."
+          git push
