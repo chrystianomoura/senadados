@@ -114,7 +114,7 @@ perfil = {
         "SELECT cod_senador, foto_url, mandato_inicio, mandato_fim FROM publico.perfil"
     )
 }
-n_cota = n_mor = 0
+n_cota = n_mor = n_sal = 0
 for it in lista:
     p = json.load(open(D / "senadores" / f"{it['slug']}.json"))
     for a in (p["cota"] or {"anos": []})["anos"]:
@@ -137,7 +137,14 @@ for it in lista:
             f"moradia {p['nome']} {m['ano']}",
         )
     if p["salario"]:
-        ok(sal[p["codigo"]][2] == p["salario"]["basica_centavos"], f"salário {p['nome']}")
+        # ano, mês, básica e líquida: todos os campos do bloco, e não só a básica
+        s_ = p["salario"]
+        ok(
+            sal.get(p["codigo"])
+            == (s_["ano"], s_["mes"], s_["basica_centavos"], s_["liquida_centavos"]),
+            f"salário {p['nome']}",
+        )
+        n_sal += 1
     else:
         ok(p["codigo"] not in sal, f"salário ausente {p['nome']}")
     if p["equipe"]:
@@ -153,7 +160,7 @@ for it in lista:
             and q_e["mandato"]["fim_data"] == str(pf[2]),
             f"mandato {p['nome']}",
         )
-print("blocos de cota conferidos contra o banco:", n_cota, "| moradia:", n_mor)
+print("blocos de cota conferidos contra o banco:", n_cota, "| moradia:", n_mor, "| salário:", n_sal)
 
 # 3) cadeia inteira: despesas brutas do Senado -> JSON (independente do pipeline)
 tot = collections.defaultdict(int)
