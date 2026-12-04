@@ -872,6 +872,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - O ensaio completo rodou em 04/12/2026 (branch `ci/atualizacao-diaria`, com os segredos): carga ensaiada e desfeita sem queda acusada, exportação, build e conferências com 0 erros (154 perfis comparados com os dados, 28 de 28 mutações acusadas), em 17min45s; com a tela conferida só em 320 e 1.280 pontos, o mesmo ensaio levou 6min29s, também com 0 erros. A publicação e o registro só rodam na `main`.
 - **Status:** aceita.
 - **Resultado (04/12/2026):** depois do merge, a rotina foi rodada à mão com "publicar". Gravou na Neon os dados de 04/12/2026 (guarda sem queda), passou nas conferências com 0 erros (`privacidade.py`, `site.py`, `brutos.py`, `dados.py` e `paginas.mjs`, com 154 perfis comparados com os dados), publicou em senadados.pages.dev e gravou a primeira linha de `data/atualizacoes.md`, num commit do `github-actions[bot]`. Tudo em 8min21s. A partir daí, roda sozinha às 7h17.
+- **Ajuste (04/12/2026):** na primeira manhã, a execução agendada das 7h17 **não aconteceu** (nenhuma execução "schedule" no histórico do GitHub). O agendamento usava o fuso escrito (`timezone: America/Sao_Paulo`); passou a ser em UTC, `17 10 * * *`, que é 7h17 em Brasília, sem horário de verão desde 2019. A causa exata não foi confirmada; o horário em UTC é o formato que o GitHub documenta há mais tempo.
 
 ## D060: Licença MIT para o código e CC BY 4.0 para os textos
 

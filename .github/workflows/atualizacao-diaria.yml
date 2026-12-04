@@ -12,9 +12,10 @@ name: atualização diária
 
 on:
   schedule:
+    # 7h17 de Brasília, escrito em UTC (10h17): Brasília não tem horário de verão desde 2019. Com o fuso
+    # escrito no agendamento ("timezone"), a primeira manhã, 04/12/2026, passou sem nenhuma execução.
     # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora.
-    - cron: "17 7 * * *"
-      timezone: "America/Sao_Paulo"
+    - cron: "17 10 * * *"
   workflow_dispatch:
     inputs:
       publicar:
