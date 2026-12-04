@@ -180,7 +180,7 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 - **Publicação no Cloudflare Pages:** **feita em 03/12/2026**, pelo envio direto da pasta `web/out` (o build precisa dos arquivos de dados e das cópias das fotos, que não vão para o git). A política de conteúdo chega no site publicado. Cada atualização dos dados exige gerar o site e enviar de novo, à mão, até a rotina diária existir.
 - **API:** depois do site.
 - **Limites dos planos gratuitos:** os da **Neon** foram reconfirmados na página oficial em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)). Os do Cloudflare Pages foram relidos nas páginas oficiais em 30/11 e 03/12/2026 ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). Os da Render e do GitHub Actions seguem de fonte secundária e precisam ser reconfirmados.
-- **Licença do código:** ainda não escolhida.
+- **Licença:** ~~ainda não escolhida~~ **escolhida em 04/12/2026** ([D060](decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos)): MIT para o código e CC BY 4.0 para os textos.
 - **Revisão final dos documentos**, no fim (houve uma antes da publicação, em 30/11).
 
 **Decidido em 03/12/2026 ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)):** no salário, só os prováveis defeitos contam para o freio, e a carga tem uma guarda que não grava quando mais de 5% dos senadores que continuam perderiam um dado que está no ar. O histórico da pendência, como estava em 01/12/2026:

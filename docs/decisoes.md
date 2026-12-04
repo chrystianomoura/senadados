@@ -871,3 +871,14 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - O ensaio completo rodou em 04/12/2026 (branch `ci/atualizacao-diaria`, com os segredos): carga ensaiada e desfeita sem queda acusada, exportação, build e conferências com 0 erros (154 perfis comparados com os dados, 28 de 28 mutações acusadas), em 17min45s; com a tela conferida só em 320 e 1.280 pontos, o mesmo ensaio levou 6min29s, também com 0 erros. A publicação e o registro só rodam na `main`.
 - **Status:** aceita.
 - **Resultado (04/12/2026):** depois do merge, a rotina foi rodada à mão com "publicar". Gravou na Neon os dados de 04/12/2026 (guarda sem queda), passou nas conferências com 0 erros (`privacidade.py`, `site.py`, `brutos.py`, `dados.py` e `paginas.mjs`, com 154 perfis comparados com os dados), publicou em senadados.pages.dev e gravou a primeira linha de `data/atualizacoes.md`, num commit do `github-actions[bot]`. Tudo em 8min21s. A partir daí, roda sozinha às 7h17.
+
+## D060: Licença MIT para o código e CC BY 4.0 para os textos
+
+- **Contexto:** até 04/12/2026 o repositório, público, não tinha licença. Sem licença, ninguém tem permissão legal de reusar o código, o que contraria a ideia do projeto (transparência e portfólio).
+- **Opções:** MIT (permissiva e curta); Apache 2.0 (permissiva, com cláusula de patentes que o projeto não precisa); AGPL-3.0 (obriga quem publicar uma versão modificada do site a abrir o código, o que protege a ideia de transparência, mas afasta reuso e é mais pesada de explicar).
+- **Decisão (04/12/2026, do mantenedor):**
+  1. **Código: MIT** ([LICENSE](../LICENSE)), em nome de Chrystiano Moura.
+  2. **Textos e documentação: CC BY 4.0** (os `.md`, os textos do site e as imagens de prova montadas pelo projeto): reuso e adaptação livres, citando o Senadados.
+  3. **Dados do Senado e telas do portal reproduzidas nas imagens de prova:** ficam fora das duas licenças. Seguem as condições do Senado, que pedem no máximo a citação da fonte ([D009](#d009-citação-da-fonte-em-toda-página)).
+- **Por quê:** a MIT é a mais simples e conhecida para um projeto de portfólio, sem custo nem obrigação para quem reusa além de manter o aviso. A CC BY é a licença usual para texto que se quer ver citado.
+- **Status:** aceita.

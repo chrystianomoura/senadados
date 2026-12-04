@@ -202,4 +202,8 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 
 **Dados:** pertencem ao Senado Federal, que permite o uso livre exigindo, no máximo, a citação da fonte. O Senadados cita a fonte e a data em cada informação.
 
-**Código:** licença ainda não escolhida. A escolha será registrada em [docs/decisoes.md](docs/decisoes.md).
+**Código:** [licença MIT](LICENSE). Pode ser usado, copiado e modificado, inclusive para outros fins, desde que se mantenha o aviso de autoria e de licença.
+
+**Textos e documentação** (os arquivos `.md`, os textos do site e as imagens de prova feitas pelo projeto): [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Podem ser reusados e adaptados, citando o Senadados como fonte.
+
+As duas licenças não valem para os dados do Senado nem para as telas do portal do Senado reproduzidas nas imagens de prova: esses continuam com o Senado, nas condições acima. A escolha está na [D060](docs/decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos).
