@@ -46,6 +46,7 @@ sh ferramentas/conferencia/testar.sh
 | `conferencia/outras.mjs` | O que a página inicial (cada cartão e a contagem), "Verificações" (as duas tabelas, os motivos e a data) e "Sobre os dados" (data e anos) mostram, comparado com os arquivos de dados, com as regras de exibição escritas de novo; 13 mutações. Usado pelo `paginas.mjs`, na primeira largura |
 | `conferencia/tela.mjs` | O que o perfil mostra (lido dentro da página) e a comparação com o arquivo de dados pela regra de exibição, e as mutações da tela; usado pelo `paginas.mjs` |
 | `conferencia/fluxos.mjs` | O uso do site com cliques de verdade, em 320, 375 e 1.280 pontos: busca, filtros, troca de ano, comparação, seta de voltar, atalhos, teclado e erro 404 |
+| `conferencia/comparacao.mjs` | O que cada metade de cada cartão da comparação deve mostrar, pelas regras escritas de novo (D030, D048, D050), sem tolerância, e as 13 mutações que o `fluxos.mjs` exige que sejam acusadas. Não confere as frases que comparam os dois nem a pílula da diferença |
 | `conferencia/lighthouse.mjs` | Notas do Lighthouse nas cinco telas, no celular e no computador. Roda só no site publicado (D056); o `testar.sh` a pula sem `BASE` |
 | `conferencia/chrome.mjs` | Peças comuns das varreduras (não se roda sozinho) |
 | `conferencia/servir_com_csp.mjs` | Serve `web/out/` com a política de conteúdo de `web/public/_headers` e a página de erro, para testar no navegador |
