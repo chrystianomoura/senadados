@@ -209,7 +209,7 @@ Metas a medir, não resultados já obtidos:
 | Internet Archive | Acusa cópia, mas não consegui listar | Testar de novo |
 | Virada de 2027 | Até 54 páginas saem de uma vez | Decidido: apagar os dados de quem sair (banco, arquivos brutos, site e API) |
 | Pessoas físicas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | Proteções mantidas; risco de LGPD aceito pelo mantenedor, por serem dados públicos | Nenhuma ação |
-| Limites dos planos gratuitos | Neon reconfirmado na página oficial em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)); Render, Cloudflare Pages e GitHub Actions seguem em fontes secundárias | Reconfirmar os três antes de publicar |
+| Limites dos planos gratuitos | Neon reconfirmado na página oficial em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)); Cloudflare Pages relido na página oficial em 30/11 e em 03/12/2026, sem mudança ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)); Render e GitHub Actions seguem em fontes secundárias | Reconfirmar o GitHub Actions antes da atualização diária e o Render antes da API |
 | Foto dos senadores | Carregar a foto do endereço oficial do Senado, com o crédito "Foto oficial publicada pelo Senado Federal" | **Feito.** Decidido em 19/11/2026 ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)); em 23/11/2026 a lista da home passou a mostrar a foto e o site passou a usar cópias reduzidas do próprio site, com o endereço oficial como reserva ([D047](decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) |
 
 ## 13. Ordem de construção

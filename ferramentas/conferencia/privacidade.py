@@ -2,7 +2,7 @@
 
 Em web/out/ (todos os arquivos de texto, não só as páginas): CPF (D008), caminho deste computador, endereço de
 banco, chave, e-mail que não seja do Senado, e os limites do Cloudflare Pages (20.000 arquivos, 25 MiB cada,
-lidos na documentação oficial em 30/11/2026). Nos arquivos versionados e em todo o histórico: senha dentro de
+lidos na documentação oficial em 30/11/2026 e relidos em 03/12/2026). Nos arquivos versionados e em todo o histórico: senha dentro de
 endereço de banco, chaves e arquivos .env ou de dados baixados. Nenhum valor achado é mostrado, só o lugar.
 
 Uso, depois de `npm run build` em web/:  python3 ferramentas/conferencia/privacidade.py
