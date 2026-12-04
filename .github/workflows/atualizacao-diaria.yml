@@ -129,7 +129,9 @@ jobs:
             $p ferramentas/conferencia/brutos.py
             $p ferramentas/conferencia/dados.py
           fi
-          CHROME="$(command -v google-chrome)" node ferramentas/conferencia/paginas.mjs
+          # Todas as páginas na menor tela de celular e no computador, comparando cada perfil com os dados.
+          # As sete larguras levam 15 minutos e ficam para quando o código muda (D056).
+          LARGURAS=320,1280 CHROME="$(command -v google-chrome)" node ferramentas/conferencia/paginas.mjs
 
       - name: publicação
         if: env.PUBLICAR == 'true'

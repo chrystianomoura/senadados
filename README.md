@@ -12,10 +12,10 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 |---|---|
 | Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | |
 | Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
-| Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Ligar a atualização diária automática: a rotina está montada ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), falta o ensaio com os segredos |
+| Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Ligar a atualização diária automática: a rotina está montada e passou no ensaio completo ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), liga com o merge |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
 
-O site está **publicado em [senadados.pages.dev](https://senadados.pages.dev)** desde 03/12/2026, com os dados desse dia. A atualização ainda é feita à mão; a rotina diária, às 7h17, está montada ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) e liga depois do primeiro ensaio completo. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
+O site está **publicado em [senadados.pages.dev](https://senadados.pages.dev)** desde 03/12/2026, com os dados desse dia. A atualização ainda é feita à mão; a rotina diária, às 7h17, está montada ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) passou no ensaio completo de 04/12/2026 e liga quando entrar na `main`. Os detalhes e os números do dia estão em [docs/andamento.md](docs/andamento.md).
 
 ## Por onde começar
 
