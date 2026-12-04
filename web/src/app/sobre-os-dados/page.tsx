@@ -168,7 +168,8 @@ export default function PaginaSobreOsDados() {
             {primeiro} e {ultimo}
           </b>
           ; o ano de {ultimo} ainda não terminou. Salário, equipe e contato mostram a situação na data dos
-          dados. A atualização ainda é feita à mão. Só entram os senadores em exercício.
+          dados. Uma rotina automática busca os dados do Senado uma vez por dia e só publica se todas as
+          conferências passarem; quando uma falha, o site continua com os dados anteriores. Só entram os senadores em exercício.
         </p>
         <ul className="sobre-cartoes">
           {FONTES.map((f) => (
