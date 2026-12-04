@@ -41,7 +41,7 @@ sh ferramentas/conferencia/testar.sh
 | `conferencia/paginas.mjs` | Todas as páginas em sete larguras, num Chrome sem janela, e o perfil de cada senador contra os dados (com `tela.mjs`): todos os números, nomes, contato, gráfico, categorias, fornecedores e moradia, **sem tolerância**. Na primeira largura, estraga o dado de propósito em cada perfil e exige que a tela acuse (909 de 909 em 01/12/2026) |
 | `conferencia/tela.mjs` | O que o perfil mostra (lido dentro da página) e a comparação com o arquivo de dados pela regra de exibição, e as mutações da tela; usado pelo `paginas.mjs` |
 | `conferencia/fluxos.mjs` | O uso do site com cliques de verdade, em 320, 375 e 1.280 pontos: busca, filtros, troca de ano, comparação, seta de voltar, atalhos, teclado e erro 404 |
-| `conferencia/lighthouse.mjs` | Notas do Lighthouse nas cinco telas, no celular e no computador |
+| `conferencia/lighthouse.mjs` | Notas do Lighthouse nas cinco telas, no celular e no computador. Roda só no site publicado (D056); o `testar.sh` a pula sem `BASE` |
 | `conferencia/chrome.mjs` | Peças comuns das varreduras (não se roda sozinho) |
 | `conferencia/servir_com_csp.mjs` | Serve `web/out/` com a política de conteúdo de `web/public/_headers` e a página de erro, para testar no navegador |
 

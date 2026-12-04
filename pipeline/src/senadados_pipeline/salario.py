@@ -23,6 +23,11 @@ tenta contorná-lo**: só lê a identificação, que o portal mostra sem desafio
 Resultados: `identico` (passou em tudo) ou `sem_explicacao`. Exibição (D037): dado descritivo,
 aparece para quem passou, com o freio de segurança de 5%.
 
+O freio conta só as falhas que podem ser defeito nosso ou mudança do Senado (D058). Não contam
+as falhas em que o Senado publica um fato que impede a ligação: folha suplementar com valores,
+duas ou mais matrículas com o mesmo nome, e vínculo ou situação diferente de "parlamentar"
+"ativo". Quem falha, por qualquer causa, continua sem salário.
+
 Só as linhas da folha dos senadores são guardadas: o nome de qualquer outro servidor é
 descartado na hora (D007). Prova consistência e identidade, não é auditoria (D027).
 """
@@ -56,6 +61,7 @@ from senadados_pipeline.config import (
     CLEAN_DB,
     MAX_FAILURE_RATE,
     PORTAL_URL,
+    PORTAL_WORKERS,
     RAW_DIR,
     USER_AGENT,
 )
@@ -201,7 +207,7 @@ def collect_salario(
     today: date,
     clock=now_local,
     *,
-    workers: int = 8,
+    workers: int = PORTAL_WORKERS,
 ):
     """Identidade de cada senador e a folha, guardando só as linhas dos senadores."""
     codes = sorted(senators)
@@ -243,6 +249,8 @@ class Result:
     basica_centavos: int | None = None
     liquida_centavos: int | None = None
     exibir: bool = False
+    # Falso quando a falha é um fato publicado pelo Senado, e não um provável defeito (D058).
+    conta_no_freio: bool = True
 
 
 def check_salary(
@@ -250,25 +258,30 @@ def check_salary(
 ) -> Result:
     """Aplica as cinco provas a um senador."""
 
-    def fail(reason: str) -> Result:
-        return Result(code, year, month, UNEXPLAINED, reason)
+    def fail(reason: str, *, fato_do_senado: bool = False) -> Result:
+        return Result(code, year, month, UNEXPLAINED, reason, conta_no_freio=not fato_do_senado)
 
     if "erro" in identity:
         return fail(identity["erro"])
     if identity["vinculo"].casefold() != "parlamentar":
-        return fail(f"o portal informa vínculo {identity['vinculo']!r}")
+        return fail(f"o portal informa vínculo {identity['vinculo']!r}", fato_do_senado=True)
     if identity["situacao"].casefold() != "ativo":
-        return fail(f"o portal informa situação {identity['situacao']!r}")
+        return fail(f"o portal informa situação {identity['situacao']!r}", fato_do_senado=True)
     if identity["uf"].strip().upper() != uf.strip().upper():
         return fail(f"a UF do portal ({identity['uf']}) difere da do senador ({uf})")
 
     if ambiguous > 1:
-        return fail(f"{ambiguous} matrículas com esse nome na folha: ligação ambígua")
+        return fail(
+            f"{ambiguous} matrículas com esse nome na folha: ligação ambígua", fato_do_senado=True
+        )
     registrations = {row["sequencial"] for row in rows}
     if not rows:
         return fail("o nome civil não está na folha do mês")
     if len(registrations) != 1:
-        return fail(f"{len(registrations)} matrículas com esse nome na folha: ligação ambígua")
+        return fail(
+            f"{len(registrations)} matrículas com esse nome na folha: ligação ambígua",
+            fato_do_senado=True,
+        )
 
     normal = [row for row in rows if row.get("tipo_folha") == "Normal"]
     other = [row for row in rows if row.get("tipo_folha") != "Normal"]
@@ -277,7 +290,7 @@ def check_salary(
     try:
         for row in other:
             if any(parse_money(row[field]) for field in MONEY_FIELDS):
-                return fail("há folha suplementar com valores no mês")
+                return fail("há folha suplementar com valores no mês", fato_do_senado=True)
         values = {field: parse_money(normal[0][field]) for field in MONEY_FIELDS}
     except (ColetaError, KeyError) as error:
         return fail(f"folha em formato inesperado: {error}")
@@ -298,7 +311,8 @@ def check_salary(
 
 
 def apply_release_rule(results: list[Result]) -> list[Result]:
-    failures = sum(r.resultado == UNEXPLAINED for r in results)
+    """Define quem aparece (`exibir`). Só as falhas que contam no freio o acionam (D037, D058)."""
+    failures = sum(r.resultado == UNEXPLAINED and r.conta_no_freio for r in results)
     if not results or failures / len(results) > MAX_FAILURE_RATE:
         return [
             replace(r, exibir=False, basica_centavos=None, liquida_centavos=None) for r in results
@@ -406,10 +420,13 @@ def main(argv: list[str] | None = None) -> int:
     print(f"senadores: {len(results)}  (folha de {results[0].mes:02d}/{results[0].ano})")
     print(f"idênticos: {kinds[IDENTICAL]}")
     print(f"sem explicação: {kinds[UNEXPLAINED]}")
+    no_freio = sum(r.resultado == UNEXPLAINED and r.conta_no_freio for r in results)
+    print(f"  contam para o freio (D058): {no_freio}")
     print(f"salário exibido para: {sum(r.exibir for r in results)}")
     for r in results:
         if r.resultado == UNEXPLAINED:
-            print(f"  senador {r.cod_senador}: {r.detalhe}")
+            causa = "conta no freio" if r.conta_no_freio else "fato do Senado"
+            print(f"  senador {r.cod_senador}: {r.detalhe} ({causa})")
     return 0
 
 

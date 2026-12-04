@@ -22,7 +22,7 @@ Todos gratuitos e **sem chave**.
 
 **Como o Senado descreve a moradia** (página de transparência): o auxílio-moradia é para quem "não ocupa apartamentos funcionais", "com a finalidade de cobrir despesas com aluguel ou diária de hotel". A página **não diz** que o imóvel fica em Brasília.
 
-**Desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)).** Os resultados desta seção são **de 18/11/2026**, e os de 2008 a 2024 são **registro histórico** que não é mais refeito. Os números mais recentes (30/11/2026, só 2025 e 2026) estão no fim, em [Recarga de 30/11/2026](#recarga-de-30112026).
+**Desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)).** Os resultados desta seção são **de 18/11/2026**, e os de 2008 a 2024 são **registro histórico** que não é mais refeito. Os números mais recentes (03/12/2026, só 2025 e 2026) estão no fim, em [Recarga de 03/12/2026](#recarga-de-03122026).
 
 ## Resultados
 
@@ -153,9 +153,9 @@ Comparei endereço do gabinete, telefones e e-mail da API (`senadores`) com a se
 
 ## Pendências de prova
 
-- Moradia: os **5 casos** pendentes de [30/11/2026](#recarga-de-30112026) (a lista de hoje difere do último mês da página mensal, que ainda vai até outubro). A verificação diária reconfere.
-- Salário: os **4 casos** sem explicação de [30/11/2026](#recarga-de-30112026) (3 com folha suplementar com valores e 1 que o portal informa como desligado). Ficam sem salário.
-- Equipe: os **3 gabinetes** sem explicação de [30/11/2026](#recarga-de-30112026). A equipe deles fica oculta; os outros 78 aparecem.
+- Moradia: os **3 casos** pendentes de [03/12/2026](#recarga-de-03122026) (a lista de hoje difere do último mês da página mensal, 11/2026). A verificação diária reconfere.
+- Salário: os **4 casos** sem explicação de [03/12/2026](#recarga-de-03122026) (3 com folha suplementar com valores e 1 que o portal informa como desligado). Ficam sem salário. Desde 03/12/2026 nenhum deles conta para o freio de 5% ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)).
+- Equipe: o **1 gabinete** sem explicação de [03/12/2026](#recarga-de-03122026) (Camilo Santana, o mesmo de 18/11). A equipe dele fica oculta; os outros 80 aparecem.
 - Cota de 2008 e 2009: o resumo de 2008 está vazio e o de 2009 é menor que as despesas; só o Senado pode explicar. Ficam ocultos.
 - Escritórios de apoio: contagem contra a página de cada senador (hoje fora do MVP).
 - Entender: por que o resumo deixa de fora as linhas sem categoria (276 entre 2023 e 2026, só em exercício, em 18/11/2026); o que são os valores negativos, os 56 documentos em formato fora do padrão e as 4 despesas com data no futuro; até que ano a API de recursos (`?ano=`) devolve dados.
@@ -194,6 +194,22 @@ Coleta, limpeza e verificações refeitas em 30/11/2026 e gravadas no banco na n
 - **CPF:** nenhum nos 7.138 nomes de empresa do banco na nuvem nem nas 38.219 linhas com nome do banco local ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
 - **De ponta a ponta:** `ferramentas/conferencia/dados.py` comparou a nuvem, o banco local, os arquivos do site e as despesas brutas (153 totais, 0 diferenças), e `site.py` não achou erros.
 - **Imagens das divergências:** refeitas no mesmo dia, às 17h41 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)). Os cinco casos continuam valendo.
+
+## Recarga de 03/12/2026
+
+Coleta, limpeza e verificações refeitas em 03/12/2026 e gravadas no banco na nuvem no mesmo dia, com o OK do mantenedor depois do ensaio. Primeira carga com o freio do salário por causa e a guarda antes de gravar ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)). Foram 38.889 despesas de 2025 e 2026. As **causas das diferenças não foram investigadas**.
+
+- **Quem mudou na lista:** ninguém. Os mesmos 81 de 30/11 (70 titulares e 11 suplentes).
+- **Cota:** 2026 com 73 idênticos e 7 explicados; 2025 com 67 e 6. Nenhum sem explicação. A soma da verba provada de 2026 é a mesma no banco local e na nuvem: R$ 27.531.860,25. Linhas sem categoria de 2026: 65, R$ 174.640,78.
+- **Equipe: 80 idênticos e 1 sem explicação** (Camilo Santana, o resumo traz 1 efetivo que a lista de servidores não tem). Fabiano Contarato e Marcio Bittar voltaram a conferir.
+- **Salário (folha de novembro): 77 aparecem e 4 não têm explicação**, os mesmos de 30/11: Esperidião Amin, Flávio Arns e Sargento Reginauro (folha suplementar com valores) e Jussara Lima (o portal informa "DESLIGADO"). **Pela D058, nenhum dos 4 conta para o freio.**
+- **Moradia de 2026:** 78 aparecem (77 idênticos e 1 explicado) e 3 ficam pendentes: Esperidião Amin, Flávio Arns e Sargento Reginauro (a lista de hoje diz que não usam auxílio-moradia e a página mensal, que já vai até 11/2026, diz que usaram). São os mesmos três do salário; **não verifiquei** se há relação. **A causa provável de antes não vale para eles:** em 30/11 a diferença era atribuída à página mensal ir só até outubro, e hoje ela já vai até novembro. A causa **não foi investigada**. **2025:** 80 idênticos e 1 explicado.
+- **Contato:** endereço, 81 idênticos; telefones, 66 idênticos e 15 explicados (aparece para 81); e-mail, 81 idênticos (aparece para 79).
+- **Perfil:** 81 de 81 idênticos na foto e no mandato.
+- **Guarda (D058):** em relação ao que estava no ar (30/11), só a moradia de 2026 perderia senadores: 2 de 81 (Esperidião Amin e Sargento Reginauro, agora pendentes), abaixo do limite de 5%. Os outros dados não perderam ninguém; a equipe ganhou 2 gabinetes. A carga foi gravada, e um segundo ensaio logo depois não achou perda.
+- **Imagens das divergências:** refeitas no mesmo dia, às 19h49 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)). Os cinco casos continuam valendo; só o caso 4 mudou de números, e o arquivo do Senado bate com o total de 2026 do site.
+- **Site gerado de novo no mesmo dia:** exportador (84 arquivos), cópias das fotos (162 arquivos, 3,4 MB) e build (1.005 arquivos).
+- **De ponta a ponta, todos com 0 erros:** `dados.py` (nuvem, banco local, arquivos do site e despesas brutas: 153 totais, 0 diferenças; verba de 2025 e 2026 iguais na nuvem e no local), `brutos.py` (9.963 campos, 34 de 34 mutações acusadas; as fotos oficiais não foram baixadas de novo), `site.py` (160 páginas) e `privacidade.py`. `paginas.mjs` só na largura de 1.280 pontos: 154 perfis comparados com os dados, 28 de 28 mutações da tela e 911 de 911 dados estragados de propósito acusados. **Depois, no mesmo dia:** `paginas.mjs` nas sete larguras (1.106 aberturas, 154 perfis, 0 erros e 0 avisos; 28 de 28 mutações da tela e 911 de 911 dados estragados acusados) e `fluxos.mjs` (10.248 verificações em 320, 375 e 1.280 pontos, 0 erros e 3 avisos, todos "o perfil não tem link para Verificações", registrado em [testes.md](testes.md)). O perfil ganhou esse link, e as duas conferências rodaram de novo: `paginas.mjs` com 1.106 aberturas e `fluxos.mjs` com 10.263 verificações, ambos com 0 erros e 0 avisos. **Não rodados:** o Lighthouse e a parte manual.
 
 ## Do dado bruto ao site (01/12/2026)
 

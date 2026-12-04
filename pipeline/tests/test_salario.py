@@ -1,6 +1,7 @@
 import json
 import sqlite3
 from contextlib import closing
+from dataclasses import replace
 from datetime import date, datetime
 
 import httpx
@@ -242,6 +243,78 @@ def test_ate_5_por_cento_ainda_aparece():
 
 def test_sem_resultado_nada_aparece():
     assert s.apply_release_rule([]) == []
+
+
+# --- freio por causa (D058) ----------------------------------------------------
+SUPLEMENTAR_COM_VALORES = payroll_row(
+    kind="Suplementar",
+    basic="0,00",
+    net="0,00",
+    pension="0,00",
+    tax="0,00",
+    indemnity="46.366,19",
+)
+
+
+@pytest.mark.parametrize(
+    "result",
+    [
+        check(rows=[payroll_row(), SUPLEMENTAR_COM_VALORES]),
+        check(rows=[payroll_row(seq=1), payroll_row(seq=2)]),
+        check(rows=[], ambiguous=2),
+        check(identity={**IDENTITY, "situacao": "DESLIGADO"}),
+        check(identity={**IDENTITY, "vinculo": "COMISSIONADO"}),
+    ],
+    ids=["suplementar", "duas-matriculas", "ambiguo-na-coleta", "desligado", "outro-vinculo"],
+)
+def test_fato_publicado_pelo_senado_nao_conta_no_freio(result):
+    assert result.resultado == v.UNEXPLAINED
+    assert not result.conta_no_freio
+
+
+@pytest.mark.parametrize(
+    "result",
+    [
+        check(identity={"erro": "ColetaError: fora do ar"}),
+        check(identity={**IDENTITY, "uf": "SP"}),
+        check(rows=[]),
+        check(rows=[payroll_row(kind="Suplementar")]),
+        check(rows=[payroll_row(net="29.048,50")]),
+        check(rows=[payroll_row(basic="0,00", net="-17.317,70")]),
+        check(rows=[payroll_row(basic="46366.19")]),
+    ],
+    ids=["coleta", "uf", "fora-da-folha", "sem-normal", "soma", "nao-positivo", "formato"],
+)
+def test_provavel_defeito_conta_no_freio(result):
+    assert result.resultado == v.UNEXPLAINED
+    assert result.conta_no_freio
+
+
+def test_passou_conta_no_freio_por_padrao_mas_nao_e_falha():
+    assert check().conta_no_freio
+
+
+def test_fatos_do_senado_nao_acionam_o_freio_e_escondem_so_os_proprios():
+    results = results_of(10)
+    results = [
+        replace(r, conta_no_freio=False) if r.resultado == v.UNEXPLAINED else r for r in results
+    ]
+    shown = s.apply_release_rule(results)
+    assert sum(r.exibir for r in shown) == 71
+    assert all(r.basica_centavos is None for r in shown if not r.exibir)
+
+
+def test_cinco_defeitos_acionam_o_freio_mesmo_com_fatos_do_senado_juntos():
+    results = results_of(9)
+    # 4 fatos do Senado e 5 prováveis defeitos: o freio age pelos 5.
+    results = [replace(r, conta_no_freio=False) if r.cod_senador <= 4 else r for r in results]
+    assert not any(r.exibir for r in s.apply_release_rule(results))
+
+
+def test_quatro_defeitos_e_muitos_fatos_do_senado_ainda_mostram_quem_passou():
+    results = results_of(12)
+    results = [replace(r, conta_no_freio=False) if r.cod_senador <= 8 else r for r in results]
+    assert sum(r.exibir for r in s.apply_release_rule(results)) == 69
 
 
 # --- folha do mês mais recente ------------------------------------------------

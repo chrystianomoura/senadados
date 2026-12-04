@@ -4,13 +4,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { DesenhoSeta } from "@/components/Historico";
 import { chavesDoSite, mesmaPagina } from "@/lib/historico";
 import { comOrigem, lerOrigemPerfil, voltaPara, type Destino, type OrigemPerfil } from "@/lib/volta";
 
 /** A origem da página que está aberta, para o link entre "Sobre os dados" e "Verificações" levá-la junto. */
 let origemAtual: OrigemPerfil | null = null;
 
-/** Botão "Voltar", centralizado, no alto e no fim da página (D052). */
+/**
+ * A seta de voltar de "Sobre os dados" e "Verificações" (D052), no cabeçalho, com o mesmo desenho da seta do
+ * perfil e da comparação (D055). Leva ao perfil de onde a pessoa veio ou à página inicial.
+ */
 export function Voltar({ destinos }: { destinos: Destino[] }) {
   const [origem, setOrigem] = useState<OrigemPerfil | null>(null);
 
@@ -24,8 +28,7 @@ export function Voltar({ destinos }: { destinos: Destino[] }) {
     setOrigem(atual);
     if (!doEndereco) return;
     // Logo depois, e não já: na primeira página o Next.js ainda não está acompanhando o histórico, e
-    // tirar as chaves dele faria o "voltar" recarregar a página inteira. As duas cópias do botão passam
-    // por aqui; a segunda não muda nada.
+    // tirar as chaves dele faria o "voltar" recarregar a página inteira.
     const depois = setTimeout(() => {
       window.history.replaceState(
         { ...chavesDoSite(window.history.state), volta: doEndereco },
@@ -38,24 +41,23 @@ export function Voltar({ destinos }: { destinos: Destino[] }) {
 
   const volta = voltaPara(origem, destinos);
   return (
-    <p className="volta">
-      <Link
-        href={volta.href}
-        title={volta.descricao}
-        aria-label={volta.descricao}
-        onClick={(e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          // Se a página de antes é o próprio destino, volta no histórico: a pessoa reaparece no mesmo
-          // ponto, e a seta do perfil não a traz de volta para cá (D055).
-          if (mesmaPagina(chavesDoSite(window.history.state).anterior, volta.href)) {
-            e.preventDefault();
-            window.history.back();
-          }
-        }}
-      >
-        ← {volta.texto}
-      </Link>
-    </p>
+    <Link
+      className="seta"
+      href={volta.href}
+      title={volta.descricao}
+      aria-label={volta.descricao}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // Se a página de antes é o próprio destino, volta no histórico: a pessoa reaparece no mesmo
+        // ponto, e a seta do perfil não a traz de volta para cá (D055).
+        if (mesmaPagina(chavesDoSite(window.history.state).anterior, volta.href)) {
+          e.preventDefault();
+          window.history.back();
+        }
+      }}
+    >
+      <DesenhoSeta />
+    </Link>
   );
 }
 

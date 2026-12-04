@@ -132,7 +132,7 @@ export function PerfilPagina({
           <div className="quem">
             <h1>{nome}</h1>
             <div className="tags">
-              <span className="tag">{nomePartido(perfil.partido)}</span>
+              <span className="tag partido">{nomePartido(perfil.partido)}</span>
               <span className="tag">
                 {perfil.uf} · {nomeEstado(perfil.uf)}
               </span>
@@ -523,6 +523,11 @@ export function PerfilPagina({
           <p>
             <Link href={comOrigem("/sobre-os-dados/", { slug: perfil.slug, ano: ano === padrao ? null : ano })}>
               Sobre os dados: de onde vêm e o que as palavras significam
+            </Link>
+          </p>
+          <p>
+            <Link href={comOrigem("/verificacoes/", { slug: perfil.slug, ano: ano === padrao ? null : ano })}>
+              Verificações: o que conferimos e o que ficou de fora
             </Link>
           </p>
         </div>

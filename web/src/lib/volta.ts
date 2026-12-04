@@ -1,4 +1,4 @@
-// O botão "Voltar" das páginas "Sobre os dados" e "Verificações" (D052). Quem chegou por um perfil volta a
+// A seta de voltar das páginas "Sobre os dados" e "Verificações" (D052, D055). Quem chegou por um perfil volta a
 // ele, no ano em que estava; os demais voltam à página inicial. O perfil avisa de onde a pessoa vem pelo
 // endereço (`?de=alan-rick&ano=2025`).
 import { enderecoDoAno } from "./anos";

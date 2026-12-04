@@ -4,6 +4,7 @@
 #
 # Uso, a partir da raiz do repositório:  sh ferramentas/conferencia/testar.sh
 # A etapa "dados" precisa do .env (o próprio `uv` o carrega) e de data/; sem eles, ela é pulada e avisada.
+# A etapa "lighthouse" só roda com BASE=https://... (o site publicado, D056); sem ela, é pulada.
 cd "$(dirname "$0")/../.." || exit 1
 S=ferramentas/saida/teste
 mkdir -p "$S"
@@ -50,7 +51,12 @@ else
 fi
 etapa paginas node ferramentas/conferencia/paginas.mjs
 etapa fluxos node ferramentas/conferencia/fluxos.mjs
-etapa lighthouse node ferramentas/conferencia/lighthouse.mjs
+if [ -n "$BASE" ]; then
+  etapa lighthouse node ferramentas/conferencia/lighthouse.mjs
+else
+  # D056 (03/12/2026): o Lighthouse só mede o site publicado; sem BASE, não é falha
+  echo "lighthouse            PULADA (roda só depois de publicar, com BASE=https://...)"
+fi
 
 echo
 if [ -z "$falhas" ]; then

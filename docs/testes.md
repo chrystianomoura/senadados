@@ -8,7 +8,7 @@ Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, 
 
 - Estar na `main`, sem mudanças pendentes (`git status`).
 - Ter os dados do dia em `web/dados/`, as cópias das fotos em `web/public/fotos/`, o banco local em `data/` e o `.env` (veja o [pipeline](../pipeline/README.md)).
-- Ter o Node 22 ou mais novo, o Chrome e o `uv`. O Lighthouse roda pelo `npx` e precisa já estar baixado.
+- Ter o Node 22 ou mais novo, o Chrome e o `uv`. O Lighthouse roda pelo `npx` e precisa já estar baixado, mas só depois de publicar (veja abaixo).
 
 ## 2. Parte automática
 
@@ -31,8 +31,8 @@ sh ferramentas/conferencia/testar.sh
 | `dados` | Despesas brutas do Senado, banco local, banco da nuvem e arquivos do site com os mesmos números |
 | `permissoes-do-banco` | O que cada papel do banco consegue e não consegue fazer |
 | `paginas` | **Todas as páginas em sete larguras** (de 320 a 1.920 pontos): erro no navegador, bloqueio da política de conteúdo, rolagem lateral, imagem quebrada, acessibilidade básica, e **cada valor do perfil contra o arquivo de dados, sem tolerância** (gráfico mês a mês, categorias, fornecedores, contato, moradia, mandato e datas, com `tela.mjs`), e estraga o dado de propósito em cada perfil para exigir que a tela acuse |
-| `fluxos` | O uso com cliques de verdade, em dois celulares (320 e 375 pontos) e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis, comparação de todos os senadores nos dois anos (com os números conferidos e sem um cair por cima do outro), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
-| `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca |
+| `fluxos` | O uso com cliques de verdade, em dois celulares (320 e 375 pontos) e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis (e a volta à lista com um toque depois de trocar de ano), comparação de todos os senadores nos dois anos (com os números conferidos e sem um cair por cima do outro), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
+| `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca. **Só depois de publicar** ([D056](decisoes.md#d056-teste-completo-antes-de-publicar), 03/12/2026): o servidor local não comprime nem guarda em cache como o site no ar, então a etapa só roda com `BASE` (seção 4) e, sem ela, é pulada sem contar como falha |
 
 Os relatórios ficam em `ferramentas/saida/teste/` (fora do git). Cada script também roda sozinho; o começo de cada arquivo diz como, e como testar só uma parte.
 
@@ -107,3 +107,4 @@ O ensaio dos scripts numa amostra, e a medição que o seguiu, mostraram estes p
 | Nota de desempenho do perfil no celular: 82, medida no servidor local, sem compressão | `lighthouse` | Comparar depois da publicação |
 | Em "Verificações", no computador, a tabela pode se mover enquanto a página carrega (as imagens de prova não têm o tamanho declarado e as fontes chegam depois); a nota varia entre as rodadas | `lighthouse` | A resolver |
 | Em 320 pontos, o perfil da Leany Lemos ganha rolagem lateral (362 de 320 pontos) quando a guia "Quem vendeu ou prestou serviço?" abre: o nome da única empresa dela, `A.GOMESREZENDEDASILVALTDA`, tem 25 caracteres sem espaço e a quebra de palavra do CSS (`overflow-wrap: break-word`) não diminui a largura mínima da coluna | `paginas`, em varredura completa (01/12/2026); a amostra do ensaio não a pegou | **Resolvido** no pull request #19 (`overflow-wrap: anywhere`, em 01/12/2026). Depois da correção, 0 erros em 320, 375, 768, 1.280 e 1.920 pontos e na comparação a 320 pontos |
+| O perfil não tem link para "Verificações" (aviso, nas três larguras). O perfil leva só a "Sobre os dados", como a [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) diz; o `fluxos` procura os dois | `fluxos` (03/12/2026, dados de 03/12) | **Resolvido** no mesmo dia: o perfil ganhou o link, a pedido do mantenedor ([D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) |

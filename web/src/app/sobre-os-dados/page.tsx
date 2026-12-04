@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Cabecalho } from "@/components/base";
 import { Rodape } from "@/components/Rodape";
-import { LinkComOrigem, Voltar } from "@/components/Voltar";
+import { LinkComOrigem } from "@/components/Voltar";
 import { destinos, metadados } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
 
@@ -20,7 +20,7 @@ const PERGUNTAS = `${PORTAL}/perguntas-frequentes-1/sobre-os-senadores`;
 const LEGISLACAO = "https://www25.senado.leg.br/web/atividade/legislacao";
 
 /** Dia em que as frases do Senado citadas aqui foram lidas nas páginas dele. Muda junto com elas. */
-const FRASES_LIDAS_EM = "30/11/2026";
+const FRASES_LIDAS_EM = "03/12/2026";
 
 const FONTES = [
   {
@@ -142,9 +142,8 @@ export default function PaginaSobreOsDados() {
 
   return (
     <>
-      <Cabecalho />
+      <Cabecalho volta={paraVoltar} />
       <main id="conteudo" className="verif sobre">
-        <Voltar destinos={paraVoltar} />
         <h1>
           Sobre os <mark>dados</mark>
         </h1>
@@ -275,7 +274,6 @@ export default function PaginaSobreOsDados() {
             Senado Federal. Portal da Transparência e dados abertos. Disponível em: [endereço da página do Senado].
             Acesso em: [dia do acesso].
           </p>
-          <Voltar destinos={paraVoltar} />
         </section>
       </main>
       <Rodape />

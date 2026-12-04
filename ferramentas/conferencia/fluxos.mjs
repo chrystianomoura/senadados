@@ -1,6 +1,6 @@
 // Usa o site como uma pessoa usaria, num Chrome sem janela, com cliques de verdade: busca e filtros da página
 // inicial, troca de ano em todos os perfis, comparação de todos os senadores (em pares, nos dois anos, com os
-// números conferidos nos dados), seta de voltar, botões "Voltar", atalhos, cabeçalho, copiar o link, teclado e
+// números conferidos nos dados), seta de voltar (também em "Sobre os dados" e "Verificações"), atalhos, cabeçalho, copiar o link, teclado e
 // endereços que não existem. Cada fluxo roda no celular (320 e 375) e no computador (1280).
 //
 // Uso, depois de `npm run build` em web/:  node ferramentas/conferencia/fluxos.mjs
@@ -157,6 +157,31 @@ const FLUXOS = {
     const depois = await parada();
     confere(Math.abs(depois - antes) <= 2, `ao voltar à lista a rolagem mudou: ${antes} para ${depois}`);
     await semRecarregar("ida e volta da página inicial");
+    // Trocar de ano não soma páginas (D055, 03/12/2026): depois de ir e voltar entre os anos, a seta e o voltar
+    // do navegador saem do perfil com um toque, de volta à lista no mesmo ponto.
+    const comAnos = senadores.find((x) => outrosAnos(x.slug).length);
+    if (comAnos) {
+      const [outro] = outrosAnos(comAnos.slug);
+      const cartao = `section[aria-labelledby="titulo-busca"] a[href="/senador/${comAnos.slug}/"]`;
+      for (const jeito of ["seta", "navegador"]) {
+        await aba.js(`document.querySelector(${aspas(cartao)}).scrollIntoView({ block: "center", behavior: "instant" })`);
+        const naLista = await parada();
+        await marca();
+        await clica(cartao, "um cartão da lista");
+        await espera(`location.pathname === '/senador/${comAnos.slug}/'`, "o cartão abrir o perfil");
+        for (const [ida, href] of [[outro, `/senador/${comAnos.slug}/${outro}/`], ["padrão", `/senador/${comAnos.slug}/`], [outro, `/senador/${comAnos.slug}/${outro}/`]]) {
+          await clica(`a.ver-ano[href="${href}"]`, `o botão do ano ${ida}`);
+          await espera(`location.pathname === '${href}'`, `abrir o ano ${ida}`);
+          await parada();
+        }
+        if (jeito === "seta") await clica(".seta", "a seta depois de trocar de ano");
+        else await aba.js("history.back()");
+        await espera("location.pathname === '/'", `um toque (${jeito}) voltar à lista depois de trocar de ano`);
+        const deVolta = await parada();
+        confere(Math.abs(deVolta - naLista) <= 2, `depois de trocar de ano, a volta (${jeito}) mudou a rolagem da lista: ${naLista} para ${deVolta}`);
+        await semRecarregar(`troca de ano e volta (${jeito})`);
+      }
+    }
   },
 
   async ano() {
@@ -299,6 +324,16 @@ const FLUXOS = {
     await abre(perfil);
     await clica(".seta", "a seta no perfil aberto direto");
     await espera("location.pathname === '/'", "a seta levar ao início");
+    // aberto direto e com o ano trocado, a seta continua no site: leva ao início, e não para fora
+    const [outroAno] = outrosAnos(primeiro);
+    if (outroAno) {
+      await abre(perfil);
+      await clica(`a.ver-ano[href="/senador/${primeiro}/${outroAno}/"]`, "o botão do outro ano no perfil aberto direto");
+      await espera(`location.pathname === '/senador/${primeiro}/${outroAno}/'`, "abrir o outro ano");
+      await parada();
+      await clica(".seta", "a seta no perfil aberto direto, depois de trocar de ano");
+      await espera("location.pathname === '/'", "a seta levar ao início depois de trocar de ano");
+    }
   },
 
   async cabecalho() {
@@ -326,15 +361,15 @@ const FLUXOS = {
         await aba.js("for (const d of document.querySelectorAll('details')) d.open = true");
         await marca();
         await clica(seletor, `o link do perfil para ${destino}`);
-        await espera(`location.pathname === '${destino}' && !location.search && document.querySelector('.volta a')`, "abrir a página sem a origem no endereço");
+        await espera(`location.pathname === '${destino}' && !location.search && document.querySelector('header.top .seta')`, "abrir a página sem a origem no endereço");
         await dorme(300);
-        await clica(".volta a", "o botão Voltar");
-        await espera(`location.pathname === '${perfil}'`, "o botão Voltar levar ao perfil");
+        await clica("header.top .seta", "a seta de voltar");
+        await espera(`location.pathname === '${perfil}'`, "a seta levar ao perfil");
         await semRecarregar(`ida e volta de ${destino}`);
       } else itens.push({ tipo: "aviso", onde, texto: `o perfil não tem link para ${destino}` });
       await abre(destino);
-      await clica(".volta a", "o botão Voltar na página aberta direto");
-      await espera("location.pathname === '/'", "o botão Voltar levar ao início");
+      await clica("header.top .seta", "a seta na página aberta direto");
+      await espera("location.pathname === '/'", "a seta levar ao início");
       await abre(destino);
       const atalhos = await aba.js("[...new Set([...document.querySelectorAll('main a[href^=\"#\"]')].map((a) => a.getAttribute('href')))]");
       for (const href of atalhos) {

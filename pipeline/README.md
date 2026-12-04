@@ -143,6 +143,8 @@ uv run python -m senadados_pipeline.moradia
 - O resultado vai para `verificacao_moradia`, e o uso mês a mês, para `moradia_meses` (usar só quem tem `exibir = 1`).
 - A página mensal é lida do portal (não há API para isso). Se o Senado mudar o formato, o senador cai em `sem_explicacao`, e não recebe um número errado.
 
+As páginas do portal de transparência (contato, moradia e salário) são pedidas **2 por vez** (`PORTAL_WORKERS`, em `config.py`), para pesar menos ao Senado ([D058](../docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)); as APIs de dados abertos, 8 por vez.
+
 ## O que a verificação do contato faz
 
 Baixa, na hora, o endereço do gabinete, os telefones e o e-mail da página de cada senador e compara com a API de dados abertos ([D040](../docs/decisoes.md#d040-verificação-automática-do-contato-do-gabinete)).
@@ -167,6 +169,7 @@ uv run python -m senadados_pipeline.salario
 - A identidade vem da página do próprio senador (vínculo, situação e UF), e o nome civil dela é a chave de ligação com a folha.
 - A folha do mês mais recente **que já tem a folha normal** (até 3 meses para trás) é baixada na hora; um mês que só tem folha suplementar, como a do 13º, é pulado ([D041](../docs/decisoes.md#d041-verificação-automática-do-salário-pela-identidade-do-senador)); **só as linhas dos senadores são guardadas**, e os nomes dos demais servidores são descartados na hora (D007). Se um nome tem duas matrículas, as linhas nem são guardadas.
 - Resultado em `verificacao_salario`, e o valor provado (remuneração básica e líquida do mês) em `salario`, só para quem tem `exibir = 1`.
+- **Freio por causa** ([D058](../docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)): quem falha fica sem salário, mas só os prováveis defeitos (erro de coleta, página ou folha fora do formato, nome fora da folha, UF diferente, conta que não fecha) contam para o freio de 5%. Folha suplementar com valores, duas matrículas com o mesmo nome e vínculo ou situação diferente ("desligado") são fatos que o Senado publica e não contam. A saída do comando diz a causa de cada falha.
 - A consulta de remuneração do portal de servidores exige reCAPTCHA, e o pipeline **não tenta contorná-lo**.
 
 ## O que a verificação do perfil faz
@@ -218,6 +221,7 @@ uv run --env-file ../.env python -m senadados_pipeline.carga
 
 - **Migrações:** os arquivos SQL de [migracoes/](migracoes/README.md), em ordem, só os que ainda não foram aplicados. Os papéis `sd_carga` e `sd_leitura` precisam existir antes.
 - **Carga:** lê o banco limpo local **só para leitura**, leva só dados **agregados** e só o que passou nas verificações, e apaga e regrava as tabelas numa transação, conferindo a contagem de cada uma. **Recusa carregar** se faltar alguma das 9 verificações ou se alguma não for do dia da coleta. As despesas linha a linha **não** vão para a nuvem.
+- **Guarda antes de gravar** ([D058](../docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)): antes de apagar, a carga compara quem tem cada dado no ar com o que vai gravar. Se mais de 5% dos senadores que continuam em exercício perderiam um dado, **nada é gravado** e a carga diz qual dado caiu. Quem saiu da lista e o ano que saiu do projeto não contam como perda. Depois de conferir a causa, `--aceitar-queda` grava mesmo assim.
 - Os registros mostram só o endereço do servidor, **nunca a senha**.
 - **Já foram ensaiados numa branch da Neon** em 19/11/2026, com logins reais (veja a D043). Foram aplicados na produção no mesmo dia, com o OK do mantenedor.
 

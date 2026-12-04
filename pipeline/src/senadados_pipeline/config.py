@@ -29,6 +29,11 @@ CLEAN_DB = ROOT / "data" / "limpo" / "senadados.sqlite"
 # Acima dessa fração de falhas num dado descritivo, ele some para todos (D037).
 MAX_FAILURE_RATE = 0.05
 
+# Pedidos simultâneos às páginas do portal de transparência (contato, moradia, salário). O host
+# dessas páginas mostra uma verificação de segurança a quem pede o robots.txt; 2 por vez, em vez
+# de 8, pesa menos para o Senado antes da rotina diária (D058).
+PORTAL_WORKERS = 2
+
 # Identificação do pipeline nas consultas ao Senado (sem dados pessoais).
 USER_AGENT = "senadados-pipeline/0.1"
 

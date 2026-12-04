@@ -125,4 +125,4 @@ Falha fechada: se qualquer conferência quebrar, **nenhum arquivo é gravado**.
 
 - **Nada que compare o grupo todo:** não há ranking nem posição ([D051](decisoes.md#d051-sem-ranking-entre-os-senadores)). A **comparação de dois senadores** ([D050](decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) não pede campo novo: usa os arquivos de perfil. A página "Sobre os dados" também não: usa só os metadados.
 - **Como o Next.js lê os arquivos:** definido na implementação do site. O exportador grava por padrão em `web/dados/`, que o git ignora, e troca a pasta inteira a cada execução (o arquivo de quem saiu da lista não fica para trás, [D026](decisoes.md#d026-só-senadores-em-exercício)).
-- **Tamanho:** em 30/11/2026, com dois anos, 84 arquivos e cerca de 560 KB; cada perfil tem cerca de 7 KB. O maior número de empresas de um senador num ano é 200, e o perfil leva só as 10 maiores. Com os 19 anos (19/11/2026) eram 1,6 MB.
+- **Tamanho:** em 03/12/2026, com dois anos, 84 arquivos e cerca de 590 KB; cada perfil tem cerca de 7 KB. O maior número de empresas de um senador num ano é 200, e o perfil leva só as 10 maiores. Com os 19 anos (19/11/2026) eram 1,6 MB.

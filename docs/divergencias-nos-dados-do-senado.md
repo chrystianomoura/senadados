@@ -2,7 +2,7 @@
 
 O Senado Federal publica, na internet, quanto cada senador usa da verba do mandato e quantas pessoas trabalham no gabinete. Ao reunir esses dados, o Senadados encontrou lugares em que **duas publicações oficiais do próprio Senado mostram números diferentes para a mesma coisa**.
 
-Este documento mostra cada caso com **imagens (prints) das telas e dos arquivos do Senado**, para que qualquer pessoa confira sozinha. Tudo foi capturado de novo em **30/11/2026, às 17h41** (horário de Brasília), e substitui as capturas de 18 e de 23/11/2026. O Senado continua mostrando as mesmas cinco diferenças; os números dos casos **2** e **4** mudaram porque os dados deles mudaram.
+Este documento mostra cada caso com **imagens (prints) das telas e dos arquivos do Senado**, para que qualquer pessoa confira sozinha. Tudo foi capturado de novo em **03/12/2026, às 19h49** (horário de Brasília), e substitui as capturas de 18, 23 e 30/11/2026. O Senado continua mostrando as mesmas cinco diferenças; só os números do caso **4** mudaram desde 30/11, porque os dados dele mudaram.
 
 > **Atenção:** desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os casos **3** (cota de 2008 e 2009) e **5** (datas de 2024) tratam de anos que o site não usa mais e **saíram da página "Verificações"**; ficam neste documento só como registro.
 
@@ -33,7 +33,7 @@ Cada caso traz o endereço da tela ou do arquivo e o passo a passo. A tela de ca
 
 ![Tela do portal de transparência: gabinete do senador Camilo Santana com 27 pessoas, todas comissionadas](evidencias/01-portal-camilo-pessoal.png)
 
-**Na exportação da mesma página** (o botão “Exportar HTML”), gerada às 17h41 de 30/11/2026, o gabinete tem **28 pessoas**: 27 comissionadas e **1 efetiva**:
+**Na exportação da mesma página** (o botão “Exportar HTML”), gerada às 19h49 de 03/12/2026, o gabinete tem **28 pessoas**: 27 comissionadas e **1 efetiva**:
 
 ![Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 28 pessoas, sendo 27 comissionadas e 1 efetiva](evidencias/02-exportacao-camilo-pessoal.png)
 
@@ -99,11 +99,11 @@ Mas o **arquivo oficial de despesas de 2008** traz notas fiscais reembolsadas pa
 
 **Onde:** página “Recursos Utilizados em 2026” do senador Hamilton Mourão, bloco “Cotas”, e o arquivo oficial de despesas de 2026.
 
-A **tela** mostra um total de cota de **R$ 449.042,12**, somando as sete categorias:
+A **tela** mostra um total de cota de **R$ 462.386,11**, somando as sete categorias:
 
-![Tela do portal de transparência: cota de 2026 do senador Hamilton Mourão, com total de R$ 449.042,12](evidencias/09-portal-mourao-2026.png)
+![Tela do portal de transparência: cota de 2026 do senador Hamilton Mourão, com total de R$ 462.386,11](evidencias/09-portal-mourao-2026.png)
 
-O **arquivo oficial de 2026** soma **R$ 484.042,12** para o mesmo senador. A diferença, de **R$ 35.000,00**, é exatamente a soma de **10 linhas em que a categoria da despesa está em branco**:
+O **arquivo oficial de 2026** soma **R$ 497.386,11** para o mesmo senador. A diferença, de **R$ 35.000,00**, é exatamente a soma de **10 linhas em que a categoria da despesa está em branco**:
 
 ![Linhas do arquivo oficial com categoria em branco para o senador Hamilton Mourão e a conta da diferença](evidencias/10-arquivo-mourao-2026.png)
 
@@ -131,7 +131,7 @@ O arquivo traz notas com data de ano **0204** e **0202**, que não podem ser dat
 
 | Caso | O que aparece no Senadados |
 |---|---|
-| 1. Gabinete com 27 ou 28 pessoas | O número de pessoas desse gabinete **não aparece**. Em 30/11/2026 outros dois gabinetes também ficaram de fora, por diferença entre o resumo e a lista de servidores ([verificacoes.md](verificacoes.md#recarga-de-30112026)) |
+| 1. Gabinete com 27 ou 28 pessoas | O número de pessoas desse gabinete **não aparece**. Em 03/12/2026 é o único gabinete que fica de fora ([verificacoes.md](verificacoes.md#recarga-de-03122026)) |
 | 2. Totais diferentes na linha “Gabinete” | O Senadados usa o total da exportação (comissionados, efetivos e requisitados) e **diz o que ele inclui** |
 | 3. Cota de 2008 e de 2009 | A cota desses anos, para esses senadores, **não aparece** |
 | 4. Linhas sem categoria | As linhas **aparecem**, como “Sem categoria”, com a explicação |
