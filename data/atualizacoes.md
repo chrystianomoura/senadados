@@ -4,3 +4,4 @@ Uma linha por execução da rotina diária ([D059](../docs/decisoes.md#d059-atua
 
 | Quando (Brasília) | Resultado | Execução |
 |---|---|---|
+| 04/12/2026 00:18 | Publicado: dados de 2026-12-04, 81 senadores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/47257128904) |
