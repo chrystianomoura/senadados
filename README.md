@@ -10,7 +10,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 | Pronto | Ainda falta |
 |---|---|
-| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | Parte manual do teste que só se faz no site publicado (rede lenta e "Copiar o link") |
+| Coleta, limpeza e verificação dos dados, com o freio por causa e a guarda antes de gravar | |
 | Conferência independente do que o site mostra contra o que o Senado publicou (verba, fornecedores, cadastro, fotos e tela), com teste que sabe falhar | Leitura do portal, o salário líquido e as páginas que não são o perfil ([docs/prova.md](docs/prova.md)) |
 | Banco de dados na nuvem (Neon), com os dados de 03/12/2026 | Atualização diária automática (hoje é feita à mão) |
 | Site: início, perfil de cada senador, comparação de dois senadores, "Verificações" e "Sobre os dados" | API |
