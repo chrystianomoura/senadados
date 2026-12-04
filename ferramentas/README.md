@@ -59,9 +59,11 @@ Cada script termina com a contagem de `ERROS` e sai com falha quando ela não é
 | Script | O que faz |
 |---|---|
 | `marca/gerar_icones.mjs` | A partir de `design/assets/favicon.svg`, grava em `web/public/` os ícones da aba, do iPhone e do Android e o manifest (D029). Os arquivos entram no git; rode de novo só quando a marca mudar |
+| `marca/gerar_compartilhamento.mjs` | Grava `web/public/compartilhamento.png`, a imagem de 1200 × 630 que aparece quando alguém compartilha um link do site ([D062](../docs/decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)). Desenha no Chrome, com as fontes do site; rode de novo só quando a marca ou a frase da página inicial mudarem |
 
 ```bash
 node ferramentas/marca/gerar_icones.mjs
+node ferramentas/marca/gerar_compartilhamento.mjs
 ```
 
 ## Pesquisa

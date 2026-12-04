@@ -896,3 +896,15 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Descartado:** (a), porque o README não teria o que citar; (b), porque ficaria velho e dependeria de alguém lembrar.
 - **Limites:** o relatório repete a linha de resumo de cada conferência, cortada em 400 caracteres, e não as listas de erros; a execução de cada dia, no GitHub, guarda a saída completa. Não é auditoria (P10).
 - **Status:** aceita.
+
+## D062: Cartão de compartilhamento, com uma imagem só para o site
+
+- **Contexto:** até 04/12/2026, o site não tinha as tags de compartilhamento (Open Graph). Um link colado no WhatsApp, nas redes ou num e-mail aparecia só com o título, sem imagem.
+- **Opções:** três desenhos para a imagem, mostrados ao mantenedor numa página de teste local, com a conversa do WhatsApp simulada nos temas claro e escuro: (A) creme, com as cores do site; (B) escuro, como o ícone; (C) verde da marca. Também se pensou numa imagem por senador, com a foto oficial.
+- **Decisão (04/12/2026, do mantenedor): (A).**
+  1. Uma imagem de 1200 × 630 para todo o site (`web/public/compartilhamento.png`): o nome com o anel verde, a frase da página inicial ("O que o Senado publica sobre cada senador, de forma simples."), o endereço e "Fonte: Senado Federal". Gerada por `ferramentas/marca/gerar_compartilhamento.mjs`, no Chrome, com as fontes do próprio site, sem dependência nova.
+  2. Cada página leva título, descrição e endereço próprios no cartão (`web/src/lib/compartilhar.ts`): "Esperidião Amin · Senadados" e a descrição do perfil, por exemplo.
+- **Por quê:** é o jeito como a maioria das pessoas vai chegar ao site, por um link num grupo. A mesma imagem para todos evita escolher um senador ou um número para destacar (neutralidade, [D051](#d051-sem-ranking-entre-os-senadores)) e não depende da foto do Senado, que pode mudar.
+- **Descartado:** uma imagem por senador, com a foto (81 imagens a gerar a cada troca de foto, e o rosto de uma pessoa ao lado de um assunto de gastos pode sugerir mais do que o site diz); (B) e (C), pela escolha do mantenedor.
+- **Limite:** a aparência foi conferida numa simulação; o WhatsApp guarda o cartão de um link por um tempo, e um link já compartilhado antes pode continuar sem imagem até essa cópia vencer (não verificado quanto tempo).
+- **Status:** aceita.

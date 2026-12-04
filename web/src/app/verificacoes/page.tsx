@@ -6,15 +6,17 @@ import type { Metadata } from "next";
 import { Cabecalho } from "@/components/base";
 import { Rodape } from "@/components/Rodape";
 import { LinkComOrigem } from "@/components/Voltar";
+import { compartilhar } from "@/lib/compartilhar";
 import { CAPTURADO_EM, CASOS } from "@/lib/divergencias";
 import { destinos, metadados, verificacoes } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
 import { historico, motivosOrdenados, nomeConferencia, resumoAtual, senadores } from "@/lib/verificacoes";
 
-export const metadata: Metadata = {
-  title: "Verificações",
-  description: "O que o Senadados conferiu entre as publicações do Senado e o que ficou de fora.",
-};
+export const metadata: Metadata = compartilhar(
+  "Verificações",
+  "O que o Senadados conferiu entre as publicações do Senado e o que ficou de fora.",
+  "/verificacoes/",
+);
 
 // Largura e altura de uma imagem de prova (todas são PNG), lidas no build para o navegador reservar o espaço
 // antes de a imagem chegar: sem isso, o texto abaixo dela pula quando ela carrega.

@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import { Cabecalho } from "@/components/base";
 import { Rodape } from "@/components/Rodape";
 import { LinkComOrigem } from "@/components/Voltar";
+import { compartilhar } from "@/lib/compartilhar";
 import { destinos, metadados } from "@/lib/dados";
 import { dataBr } from "@/lib/formato";
 
-export const metadata: Metadata = {
-  title: "Sobre os dados",
-  description: "De onde vêm os dados do Senadados, o que as palavras significam e como pesquisar mais.",
-};
+export const metadata: Metadata = compartilhar(
+  "Sobre os dados",
+  "De onde vêm os dados do Senadados, o que as palavras significam e como pesquisar mais.",
+  "/sobre-os-dados/",
+);
 
 const PORTAL = "https://www12.senado.leg.br/transparencia";
 const SENADORES = `${PORTAL}/sen/senadores`;
