@@ -20,7 +20,7 @@ Leia nesta ordem se for a primeira vez no projeto.
 | [../pipeline/README.md](../pipeline/README.md) | O código que coleta, limpa e verifica os dados, e como rodá-lo |
 | [../ferramentas/README.md](../ferramentas/README.md) | Scripts de apoio: refazer as imagens de prova e as do site, conferir os dados, testar o site e repetir as pesquisas |
 | [../web/README.md](../web/README.md) | O site: como rodar, as páginas e de onde cada arquivo vem |
-| [../.github/README.md](../.github/README.md) | A atualização diária no GitHub Actions e os segredos que ela usa |
+| [../.github/workflows/README.md](../.github/workflows/README.md) | A atualização diária no GitHub Actions e os segredos que ela usa |
 
 ## Regra de manutenção
 
