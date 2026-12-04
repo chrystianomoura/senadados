@@ -15,9 +15,6 @@ on:
     # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora.
     - cron: "17 7 * * *"
       timezone: "America/Sao_Paulo"
-  # TEMPORÁRIO: só para ensaiar a rotina nesta branch antes do merge. Sai antes de juntar à main.
-  push:
-    branches: [ci/atualizacao-diaria]
   workflow_dispatch:
     inputs:
       publicar:
