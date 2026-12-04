@@ -201,6 +201,7 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 - **Foto:** o crédito aparece só ao passar o mouse (não em telas de toque). O piscar das fotos ao rolar não teve a causa confirmada.
 - **Navegadores e aparelhos:** Safari, Firefox e um celular de verdade não foram verificados (o celular foi simulado no navegador).
 - **Cópias das fotos:** falta rodar o passo na rotina diária e no build de publicação.
+- **Ordem da rotina diária:** a carga grava no Neon antes das conferências (`brutos.py` e `dados.py` comparam o banco com o que foi baixado no dia, por isso vêm depois). Se uma conferência falha, nada é publicado, mas o banco fica com os dados novos e o site com os anteriores até a próxima execução que passar. Não corrigido; registrado em 04/12/2026.
 
 ## O banco no Neon (feito em 19/11/2026)
 
@@ -391,3 +392,11 @@ Na branch `ci/atualizacao-diaria`, a partir da `main` depois da publicação:
 | `ci: tira o gatilho de ensaio da branch da rotina diária` | O gatilho servia só para os dois ensaios de 04/12/2026, que passaram (17min45s e 6min29s) |
 
 Antes, a branch `ci/teste-atualizacao` (sem merge, apagada em 04/12/2026 depois de cumprir o papel) rodou coleta, limpeza e verificações nos computadores do GitHub, sem segredos, em 3min19s, com os mesmos números do dia.
+
+## Registro dos commits de 04/12/2026
+
+Na branch `fix/conferencia-anos-dinamicos`:
+
+| Título do commit | O quê |
+|---|---|
+| `fix(ci): tira os anos e o total de senadores fixos de dados.py` | `dados.py`, que roda na rotina diária, tinha 2025, 2026 e 81 senadores escritos no código. Em 01/01/2027 a rotina pararia todo dia, e também pararia se um senador entrasse ou saísse. Agora os anos vêm da data de referência dos dados (o ano e o anterior, D048) e o total, da lista oficial do mesmo dia (D026). Rodado com os dados de 03/12: 0 erros. Numa cópia, a virada para 2027 com o banco ainda em 2025 e 2026 e um senador a mais na lista foram acusados |
