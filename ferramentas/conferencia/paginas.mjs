@@ -132,6 +132,7 @@ function lerPerfil() {
     cartoes,
     guias: [...document.querySelectorAll("details.q")].map((d) => d.id),
     foto: document.querySelector(".ficha img")?.getAttribute("src") ?? null,
+    credito: t(document.querySelector(".ficha .credito")) || null,
     texto: t(document.querySelector("main")),
   };
 }
@@ -188,6 +189,8 @@ function comparaPerfil(caminho, slug, v) {
   if (v.dl.Cargo !== p.tipo) erro(`cargo "${v.dl.Cargo}" para ${p.tipo}`);
   if (p.quem_e?.foto && !v.foto?.includes(`/fotos/${p.codigo}-g.webp`)) erro(`foto: ${v.foto}`);
   if (!p.quem_e?.foto && v.foto) erro("há foto sem dado de foto");
+  const credito = p.quem_e?.foto ? `${p.quem_e.foto.credito}.` : null;
+  if (v.credito !== credito) erro(`crédito da foto: tela "${v.credito}", dado "${credito}"`);
 
   const cota = p.cota?.anos.find((a) => a.ano === ano) ?? null;
   const salario = p.salario?.ano === ano ? p.salario : null;

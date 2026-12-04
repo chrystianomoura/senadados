@@ -51,6 +51,8 @@ aside { position: sticky; top: calc(var(--cab) + 26px); align-self: start; }
 .ficha { display: flex; flex-direction: column; width: 100%; max-height: calc(100vh - var(--cab) - 42px); padding-bottom: 4px; overflow: hidden; background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; }
 /* Nome e selos centralizados, com o mesmo espaço entre a foto e a primeira linha dos dados. */
 .ficha .quem { flex: none; padding: 16px 18px; text-align: center; }
+/* Crédito da foto oficial (D045), visível também em telas de toque. */
+.ficha .credito { margin: 8px 0 0; font-size: .72rem; line-height: 1.35; color: var(--muted); }
 .ficha dl { flex: none; margin: 0 18px; }
 /* Janela baixa demais para o cartão inteiro: ele deixa de ser fixo e rola junto com a página. */
 @media (min-width: 861px) and (max-height: 679px) { aside { position: static; } .ficha { max-height: none; } }

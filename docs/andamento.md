@@ -202,7 +202,7 @@ As telas do site estão feitas ([D053](decisoes.md#d053-sem-canal-para-reportar-
 **Pontos pequenos:**
 
 - **Prints do documento de divergências:** são de 03/12/2026, às 19h49, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão. Fabiano Contarato e Marcio Bittar, que ficaram sem equipe em 30/11, não têm print; em 03/12 os dois voltaram a conferir.
-- **Foto:** o crédito aparece só ao passar o mouse (não em telas de toque). O piscar das fotos ao rolar não teve a causa confirmada.
+- **Foto:** ~~o crédito aparece só ao passar o mouse (não em telas de toque)~~ **corrigido em 04/12/2026:** o crédito virou uma linha visível abaixo do nome, com o texto do arquivo de dados, e o `paginas.mjs` confere essa linha em cada perfil. O piscar das fotos ao rolar continua **sem a causa confirmada**: não consegui reproduzi-lo, e um print não mostra o piscar.
 - **Navegadores e aparelhos:** Safari, Firefox e um celular de verdade não foram verificados (o celular foi simulado no navegador).
 - **Cópias das fotos:** falta rodar o passo na rotina diária e no build de publicação.
 - **Ordem da rotina diária:** a carga grava no Neon antes das conferências (`brutos.py` e `dados.py` comparam o banco com o que foi baixado no dia, por isso vêm depois). Se uma conferência falha, nada é publicado, mas o banco fica com os dados novos e o site com os anteriores até a próxima execução que passar. Não corrigido; registrado em 04/12/2026.
