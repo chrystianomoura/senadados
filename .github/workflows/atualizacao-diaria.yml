@@ -120,6 +120,7 @@ jobs:
           p="uv run --project pipeline python"
           $p ferramentas/conferencia/privacidade.py
           $p ferramentas/conferencia/site.py
+          $p ferramentas/conferencia/manifesto.py --mutacoes
           $p ferramentas/conferencia/reverso.py --mutacoes
           # Limpeza e exportação rodadas de novo, duas vezes, com os mesmos dados: a saída não pode mudar (P07).
           $p ferramentas/conferencia/repetir.py
