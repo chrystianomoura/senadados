@@ -40,6 +40,10 @@ else
   echo "brutos                PULADA (falta data/raw/api ou web/dados)"
   falhas="$falhas brutos(pulada)"
 fi
+if [ "$PORTAL" = 1 ] && [ -d web/dados ]; then
+  # opcional (PORTAL=1): lê as 81 páginas do portal do Senado, uma a cada 10 segundos (cerca de 14 minutos)
+  etapa portal python3 ferramentas/conferencia/portal.py --mutacoes
+fi
 if [ "$FOTOS" = 1 ] && [ -d data/raw/api ] && [ -d web/dados ]; then
   # opcional (FOTOS=1): baixa as 81 fotos oficiais (cerca de 22 MB, uma por vez, só em memória)
   etapa fotos-oficiais uv run --project pipeline python -I ferramentas/conferencia/brutos.py --fotos-oficiais

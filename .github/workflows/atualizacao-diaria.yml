@@ -143,6 +143,14 @@ jobs:
           echo publicacao > "$RUNNER_TEMP/etapa"
           npx --yes wrangler@4.171.0 pages deploy web/out --project-name senadados --branch main
 
+      # A leitura do portal (P05 de docs/prova.md) compara o site com o que o portal do Senado mostra ao cidadão,
+      # 1 página por senador, 10 segundos entre elas (cerca de 14 minutos). Não bloqueia a publicação (D057,
+      # decisão 4): uma diferença aparece aqui no registro da execução, mas o resultado do dia não muda.
+      - name: leitura do portal (não bloqueia)
+        if: env.PUBLICAR == 'true'
+        continue-on-error: true
+        run: python3 ferramentas/conferencia/portal.py --mutacoes
+
       - name: resultado
         id: resultado
         if: always()
