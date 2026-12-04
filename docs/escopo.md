@@ -53,7 +53,7 @@ Só os **senadores em exercício**, definidos todo dia pela lista oficial do Sen
 - **Rodapé em todas as telas:** a autoria, com o LinkedIn e o GitHub de quem mantém o projeto ([D054](decisoes.md#d054-rodapé-com-a-autoria-e-os-perfis-do-mantenedor)).
 
 ### 4.2 Perfil do senador (a tela principal)
-- **Seta de voltar** no cabeçalho: volta à página anterior dentro do site; quem chegou direto vai à inicial ([D055](decisoes.md#d055-seta-de-voltar-no-perfil-e-na-comparação)).
+- **Seta de voltar** no cabeçalho: volta à página anterior dentro do site, com um toque mesmo depois de trocar de ano; quem chegou direto vai à inicial ([D055](decisoes.md#d055-seta-de-voltar-no-perfil-e-na-comparação)).
 
 Cada senador tem endereço próprio (por exemplo, `/senador/nome`), e o outro ano tem o seu (`/senador/nome/2025/`): um botão perto do título do resumo troca a página inteira para o ano anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); salário, equipe e contato só aparecem no ano atual, porque não há como provar esses dados para o outro. A página tem, à esquerda e **fixa**, um cartão com a foto, o nome, o partido, a UF e os quatro dados principais. À direita, **abre com o resumo do ano em seis cartões** (salário, verba, mês de maior uso, equipe do gabinete, moradia e quem vendeu ou prestou serviço) e depois traz seis guias que se abrem, **todas fechadas** ao entrar.
 
