@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import type { Metadata } from "next";
 
 import { Cabecalho } from "@/components/base";
@@ -12,6 +15,14 @@ export const metadata: Metadata = {
   title: "Verificações",
   description: "O que o Senadados conferiu entre as publicações do Senado e o que ficou de fora.",
 };
+
+// Largura e altura de uma imagem de prova (todas são PNG), lidas no build para o navegador reservar o espaço
+// antes de a imagem chegar: sem isso, o texto abaixo dela pula quando ela carrega.
+function tamanho(arquivo: string): { width: number; height: number } {
+  const png = readFileSync(path.join(process.cwd(), "..", "docs", "evidencias", arquivo));
+  if (png.toString("ascii", 12, 16) !== "IHDR") throw new Error(`${arquivo} não é um PNG`);
+  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
+}
 
 // Verificações (escopo.md, tela 4.5): o resultado de cada conferência, em contagem e sem nomes de senadores
 // (D042), e a seção de divergências, onde só entra o que tem imagem de prova (D038).
@@ -132,7 +143,7 @@ export default function PaginaVerificacoes() {
                 <p>{b.texto}</p>
                 {b.imagens.map((im) => (
                   // eslint-disable-next-line @next/next/no-img-element -- site estático, imagem do próprio site
-                  <img key={im.arquivo} src={`/evidencias/${im.arquivo}`} alt={im.alt} loading="lazy" className="prova" />
+                  <img key={im.arquivo} src={`/evidencias/${im.arquivo}`} alt={im.alt} loading="lazy" className="prova" {...tamanho(im.arquivo)} />
                 ))}
               </div>
             ))}
