@@ -71,7 +71,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
 | D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; verba, fornecedores, cadastro, foto e tela conferidos de forma independente; faltam o portal, o salário líquido e a repetibilidade) |
 | D058 | Freio do salário por causa da falha e guarda antes de gravar | Aceita (03/12/2026; implementada e rodada na carga do mesmo dia) |
-| D059 | Atualização diária no GitHub Actions, com registro no git | Aceita (03/12/2026; ensaio completo em 04/12, liga com o merge) |
+| D059 | Atualização diária no GitHub Actions, com registro no git | Aceita (03/12/2026; ligada em 04/12/2026) |
 
 ---
 
@@ -868,5 +868,6 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - Foi **uma** execução nos computadores do GitHub. O Senado pode passar a mostrar a verificação de segurança a eles; se isso acontecer, a moradia, o contato e o salário falham, e o freio (D037) ou a guarda (D058) param a publicação. Essa verificação é um controle contra robôs e **não é contornada**.
   - Não está confirmado se um commit feito pela própria rotina conta como atividade para a regra dos 60 dias. Se a rotina for desligada, basta religá-la na aba Actions.
   - Não verificado se o GitHub avisa por e-mail quando uma execução agendada falha, sem configurar nada.
-  - O ensaio completo rodou em 04/12/2026 (branch `ci/atualizacao-diaria`, com os segredos): carga ensaiada e desfeita sem queda acusada, exportação, build e conferências com 0 erros (154 perfis comparados com os dados, 28 de 28 mutações acusadas), em 17min45s; com a tela conferida só em 320 e 1.280 pontos, o mesmo ensaio levou 6min29s, também com 0 erros. A publicação e o registro não rodaram, porque só rodam na `main`; a primeira publicação de verdade será a primeira execução depois do merge.
+  - O ensaio completo rodou em 04/12/2026 (branch `ci/atualizacao-diaria`, com os segredos): carga ensaiada e desfeita sem queda acusada, exportação, build e conferências com 0 erros (154 perfis comparados com os dados, 28 de 28 mutações acusadas), em 17min45s; com a tela conferida só em 320 e 1.280 pontos, o mesmo ensaio levou 6min29s, também com 0 erros. A publicação e o registro só rodam na `main`.
 - **Status:** aceita.
+- **Resultado (04/12/2026):** depois do merge, a rotina foi rodada à mão com "publicar". Gravou na Neon os dados de 04/12/2026 (guarda sem queda), passou nas conferências com 0 erros (`privacidade.py`, `site.py`, `brutos.py`, `dados.py` e `paginas.mjs`, com 154 perfis comparados com os dados), publicou em senadados.pages.dev e gravou a primeira linha de `data/atualizacoes.md`, num commit do `github-actions[bot]`. Tudo em 8min21s. A partir daí, roda sozinha às 7h17.
