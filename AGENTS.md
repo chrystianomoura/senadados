@@ -31,7 +31,7 @@ O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dado
 - os `README.md` de cada pasta (`data/`, `design/`, `pipeline/`, `web/`, `ferramentas/`);
 - o código de `pipeline/`, `web/` e `ferramentas/`, as migrações em `pipeline/migracoes/` e os testes.
 
-Arquivos com segredos (`.env` e parecidos) **não** são lidos: o agente nunca os abre nem os repete. Se algo não puder ser lido, o agente diz o que ficou de fora, em vez de supor o conteúdo (princípio 3).
+Arquivos com segredos (`.env` e parecidos) **não** são lidos: o agente nunca os abre nem os repete. **Única exceção (03/12/2026):** a pedido do mantenedor, o agente pode copiar um valor do `.env` direto para a área de transferência, sem exibi-lo, para o mantenedor colar num segredo do GitHub. Se algo não puder ser lido, o agente diz o que ficou de fora, em vez de supor o conteúdo (princípio 3).
 
 **Por quê:** as regras deste projeto estão espalhadas (cada decisão tem um porquê em `decisoes.md`, e o código segue regras que só os documentos explicam). Quem trabalha sem ler tudo repete decisões já descartadas, quebra regras de exibição (D025, D037) ou deixa documentos desatualizados.
 
