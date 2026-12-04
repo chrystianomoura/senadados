@@ -11,12 +11,12 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 
 ## Índice
 
-| # | Decisão | Situação em 03/12/2026 |
+| # | Decisão | Situação em 04/12/2026 |
 |---|---|---|
 | D001 | Python para pipeline, análise e API | Vale |
 | D002 | PostgreSQL no Neon como banco | Vale |
 | D003 | Site em Next.js estático no Cloudflare Pages | Vale |
-| D004 | FastAPI no Render; o site não depende dela | Vale (limites gratuitos a reconfirmar) |
+| D004 | FastAPI no Render; o site não depende dela | Vale para uma versão futura: a API não foi feita na versão 1 (limites gratuitos a reconfirmar se for feita) |
 | D005 | API como fonte principal, CSV para conferência | Vale |
 | D006 | Modelo de anomalias | Adiada para a versão 2 (veja D030) |
 | D007 | Equipe do gabinete só em números | Vale |
@@ -68,10 +68,13 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D053 | Sem canal para reportar erro nem registro de correções | Aceita (30/11/2026) |
 | D054 | Rodapé com a autoria e os perfis do mantenedor | Aceita (implementada em 30/11/2026) |
 | D055 | Seta de voltar no perfil e na comparação | Aceita (implementada em 30/11/2026; altera a D050; desde 03/12 também em "Sobre os dados" e "Verificações", e trocar de ano não conta mais como página) |
-| D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; ainda não executado) |
-| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita (01/12/2026; verba, fornecedores, cadastro, foto e tela conferidos de forma independente; faltam o portal, o salário líquido e a repetibilidade) |
+| D056 | Teste completo antes de publicar | Aceita (preparado em 30/11/2026; parte automática rodada inteira em 03 e 04/12/2026, com 0 erros; da parte manual, só o M10) |
+| D057 | Prova dos dados: promessas escritas primeiro e um teste para cada uma | Aceita e concluída (04/12/2026: P01 a P10 com teste que passa e sabe falhar; a seção foi para o README) |
 | D058 | Freio do salário por causa da falha e guarda antes de gravar | Aceita (03/12/2026; implementada e rodada na carga do mesmo dia) |
-| D059 | Atualização diária no GitHub Actions, com registro no git | Aceita (03/12/2026; ligada em 04/12/2026) |
+| D059 | Atualização diária no GitHub Actions, com registro no git | Aceita (03/12/2026; ligada em 04/12/2026; agendada em UTC desde o mesmo dia) |
+| D060 | Licença MIT para o código e CC BY 4.0 para os textos | Aceita (04/12/2026) |
+| D061 | Relatório da prova publicado em `data/`, pela rotina diária | Aceita (04/12/2026) |
+| D062 | Cartão de compartilhamento, com uma imagem só para o site | Aceita (04/12/2026; opção creme, escolhida numa página de teste) |
 
 ---
 

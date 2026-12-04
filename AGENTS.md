@@ -8,18 +8,18 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 
 **Escopo de pessoas:** só os **senadores em exercício**, pela lista oficial do Senado (D026). Quem sai do mandato sai do site.
 
-**Estado atual (03/12/2026).** Os números do dia ficam em [docs/andamento.md](docs/andamento.md#o-que-está-provado-hoje-03122026). **Quem assume o trabalho começa por [Para quem assume](docs/andamento.md#para-quem-assume-passagem-de-01122026)**, que diz onde as coisas estão, o que falta e os cuidados.
+**Estado atual (04/12/2026): versão 1 entregue.** O resumo do que existe, o teste final e como o projeto segue sozinho estão em [docs/andamento.md](docs/andamento.md). **Quem for continuar começa por [Para quem quiser continuar](docs/andamento.md#para-quem-quiser-continuar)**, que diz onde as coisas estão e os cuidados.
 
 | Parte | Situação |
 |---|---|
-| Escopo, regras e protótipo da página | Fechados |
-| Pipeline: coleta, validação, limpeza e verificações (cota, equipe, moradia, contato, salário e perfil) | Pronto ([pipeline/README.md](pipeline/README.md)). Processa só o **ano atual e o anterior** ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
-| Banco no Neon | No ar desde 19/11/2026, com os dados provados de 03/12 ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
-| Exportador dos dados do site | Pronto, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
-| Site | Feitos: início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)), "Verificações" e "Sobre os dados". **Publicado em [senadados.pages.dev](https://senadados.pages.dev) em 03/12/2026** ([D003](docs/decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)). Não há ranking ([D051](docs/decisoes.md#d051-sem-ranking-entre-os-senadores)) |
-| Prova dos dados | **Em andamento** ([docs/prova.md](docs/prova.md), [D057](docs/decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): a verba, os fornecedores, o cadastro, as fotos e a tela dos 81 senadores já são conferidos de forma independente do pipeline (`ferramentas/conferencia/brutos.py` e `tela.mjs`), e o teste sabe falhar. **Desde 04/12/2026** também o manifesto (P01), o sentido inverso (P04), a leitura do portal (P05, que não bloqueia a publicação), a repetibilidade (P07), o salário líquido, as páginas que não são o perfil e a comparação de dois senadores. O resultado do último dia publicado fica em [data/relatorio-da-prova.md](data/relatorio-da-prova.md) ([D061](docs/decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)). Faltam os testes à mão ([docs/testes.md](docs/testes.md)) |
-| Atualização diária | **Ligada desde 04/12/2026** ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): todo dia às 7h17 de Brasília, do download à publicação, com uma linha por execução em [data/atualizacoes.md](data/atualizacoes.md) |
-| Falta | A API. O freio do salário por causa e a guarda antes de gravar estão feitos e rodaram na carga de 03/12 ([D058](docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)). Não há ranking (D051) nem canal para reportar erro (D053) |
+| Escopo, regras e protótipo da página | Concluídos |
+| Pipeline: coleta, validação, limpeza e verificações (cota, equipe, moradia, contato, salário e perfil) | Concluído ([pipeline/README.md](pipeline/README.md)). Processa só o **ano atual e o anterior** ([D048](docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), com o freio por causa e a guarda antes de gravar ([D058](docs/decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)) |
+| Banco no Neon | No ar desde 19/11/2026, atualizado pela rotina diária ([D042](docs/decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
+| Exportador dos dados do site | Concluído, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
+| Site | No ar em [senadados.pages.dev](https://senadados.pages.dev) desde 03/12/2026 ([D003](docs/decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)): início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)), "Verificações", "Sobre os dados" e o cartão de compartilhamento ([D062](docs/decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)). Não há ranking ([D051](docs/decisoes.md#d051-sem-ranking-entre-os-senadores)) nem canal para reportar erro ([D053](docs/decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)) |
+| Prova dos dados | Concluída ([docs/prova.md](docs/prova.md), [D057](docs/decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): as promessas P01 a P10 têm teste que passa e sabe falhar, de forma independente do pipeline. O resultado do último dia publicado fica em [data/relatorio-da-prova.md](data/relatorio-da-prova.md) ([D061](docs/decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)) |
+| Atualização diária | Ligada desde 04/12/2026 ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): todo dia às 7h17 de Brasília, do download à publicação, com uma linha por execução em [data/atualizacoes.md](data/atualizacoes.md) |
+| Não feito | **A API**, que fica para uma versão futura, sem data prevista |
 
 O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
 
@@ -158,10 +158,10 @@ senadados/
 ├── design/          # protótipo da página do senador, folha da marca e favicon
 ├── data/            # README versionado; data/raw/ (dados baixados) fora do git
 ├── pipeline/        # coleta, limpeza, verificações, migrações e carga do banco (Python, uv)
-├── api/             # (a criar) FastAPI
+├── api/             # (não criada) FastAPI, se a API for feita numa versão futura
 ├── web/             # site (Next.js, TypeScript): início, perfil, comparação, verificações e sobre os dados
 ├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados, testar o site e pesquisas
 └── .github/         # automações: a atualização diária (D059)
 ```
 
-As pastas "a criar" nascem quando forem necessárias, não antes. Toda pasta criada ganha um `README.md` curto dizendo o que é ([D032](docs/decisoes.md#d032-organização-do-repositório-e-dos-documentos)).
+A pasta `api/` só nasce se a API for feita. Toda pasta criada ganha um `README.md` curto dizendo o que é ([D032](docs/decisoes.md#d032-organização-do-repositório-e-dos-documentos)).

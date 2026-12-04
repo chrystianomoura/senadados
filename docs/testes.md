@@ -1,6 +1,8 @@
 # Teste antes de publicar
 
-Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar). A prova de que os **dados** foram conferidos, com as promessas e o manifesto de cada dado exibido, está em [prova.md](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma), proposta).
+Roteiro do teste completo do Senadados, feito **antes de publicar** e repetido, em parte, no site já no ar. O porquê deste desenho está na [D056](decisoes.md#d056-teste-completo-antes-de-publicar). A prova de que os **dados** foram conferidos, com as promessas e o manifesto de cada dado exibido, está em [prova.md](prova.md) ([D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)).
+
+**Situação final (04/12/2026), no encerramento da versão 1:** a parte automática passou inteira com os dados de 03/12 (0 erros, 1.018 mutações acusadas; [andamento.md](andamento.md#teste-final-04122026)), e o Lighthouse foi refeito no site publicado (seção 9). Da parte manual, foi feito o M10 (seção 7); os outros itens (celular de verdade, Safari e Firefox) **não foram feitos** e ficam como roteiro para quem quiser conferir à mão.
 
 **Atualização (03/12/2026):** o site foi publicado e testado no ar (seção 8); a parte automática passou inteira, e o M10 também (seção 7).
 
@@ -31,6 +33,7 @@ sh ferramentas/conferencia/testar.sh
 | `html` | Texto estragado, palavras de culpa, links e imagens quebrados, botões de ano |
 | `repetibilidade` | O P07 da [prova](prova.md): o hash de cada arquivo baixado do Senado e a limpeza e a exportação rodadas duas vezes com os mesmos dados, com saída igual (a limpeza, também igual ao banco local); precisa do `.env` |
 | `manifesto` | O P01 da [prova](prova.md): cada campo dos arquivos de `web/dados/` está escrito, ele mesmo, na tabela do manifesto, e cada linha da tabela aponta para um campo que existe; 3 mutações têm de ser acusadas |
+| `fora` | O P09 da [prova](prova.md): quem tem e quem não tem cada dado nos arquivos do site bate com a contagem de "Verificações" (idênticos + explicados; pendentes + ocultos), com 5 mutações |
 | `portal` | Opcional (`PORTAL=1`, cerca de 14 minutos de rede): o P05 da [prova](prova.md), a página de cada senador no portal do Senado comparada com o site |
 | `reverso` | O sentido inverso (P04 da [prova](prova.md)): cada valor em reais, percentual, data, e-mail, telefone, ano e contagem das páginas de senador, da tabela de "Verificações" e cada nome da página inicial vêm dos dados; 11 mutações têm de ser acusadas |
 | `brutos` | **Sem usar o código do pipeline**, recalcula o que o site mostra a partir do que o Senado publicou, para os 81 senadores: a verba (total, cada mês, cada categoria), os fornecedores (10 maiores empresas, nome, quantidade, total, grupos sem nome), a identidade, o mandato, a foto (endereço, cópias, tamanho) e o contato (endereço, telefones, e-mail). Depois estraga os dados de propósito, de 34 jeitos, e exige que cada um seja acusado ([prova.md](prova.md)). Com `FOTOS=1`, uma etapa a mais, `fotos-oficiais`, baixa as 81 fotos oficiais (cerca de 22 MB) e confere que cada cópia do site é a foto do próprio senador |
@@ -40,7 +43,7 @@ sh ferramentas/conferencia/testar.sh
 | `fluxos` | O uso com cliques de verdade, em dois celulares (320 e 375 pontos) e no computador: busca por todos os nomes e filtros, troca de ano em todos os perfis (e a volta à lista com um toque depois de trocar de ano), comparação de todos os senadores nos dois anos (cada metade de cada cartão conferida com os dados sem tolerância, com 13 mutações que precisam ser acusadas, e sem um número cair por cima do outro), seta de voltar, botões, atalhos, copiar o link, teclado e página inexistente |
 | `lighthouse` | Notas de desempenho, acessibilidade, boas práticas e busca. **Só depois de publicar** ([D056](decisoes.md#d056-teste-completo-antes-de-publicar), 03/12/2026): o servidor local não comprime nem guarda em cache como o site no ar, então a etapa só roda com `BASE` (seção 4) e, sem ela, é pulada sem contar como falha |
 
-Os relatórios ficam em `ferramentas/saida/teste/` (fora do git). Cada script também roda sozinho; o começo de cada arquivo diz como, e como testar só uma parte.
+Os relatórios ficam em `ferramentas/saida/teste/` (fora do git), e no fim o `relatorio.py` junta todos em `ferramentas/saida/relatorio-da-prova.md`; o da rotina diária vai para [data/relatorio-da-prova.md](../data/relatorio-da-prova.md) ([D061](decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)). Cada script também roda sozinho; o começo de cada arquivo diz como, e como testar só uma parte.
 
 **Para passar:** todas as etapas com `ok`. Os **avisos** dos relatórios não reprovam, mas cada um é lido e vira correção ou fica aceito, com o motivo.
 

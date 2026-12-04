@@ -1,6 +1,6 @@
 # Verificações (prova real)
 
-Resultado de cada conferência feita entre as bases do Senado, com o método e a classificação (regra em [D025](decisoes.md#d025-só-o-comprovado-a-prova-real)). Feitas em **11 e 12/11/2026**.
+Resultado de cada conferência feita entre as bases do Senado, com o método e a classificação (regra em [D025](decisoes.md#d025-só-o-comprovado-a-prova-real)). As primeiras foram feitas à mão em **11 e 12/11/2026**; desde 18/11 são automáticas, e desde 04/12/2026 rodam todo dia na rotina diária ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)). As seções com data são o registro de cada medição; a mais recente é a [recarga de 03/12/2026](#recarga-de-03122026), e os números de cada dia publicado aparecem na página "Verificações" do site e em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md).
 
 **O que estas conferências provam:** que os números são **consistentes entre as bases do Senado**. Não são uma auditoria, e todas as bases vêm do mesmo sistema do Senado, então provam **consistência e origem**, não independência ([D027](decisoes.md#d027-como-conferir-os-dados)).
 
