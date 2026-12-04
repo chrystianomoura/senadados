@@ -108,3 +108,16 @@ O ensaio dos scripts numa amostra, e a medição que o seguiu, mostraram estes p
 | Em "Verificações", no computador, a tabela pode se mover enquanto a página carrega (as imagens de prova não têm o tamanho declarado e as fontes chegam depois); a nota varia entre as rodadas | `lighthouse` | A resolver |
 | Em 320 pontos, o perfil da Leany Lemos ganha rolagem lateral (362 de 320 pontos) quando a guia "Quem vendeu ou prestou serviço?" abre: o nome da única empresa dela, `A.GOMESREZENDEDASILVALTDA`, tem 25 caracteres sem espaço e a quebra de palavra do CSS (`overflow-wrap: break-word`) não diminui a largura mínima da coluna | `paginas`, em varredura completa (01/12/2026); a amostra do ensaio não a pegou | **Resolvido** no pull request #19 (`overflow-wrap: anywhere`, em 01/12/2026). Depois da correção, 0 erros em 320, 375, 768, 1.280 e 1.920 pontos e na comparação a 320 pontos |
 | O perfil não tem link para "Verificações" (aviso, nas três larguras). O perfil leva só a "Sobre os dados", como a [D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem) diz; o `fluxos` procura os dois | `fluxos` (03/12/2026, dados de 03/12) | **Resolvido** no mesmo dia: o perfil ganhou o link, a pedido do mantenedor ([D052](decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) |
+
+## 7. M10 em 03/12/2026 (dados de 03/12)
+
+Dez senadores sorteados (semente `20261203`): Chico Rodrigues, Davi Alcolumbre, Flávio Bolsonaro, Hamilton Mourão, Izalci Lucas, Jussara Lima, Marcelo Castro, Omar Aziz, Professora Dorinha Seabra e Roberta Acioly. As páginas do portal de 2025 e 2026, a exportação de cada uma e as páginas mensais de benefícios foram baixadas no mesmo dia, uma por vez, e comparadas com os arquivos do site por um script à parte, que não usa o código do pipeline.
+
+- **Verba dos dois anos:** cada categoria igual no centavo. O total do site menos as linhas "Sem categoria" é igual ao total do portal; onde há linhas sem categoria (Hamilton Mourão em 2025 e 2026, Jussara Lima em 2025), a diferença é exatamente a soma delas. Roberta Acioly não tem verba em 2025 no portal (total zero), e o site não mostra esse ano para ela.
+- **Equipe:** igual à exportação nos 10 (o site usa o total da exportação, sem estagiários nem terceirizados).
+- **Moradia:** igual, mês a mês, à página mensal de benefícios. Flávio Bolsonaro, Izalci Lucas e Roberta Acioly (2025) não têm página mensal; o portal diz que não usaram nenhum dos dois benefícios no ano, e o site não mostra nenhum mês.
+- **Contato:** endereço e e-mail iguais. Os telefones são os mesmos; o portal abrevia o segundo número ("(61) 3303-6717 / 6720") e o site o escreve por inteiro, como a verificação do contato já explica.
+- **Salário: igual nos 9 que o têm**, conferido pelo mantenedor no portal (folha de 11/2026), porque o valor só aparece depois de um reCAPTCHA, que o agente não resolve. O subsídio é R$ 46.366,19 para todos, e o valor depois dos descontos obrigatórios bate no centavo em cada um (de R$ 29.048,49 a R$ 33.912,13). Jussara Lima não tem salário no site, e a página dela no portal diz "DESLIGADO", como a [D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar) registra.
+
+**Resultado: o M10 passou**, nos 10 sorteados, em todos os dados conferidos.
+
