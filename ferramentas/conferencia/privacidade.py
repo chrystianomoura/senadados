@@ -22,10 +22,14 @@ from senadados_pipeline.cpf import has_cpf  # noqa: E402
 
 TEXTO = {".html", ".js", ".css", ".json", ".txt", ".svg", ".xml", ".map", ".webmanifest", ""}
 SEGREDO = {
-    "endereço de banco com senha": re.compile(r"postgres(?:ql)?://[^\s:@/\"'<>{}$]+:[^\s@/\"'<>{}$]{6,}@(?!localhost|127\.0\.0\.1)"),
+    "endereço de banco com senha": re.compile(
+        r"postgres(?:ql)?://[^\s:@/\"'<>{}$]+:[^\s@/\"'<>{}$]{6,}@(?!localhost|127\.0\.0\.1)"
+    ),
     "senha da Neon": re.compile(r"\bnpg_[A-Za-z0-9]{8,}"),
     "chave privada": re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"),
-    "token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{32,})"),
+    "token": re.compile(
+        r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{32,})"
+    ),
 }
 SO_NO_SITE = {
     "caminho deste computador": re.compile(r"/Users/\w+|/home/\w+/"),
@@ -54,7 +58,9 @@ for p in arquivos:
             erros.append(f"site: {nome} em {rel}")
     for achado in set(EMAIL.findall(t)):
         dominio = achado.rsplit("@", 1)[1].lower()
-        if not (dominio.endswith("senado.leg.br") or dominio.endswith((".png", ".webp", ".js", ".css"))):
+        if not (
+            dominio.endswith("senado.leg.br") or dominio.endswith((".png", ".webp", ".js", ".css"))
+        ):
             erros.append(f"site: e-mail de fora do Senado em {rel}")
 if len(arquivos) > 20_000:
     erros.append(f"site: {len(arquivos)} arquivos (limite de 20.000)")
@@ -63,14 +69,20 @@ print(f"site: {len(arquivos)} arquivos, {total / 1e6:.1f} MB")
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout.decode(
+        "utf-8", "replace"
+    )
 
 
 # 2) o repositório: nomes de arquivo em todo o histórico
 nomes = set(git("log", "--all", "--name-only", "--pretty=format:").split("\n")) - {""}
 for n in sorted(nomes):
     base = n.rsplit("/", 1)[-1]
-    if (base.startswith(".env") and not base.endswith(".example")) or n.startswith(("data/raw/", "data/limpo/", "web/dados/", "web/out/")) or n.endswith(".sqlite"):
+    if (
+        (base.startswith(".env") and not base.endswith(".example"))
+        or n.startswith(("data/raw/", "data/limpo/", "web/dados/", "web/out/"))
+        or n.endswith(".sqlite")
+    ):
         erros.append(f"git: arquivo que não deveria estar no histórico: {n}")
 # 3) o conteúdo de todo o histórico
 commit = arquivo = ""

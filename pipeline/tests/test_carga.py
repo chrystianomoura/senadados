@@ -45,8 +45,11 @@ def banco(*, dia_das_verificacoes=DIA, sem=()):
     db.executescript(DDL)
     db.executemany(
         "INSERT INTO senadores VALUES (?,?,?,?,?)",
-        [(1, "ALFA", "Titular", "AC", "P1"), (2, "BETA", "Titular", "BA", "P2"),
-         (3, "GAMA", "1º Suplente", "CE", "P3")],
+        [
+            (1, "ALFA", "Titular", "AC", "P1"),
+            (2, "BETA", "Titular", "BA", "P2"),
+            (3, "GAMA", "1º Suplente", "CE", "P3"),
+        ],
     )
     d = "(?,?,?,?,?,?,?,?,?,?,?,?)"
     db.executemany(
@@ -79,8 +82,10 @@ def banco(*, dia_das_verificacoes=DIA, sem=()):
     )
     db.executemany(
         "INSERT INTO verificacao_cota VALUES (?,?,?,?,?,?,?)",
-        [(1, 2020, 2150, 2150, 0, "identico", None),
-         (2, 2009, 1009, 0, 0, "sem_explicacao", "Cat A: despesas 999 contra resumo 0")],
+        [
+            (1, 2020, 2150, 2150, 0, "identico", None),
+            (2, 2009, 1009, 0, 0, "sem_explicacao", "Cat A: despesas 999 contra resumo 0"),
+        ],
     )
     db.executemany(
         "INSERT INTO verificacao_equipe VALUES (?,?,?,?,?,?,?)",
@@ -88,8 +93,11 @@ def banco(*, dia_das_verificacoes=DIA, sem=()):
     )
     db.executemany(
         "INSERT INTO verificacao_moradia VALUES (?,?,?,?,?)",
-        [(1, 2026, "identico", None, 1), (2, 2026, "pendente", "p", 0),
-         (3, 2026, "identico", None, 1)],  # o 3 foi provado e não usou nenhum benefício
+        [
+            (1, 2026, "identico", None, 1),
+            (2, 2026, "pendente", "p", 0),
+            (3, 2026, "identico", None, 1),
+        ],  # o 3 foi provado e não usou nenhum benefício
     )
     db.executemany(
         "INSERT INTO verificacao_salario VALUES (?,?,?,?,?,?)",
@@ -97,30 +105,50 @@ def banco(*, dia_das_verificacoes=DIA, sem=()):
     )
     db.executemany(
         "INSERT INTO verificacao_contato VALUES (?,?,?,?,?)",
-        [(1, "endereco", "identico", None, 1), (1, "telefones", "identico", None, 1),
-         (1, "email", "identico", None, 1),
-         (2, "endereco", "identico", None, 1), (2, "telefones", "sem_explicacao", "t", 0),
-         (2, "email", "identico", None, 0),
-         (3, "endereco", "identico", None, 0)],
+        [
+            (1, "endereco", "identico", None, 1),
+            (1, "telefones", "identico", None, 1),
+            (1, "email", "identico", None, 1),
+            (2, "endereco", "identico", None, 1),
+            (2, "telefones", "sem_explicacao", "t", 0),
+            (2, "email", "identico", None, 0),
+            (3, "endereco", "identico", None, 0),
+        ],
     )
     db.executemany(
         "INSERT INTO perfil VALUES (?,?,?,?)",
-        [(1, "https://legis.senado.leg.br/senadores/fotos-oficiais/1", "2023-02-01", "2031-01-31"),
-         (2, None, "2019-02-01", "2027-01-31")],
+        [
+            (
+                1,
+                "https://legis.senado.leg.br/senadores/fotos-oficiais/1",
+                "2023-02-01",
+                "2031-01-31",
+            ),
+            (2, None, "2019-02-01", "2027-01-31"),
+        ],
     )
     db.executemany(
         "INSERT INTO verificacao_perfil VALUES (?,?,?,?,?)",
-        [(1, "foto", "identico", None, 1), (1, "mandato", "identico", None, 1),
-         (2, "foto", "sem_explicacao", "resposta 404", 0), (2, "mandato", "identico", None, 1),
-         (3, "foto", "sem_explicacao", "resposta 404", 0),
-         (3, "mandato", "sem_explicacao", "os anos do mandato diferem", 0)],
+        [
+            (1, "foto", "identico", None, 1),
+            (1, "mandato", "identico", None, 1),
+            (2, "foto", "sem_explicacao", "resposta 404", 0),
+            (2, "mandato", "identico", None, 1),
+            (3, "foto", "sem_explicacao", "resposta 404", 0),
+            (3, "mandato", "sem_explicacao", "os anos do mandato diferem", 0),
+        ],
     )
     resumo = [
-        ("cota", 2009, 0, 0, 1), ("cota", 2020, 1, 0, 0),
-        ("equipe", 2026, 1, 0, 1), ("moradia", 2026, 1, 0, 0),
-        ("salario", 2026, 1, 0, 1), ("contato_endereco", 2026, 2, 0, 0),
-        ("contato_telefones", 2026, 1, 0, 1), ("contato_email", 2026, 2, 0, 0),
-        ("perfil_foto", 2026, 1, 0, 2), ("perfil_mandato", 2026, 2, 0, 1),
+        ("cota", 2009, 0, 0, 1),
+        ("cota", 2020, 1, 0, 0),
+        ("equipe", 2026, 1, 0, 1),
+        ("moradia", 2026, 1, 0, 0),
+        ("salario", 2026, 1, 0, 1),
+        ("contato_endereco", 2026, 2, 0, 0),
+        ("contato_telefones", 2026, 1, 0, 1),
+        ("contato_email", 2026, 2, 0, 0),
+        ("perfil_foto", 2026, 1, 0, 2),
+        ("perfil_mandato", 2026, 2, 0, 1),
     ]
     db.executemany(
         "INSERT INTO verificacoes VALUES (?,?,?,?,?,?)",
@@ -128,8 +156,12 @@ def banco(*, dia_das_verificacoes=DIA, sem=()):
     )
     db.executemany(
         "INSERT INTO metadados VALUES (?,?)",
-        [("data_referencia", "2026-11-18"), ("anos", "2008-2026"), ("senadores", "3"),
-         ("soma_centavos", "999999")],
+        [
+            ("data_referencia", "2026-11-18"),
+            ("anos", "2008-2026"),
+            ("senadores", "3"),
+            ("soma_centavos", "999999"),
+        ],
     )
     db.commit()  # sem isto o backup para um arquivo fica esperando a transação aberta
     return db

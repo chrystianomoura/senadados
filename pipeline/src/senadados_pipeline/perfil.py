@@ -257,9 +257,7 @@ def apply_release_rule(fields: list[Field]) -> list[Field]:
     return out
 
 
-def verify_perfil(
-    senators: dict[int, str], api: dict, legis: dict, fotos: dict
-) -> list[Field]:
+def verify_perfil(senators: dict[int, str], api: dict, legis: dict, fotos: dict) -> list[Field]:
     fields: list[Field] = []
     for code in sorted(senators):
         fields += compare_perfil(code, api.get(code), legis.get(code), fotos.get(code))
@@ -346,8 +344,10 @@ def main(argv: list[str] | None = None) -> int:
         group = [f for f in fields if f.campo == name]
         kinds = Counter(f.resultado for f in group)
         shown = sum(f.exibir for f in group)
-        print(f"{name}: {kinds[IDENTICAL]} idênticos, {kinds[UNEXPLAINED]} sem explicação; "
-              f"aparece para {shown}")
+        print(
+            f"{name}: {kinds[IDENTICAL]} idênticos, {kinds[UNEXPLAINED]} sem explicação; "
+            f"aparece para {shown}"
+        )
     for f in fields:
         if f.resultado == UNEXPLAINED:
             print(f"  senador {f.cod_senador} ({f.campo}): {f.detalhe}")

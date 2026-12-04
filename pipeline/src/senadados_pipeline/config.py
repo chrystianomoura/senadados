@@ -15,7 +15,6 @@ LEGIS_URL = "https://legis.senado.leg.br/dadosabertos"
 FIRST_YEAR = 2008
 
 
-
 def anos_do_projeto(hoje: date | None = None) -> list[int]:
     """Os anos que o Senadados processa: o atual e o anterior (D048)."""
     ano = (hoje or date.today()).year
