@@ -6,7 +6,7 @@ Resumo do que existe e do que foi provado. É o documento para quem chega agora 
 
 ## Em uma frase
 
-**A versão 1 do Senadados está entregue (04/12/2026).** O site está no ar em [senadados.pages.dev](https://senadados.pages.dev), com início, perfil de cada senador em exercício (ano atual e anterior), comparação de dois senadores, "Verificações" e "Sobre os dados". Ele se atualiza sozinho todo dia às 7h17 de Brasília, do download dos dados do Senado à publicação, e cada número que aparece passou pelas verificações entre as bases do Senado e por uma conferência independente do pipeline, com um teste que sabe falhar. **A única parte do plano que não foi feita é a API**, que fica para uma versão futura, **sem data prevista** ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
+**A versão 1 do Senadados está entregue (04/12/2026).** O site está no ar em [senadados.pages.dev](https://senadados.pages.dev), com início, perfil de cada senador em exercício (ano atual e anterior), comparação de dois senadores, "Verificações" e "Sobre os dados". Ele se atualiza sozinho todo dia às 0h43 de Brasília, com uma reserva às 12h43 se a primeira não tiver publicado, do download dos dados do Senado à publicação, e cada número que aparece passou pelas verificações entre as bases do Senado e por uma conferência independente do pipeline, com um teste que sabe falhar. **A única parte do plano que não foi feita é a API**, que fica para uma versão futura, **sem data prevista** ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
 ## O que foi entregue
 
@@ -20,7 +20,7 @@ Resumo do que existe e do que foi provado. É o documento para quem chega agora 
 | Site | No ar desde 03/12/2026: início, perfil (com a troca de ano), comparação, "Verificações" e "Sobre os dados"; cartão com imagem ao compartilhar um link ([D062](decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)); 79 testes de TypeScript |
 | Documento público de divergências nos dados do Senado | Concluído; cinco casos com imagens, refeitas em 04/12/2026, às 12h12 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)) |
 | Prova dos dados | Concluída ([prova.md](prova.md), [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): manifesto (P01), verba, fornecedores, cadastro e fotos a partir dos brutos, a tela de todas as páginas e a comparação (P03), o sentido inverso (P04), a leitura do portal (P05), as mutações (P06) e a repetibilidade (P07). Relatório do último dia publicado em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md) ([D061](decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)) |
-| Atualização diária | Ligada desde 04/12/2026, às 7h17 de Brasília ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), com uma linha por execução em [data/atualizacoes.md](../data/atualizacoes.md) |
+| Atualização diária | Ligada desde 04/12/2026, às 0h43 de Brasília, com reserva às 12h43 ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), com uma linha por execução em [data/atualizacoes.md](../data/atualizacoes.md) |
 | Licença | MIT para o código e CC BY 4.0 para os textos ([D060](decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos)) |
 | **API** | **Não feita.** Fica para uma versão futura, sem data prevista |
 
@@ -32,7 +32,7 @@ Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros:
 
 ## Como o projeto segue sozinho
 
-- **Todo dia, às 7h17:** a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
+- **Todo dia, às 0h43 (reserva às 12h43):** a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
 - **Quem sai do mandato sai do site, e quem entra aparece**, pela lista oficial do Senado (D026), sem mexer no código.
 - **A virada do ano é automática:** o site mostra o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e as conferências leem o ano dos próprios dados.
 - **Casos que o Senado resolve sozinho, acompanhados pela rotina:** os 3 pendentes da moradia de 2026 (Esperidião Amin, Flávio Arns e Sargento Reginauro; o dado fica de fora só para os três), a equipe de 1 gabinete e o salário de 4 senadores. A investigação de cada um está em [Limites conhecidos](#limites-conhecidos).

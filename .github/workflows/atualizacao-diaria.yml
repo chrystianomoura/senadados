@@ -12,10 +12,14 @@ name: atualização diária
 
 on:
   schedule:
-    # 7h17 de Brasília, escrito em UTC (10h17): Brasília não tem horário de verão desde 2019. Com o fuso
+    # 0h43 de Brasília, escrito em UTC (3h43): Brasília não tem horário de verão desde 2019. Com o fuso
     # escrito no agendamento ("timezone"), a primeira manhã, 04/12/2026, passou sem nenhuma execução.
-    # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora.
-    - cron: "17 10 * * *"
+    # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora. Cedo de
+    # propósito: em 05 e 06/12 a execução das 7h17 só começou por volta das 15h45, e a madrugada dá folga.
+    - cron: "43 3 * * *"
+    # Reserva, 12h43 de Brasília (15h43 UTC): só roda de verdade se a de madrugada ainda não publicou o dia
+    # (job "decidir"); se já publicou, termina em segundos e não faz nada.
+    - cron: "43 15 * * *"
   workflow_dispatch:
     inputs:
       publicar:
@@ -36,7 +40,29 @@ env:
   PUBLICAR: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true) }}
 
 jobs:
+  # Evita rodar duas vezes no mesmo dia: a execução agendada (a de reserva, ou a de madrugada que
+  # atrasou) para aqui se o registro já tem "Publicado" com a data de hoje. A execução manual sempre roda.
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rodar: ${{ steps.d.outputs.rodar }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - id: d
+        run: |
+          rodar=true
+          if [ "${{ github.event_name }}" = schedule ] && grep -q "^| $(date +%d/%m/%Y) [0-9:]* | Publicado" data/atualizacoes.md; then
+            rodar=false
+            echo "O dia de hoje já foi publicado; nada a fazer."
+          fi
+          echo "rodar=$rodar" >> "$GITHUB_OUTPUT"
+
   atualizacao:
+    needs: decidir
+    if: needs.decidir.outputs.rodar == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
@@ -194,7 +220,7 @@ jobs:
   # desliga rotinas agendadas de repositório público depois de 60 dias sem atividade).
   registro:
     needs: atualizacao
-    if: always() && needs.atualizacao.result != 'cancelled' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true)
+    if: always() && needs.atualizacao.result != 'cancelled' && needs.atualizacao.result != 'skipped' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -226,3 +252,33 @@ jobs:
           fi
           git commit -m "data: registra a atualização de $dia" -m "Gerado pela rotina diária (D059): $RESULTADO."
           git push
+
+  # O aviso: um comentário por execução de verdade numa issue fixa, "Aviso da atualização diária", que
+  # o GitHub manda por e-mail e pelo aplicativo para quem está atribuído a ela (o dono do repositório).
+  # Diz se atualizou ou não e a que horas terminou. Não aparece quando a execução só conferiu que o dia
+  # já estava publicado.
+  aviso:
+    needs: [decidir, atualizacao]
+    if: always() && needs.decidir.outputs.rodar == 'true' && needs.atualizacao.result != 'cancelled' && needs.atualizacao.result != 'skipped' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publicar == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DONO: ${{ github.repository_owner }}
+      RESULTADO: "${{ needs.atualizacao.outputs.resultado || 'a rotina parou antes de começar' }}"
+      EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: comenta na issue de aviso
+        run: |
+          if [ "${{ needs.atualizacao.result }}" = success ]; then icone="✅ Atualizou"; else icone="❌ Não atualizou"; fi
+          texto="$icone em $(date +%d/%m/%Y) às $(date +%H:%M) (Brasília). $RESULTADO. [Ver execução]($EXECUCAO)"
+          titulo="Aviso da atualização diária"
+          n=$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            n=$(gh issue create --title "$titulo" --assignee "$DONO" \
+              --body "Um comentário por dia, escrito pela rotina, dizendo se o site foi atualizado e a que horas. Não feche esta issue." | grep -oE '[0-9]+$')
+          fi
+          gh issue comment "$n" --body "$texto"

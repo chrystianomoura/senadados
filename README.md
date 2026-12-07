@@ -15,7 +15,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 A **versão 1 está entregue** (04/12/2026):
 
 - **Um site no ar**, com uma página para cada um dos 81 senadores em exercício, no ano atual e no anterior, a comparação de dois senadores lado a lado, a página "Verificações" (o que foi conferido e o que ficou de fora) e a página "Sobre os dados" (de onde vem cada número e o que as palavras significam).
-- **Atualização automática, todo dia às 7h17 de Brasília**: do download dos dados do Senado à publicação, sem ninguém apertar um botão. Se qualquer etapa falhar, nada é publicado e o site continua com os dados do dia anterior. Cada execução fica registrada em [data/atualizacoes.md](data/atualizacoes.md).
+- **Atualização automática, todo dia às 0h43 de Brasília, com uma reserva às 12h43 se a primeira não tiver publicado**: do download dos dados do Senado à publicação, sem ninguém apertar um botão. Se qualquer etapa falhar, nada é publicado e o site continua com os dados do dia anterior. Cada execução fica registrada em [data/atualizacoes.md](data/atualizacoes.md).
 - **Uma prova pública de cada dia publicado**: o resultado de cada conferência fica em [data/relatorio-da-prova.md](data/relatorio-da-prova.md).
 - **Um documento público das divergências** que o próprio Senado publica, com imagens para qualquer pessoa conferir: [docs/divergencias-nos-dados-do-senado.md](docs/divergencias-nos-dados-do-senado.md).
 - **Custo zero**: tudo roda em planos gratuitos.
@@ -81,7 +81,7 @@ Só os **senadores em exercício**, pela lista oficial do Senado. Quem deixa o m
 ## Como funciona
 
 ```
-  Todo dia, às 7h17 de Brasília (GitHub Actions)
+  Todo dia, às 0h43 de Brasília, com reserva às 12h43 (GitHub Actions)
           │
           ▼
   1. COLETAR    baixa os dados oficiais do Senado
