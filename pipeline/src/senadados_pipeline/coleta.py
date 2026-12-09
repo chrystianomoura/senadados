@@ -22,10 +22,12 @@ import httpx
 
 from senadados_pipeline.config import (
     BASE_URL,
+    ESPERA_ENTRE_TENTATIVAS,
     FIRST_YEAR,
     LEGIS_URL,
     MAX_DIVERGENCIA_LISTAS,
     RAW_DIR,
+    TENTATIVAS,
     anos_do_projeto,
 )
 
@@ -60,7 +62,12 @@ def _fetch(client: httpx.Client, path: str, parse, *, attempts: int, wait: float
 
 
 def get_json(
-    client: httpx.Client, path: str, *, attempts: int = 3, wait: float = 2.0, headers=None
+    client: httpx.Client,
+    path: str,
+    *,
+    attempts: int = TENTATIVAS,
+    wait: float = ESPERA_ENTRE_TENTATIVAS,
+    headers=None,
 ):
     """GET que devolve o JSON."""
     return _fetch(
@@ -73,7 +80,13 @@ def get_json(
     )
 
 
-def get_text(client: httpx.Client, path: str, *, attempts: int = 3, wait: float = 2.0) -> str:
+def get_text(
+    client: httpx.Client,
+    path: str,
+    *,
+    attempts: int = TENTATIVAS,
+    wait: float = ESPERA_ENTRE_TENTATIVAS,
+) -> str:
     """GET que devolve o texto da página (HTML)."""
     return _fetch(client, path, lambda response: response.text, attempts=attempts, wait=wait)
 

@@ -169,6 +169,87 @@ def test_tenta_de_novo_quando_a_rede_falha(monkeypatch):
     assert len(attempts) == 3
 
 
+def test_espera_cada_vez_mais_entre_as_tentativas(monkeypatch):
+    esperas: list[float] = []
+    monkeypatch.setattr(coleta.time, "sleep", esperas.append)
+    client = httpx.Client(
+        base_url="https://example.test",
+        transport=httpx.MockTransport(lambda _request: httpx.Response(503)),
+    )
+    with pytest.raises(coleta.ColetaError):
+        coleta.get_json(client, "/x")
+
+    # 5 tentativas, 4 esperas: 3, 6, 9 e 12 segundos (30 no total).
+    assert esperas == [3.0, 6.0, 9.0, 12.0]
+
+
+def test_aguenta_uma_instabilidade_de_quatro_falhas_seguidas(monkeypatch):
+    monkeypatch.setattr(coleta.time, "sleep", lambda _: None)
+    chamadas = []
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        chamadas.append(1)
+        return httpx.Response(503) if len(chamadas) < 5 else httpx.Response(200, json=[1])
+
+    client = httpx.Client(base_url="https://example.test", transport=httpx.MockTransport(handler))
+    assert coleta.get_json(client, "/x") == [1]
+    assert len(chamadas) == 5
+
+
+def test_nao_passa_de_cinco_tentativas(monkeypatch):
+    monkeypatch.setattr(coleta.time, "sleep", lambda _: None)
+    chamadas = []
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        chamadas.append(1)
+        return httpx.Response(503)
+
+    client = httpx.Client(base_url="https://example.test", transport=httpx.MockTransport(handler))
+    with pytest.raises(coleta.ColetaError):
+        coleta.get_json(client, "/x")
+    assert len(chamadas) == 5
+
+
+@pytest.mark.parametrize("status", [429, 500, 502, 503, 504])
+def test_repete_os_erros_que_passam_sozinhos(monkeypatch, status):
+    monkeypatch.setattr(coleta.time, "sleep", lambda _: None)
+    chamadas = []
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        chamadas.append(1)
+        return httpx.Response(status) if len(chamadas) == 1 else httpx.Response(200, json=[1])
+
+    client = httpx.Client(base_url="https://example.test", transport=httpx.MockTransport(handler))
+    assert coleta.get_json(client, "/x") == [1]
+
+
+def test_repete_erro_de_rede(monkeypatch):
+    monkeypatch.setattr(coleta.time, "sleep", lambda _: None)
+    chamadas = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        chamadas.append(1)
+        if len(chamadas) < 3:
+            raise httpx.ConnectError("sem rede", request=request)
+        return httpx.Response(200, json=[1])
+
+    client = httpx.Client(base_url="https://example.test", transport=httpx.MockTransport(handler))
+    assert coleta.get_json(client, "/x") == [1]
+    assert len(chamadas) == 3
+
+
+def test_get_text_tambem_usa_a_retentativa_nova(monkeypatch):
+    monkeypatch.setattr(coleta.time, "sleep", lambda _: None)
+    chamadas = []
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        chamadas.append(1)
+        return httpx.Response(502) if len(chamadas) < 5 else httpx.Response(200, text="ok")
+
+    client = httpx.Client(base_url="https://example.test", transport=httpx.MockTransport(handler))
+    assert coleta.get_text(client, "/x") == "ok"
+
+
 def test_desiste_depois_de_varias_falhas(monkeypatch):
     monkeypatch.setattr(coleta.time, "sleep", lambda _: None)
     client = httpx.Client(
