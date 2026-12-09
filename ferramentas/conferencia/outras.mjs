@@ -126,7 +126,7 @@ export function mutacoesOutras() {
     ["/", "partido trocado", (l) => { l.cartoes[1].partido = "XYZ"; }],
     ["/", "estado trocado", (l) => { l.cartoes[2].uf = "ZZ"; }],
     ["/", "selo de suplente invertido", (l) => { l.cartoes[3].suplente = !l.cartoes[3].suplente; }],
-    ["/", "contagem trocada", (l) => { l.contagem = "80 senadores em exercício"; }],
+    ["/", "contagem trocada", (l) => { l.contagem = l.contagem.replace(/^\d+/, (n) => String(Number(n) + 1)); }],
     ["/verificacoes/", "um número da tabela", (l) => { l.tabela[0][1] = String(Number(l.tabela[0][1]) + 1); }],
     ["/verificacoes/", "ano da tabela", (l) => { l.tabela[0][0] = l.tabela[0][0].replace(/\d{4}/, "1999"); }],
     ["/verificacoes/", "linha da verba ano a ano", (l) => { l.cota[0][1] = "0"; }],
