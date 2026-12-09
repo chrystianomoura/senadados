@@ -143,7 +143,9 @@ jobs:
           DATABASE_URL_LEITURA: ${{ secrets.DATABASE_URL_LEITURA }}
         run: |
           echo conferencias > "$RUNNER_TEMP/etapa"
-          set -e
+          # pipefail: cada conferência passa por um "| tee"; sem ele, o código de saída vale o do tee, e
+          # uma conferência com erro não parava a rotina (visto em 09/12/2026, com "ERROS: 2" e "ERROS: 14").
+          set -eo pipefail
           # Cada saída fica também em ferramentas/saida/teste/, de onde o relatório da prova a lê (D061).
           mkdir -p ferramentas/saida/teste
           p="uv run --project pipeline python"
