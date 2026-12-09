@@ -32,6 +32,13 @@ MAX_FAILURE_RATE = 0.05
 # (D063).
 MAX_DIVERGENCIA_LISTAS = 0.05
 
+# Tentativas por pedido ao Senado quando o erro pode passar sozinho (rede, 429, 5xx) e a espera
+# entre elas: `ESPERA_ENTRE_TENTATIVAS * n` segundos depois da n-ésima falha, 3 + 6 + 9 + 12 = 30 s
+# no total (eram 3 tentativas e 6 s; uma instabilidade curta do Senado já derrubava o dia).
+# Erros que não passam sozinhos (404, 400...) não são repetidos.
+TENTATIVAS = 5
+ESPERA_ENTRE_TENTATIVAS = 3.0
+
 # Pedidos simultâneos às páginas do portal de transparência (contato, moradia, salário). O host
 # dessas páginas mostra uma verificação de segurança a quem pede o robots.txt; 2 por vez, em vez
 # de 8, pesa menos para o Senado antes da rotina diária (D058).

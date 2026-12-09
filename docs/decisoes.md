@@ -76,6 +76,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D061 | Relatório da prova publicado em `data/`, pela rotina diária | Aceita (04/12/2026) |
 | D062 | Cartão de compartilhamento, com uma imagem só para o site | Aceita (04/12/2026; opção creme, escolhida numa página de teste) |
 | D063 | Escopo do dia pela concordância das duas listas oficiais | Aceita (09/12/2026; do mantenedor, depois de ensaio e de rodada integrada numa cópia do banco) |
+| D064 | Falha de um senador na cota e na equipe: retentativa mais paciente agora, isolamento adiado | Aceita em parte (09/12/2026; retentativa feita, isolamento adiado com gatilho) |
 
 ---
 
@@ -932,3 +933,17 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Validação (09/12/2026):** (1) ensaio da rotina no GitHub, fora da `main`: coleta com 80 senadores, guarda da carga sem queda, build do site e conferências; as conferências do site acusaram só o 5974, porque o ensaio não grava e o site foi gerado do banco antigo. (2) Rodada completa numa cópia (branch) do banco Neon, depois apagada: carga gravada com 80 senadores, exportação, build e todas as conferências, incluindo `dados.py` e `brutos.py`, com 0 erros. A mutação "contagem trocada" da página inicial usava o valor fixo 80 e passou a partir da contagem real.
 - **Testes:** 19 casos novos (escopo, caso real de 09/12/2026, limite de 5% pelos dois lados, listas sem nada em comum, lista legislativa quebrada ou fora do ar, o pedido em JSON, leitura do arquivo de escopo e a limpeza só com o escopo). Total: 483.
 - **Status:** aceita.
+
+## D064: Falha de um senador na cota e na equipe: retentativa mais paciente agora, isolamento adiado
+
+- **Contexto:** a verificação da cota e a da equipe param a rotina inteira quando o pedido de **um** senador falha, ao contrário de moradia e salário, que isolam a falha (o senador vira `erro`) e deixam o freio de 5% agir. Em 09/12/2026 isso transformou o 404 de um senador numa parada geral ([D063](#d063-escopo-do-dia-pela-concordância-das-duas-listas-oficiais)). A D063 resolve a causa daquele dia. Ficou a pergunta se as duas etapas deviam passar a isolar a falha de um senador.
+- **Opções:** (a) isolar, marcar o senador como `sem_explicacao` e manter o freio de 5% (a etapa aborta acima disso); (b) igual a (a), mas com um estado próprio, `indisponível`, e motivo público próprio; (c) não isolar agora, tornar a retentativa mais paciente e esperar evidência.
+- **Decisão (09/12/2026, do mantenedor): (c).**
+  1. **Retentativa mais paciente.** Erros que podem passar sozinhos (falha de rede, 429, 500, 502, 503, 504) são repetidos até 5 vezes, com espera de 3, 6, 9 e 12 segundos (30 no total). Eram 3 tentativas e 6 segundos. Erros que não passam sozinhos (404, 400...) continuam sem repetição. Vale para todo pedido de `get_json` e `get_text` (`TENTATIVAS` e `ESPERA_ENTRE_TENTATIVAS`, em `config.py`).
+  2. **O isolamento por senador na cota e na equipe fica adiado.** A rotina continua parando por falha de um senador nessas duas etapas.
+  3. **Gatilho para reabrir:** uma falha de um só senador na rotina real que **não** seja troca de mandato (essa a D063 cobre) e que a retentativa não resolva. Quando acontecer, a execução do dia mostra o motivo no log, e esta decisão é reaberta com o caso.
+- **Por quê:** o único caso visto (09/12/2026) foi a troca de mandato, já coberto. A hipótese de um erro isolado de um senador era plausível, mas sem evidência. A retentativa cobre o caso mais provável, uma instabilidade curta do Senado, sem mudar nada do que o site afirma. Ocultar o número de um senador por falha de rede teria um custo visível ao cidadão, e a falha fechada atual (o site continua completo, com os dados do dia anterior) é mais conservadora.
+- **Descartado:** (a), porque a razão pública de um número oculto na cota é uma lista fechada ("o resumo do Senado e as despesas detalhadas diferem", em `carga.py`), e usá-la para "não consegui ler o resumo" diria algo falso; ampliar a frase misturaria dois estados diferentes. (b) é o jeito certo se o isolamento for feito, mas muda a tabela e a contagem da página "Verificações" e os conferidores de página, e pede antes um mecanismo comum de isolamento e freio: hoje moradia, salário, contato, perfil e equipe repetem cada um o seu, e a cota seria o sexto.
+- **Limites:** (1) cada pedido pode levar até 30 segundos a mais num dia de instabilidade; como a etapa para no primeiro pedido que desiste, o dia de uma queda longa demora mais para falhar, não mais para terminar. (2) Uma instabilidade de mais de 30 segundos ainda derruba o dia.
+- **Testes:** 10 casos novos (as esperas de 3, 6, 9 e 12 segundos, aguentar 4 falhas seguidas, desistir na 5.ª, repetir cada status transitório e o erro de rede, e o `get_text`). Mutação (voltar para 3 tentativas) acusada por 4 testes. Total: 503.
+- **Status:** aceita em parte (retentativa feita; isolamento adiado).
