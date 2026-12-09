@@ -193,7 +193,7 @@ def test_nome_do_senador_perde_espacos_nas_pontas():
 
 
 # --- do começo ao fim -------------------------------------------------------
-def write_raw(tmp_path, rows, year=2024, senadores=None):
+def write_raw(tmp_path, rows, year=2024, senadores=None, escopo=None):
     raw = tmp_path / "raw"
     (raw / "api").mkdir(parents=True)
     senadores = senadores or [
@@ -206,6 +206,9 @@ def write_raw(tmp_path, rows, year=2024, senadores=None):
         }
     ]
     (raw / "senadores_atuais.json").write_text(json.dumps({"data": senadores}), encoding="utf-8")
+    if escopo is None:
+        escopo = [item["codigoParlamentar"] for item in senadores]
+    (raw / "escopo.json").write_text(json.dumps({"escopo": escopo}), encoding="utf-8")
     (raw / "api" / f"ceaps_{year}.json").write_text(json.dumps(rows), encoding="utf-8")
     manifest = {
         "senadores": "2026-11-18T10:00:00-03:00",
@@ -309,6 +312,52 @@ def test_load_raw_recusa_lista_de_senadores_vazia(tmp_path):
     (raw / "senadores_atuais.json").write_text('{"data": []}', encoding="utf-8")
     with pytest.raises(limpeza.LimpezaError, match="lista de senadores"):
         limpeza.load_raw(raw)
+
+
+DOIS_SENADORES = [
+    {
+        "codigoParlamentar": 10,
+        "nomeParlamentar": "FULANA",
+        "titularSuplente": "Titular",
+        "uf": "AC",
+        "partido": "XX",
+    },
+    {
+        "codigoParlamentar": 11,
+        "nomeParlamentar": "BELTRANO",
+        "titularSuplente": "1º Suplente",
+        "uf": "CE",
+        "partido": "YY",
+    },
+]
+
+
+def test_load_raw_so_le_os_senadores_do_escopo(tmp_path):
+    raw = write_raw(tmp_path, [row()], senadores=DOIS_SENADORES, escopo=[10])
+
+    senadores, _linhas, _anos = limpeza.load_raw(raw)
+
+    assert [item["codigoParlamentar"] for item in senadores] == [10]
+
+
+def test_load_raw_pede_a_coleta_quando_falta_o_escopo(tmp_path):
+    raw = write_raw(tmp_path, [row()])
+    (raw / "escopo.json").unlink()
+    with pytest.raises(limpeza.LimpezaError, match="escopo.json"):
+        limpeza.load_raw(raw)
+
+
+def test_load_raw_recusa_escopo_sem_nenhum_senador_da_lista(tmp_path):
+    raw = write_raw(tmp_path, [row()], escopo=[999])
+    with pytest.raises(limpeza.LimpezaError, match="nenhum senador"):
+        limpeza.load_raw(raw)
+
+
+def test_build_recusa_despesa_de_senador_fora_do_escopo(tmp_path):
+    # Rede de segurança: a coleta já filtra, mas a limpeza não aceita despesa de quem saiu (D026).
+    raw = write_raw(tmp_path, [row(codSenador=11)], senadores=DOIS_SENADORES, escopo=[10])
+    with pytest.raises(limpeza.LimpezaError, match="fora da lista"):
+        limpeza.build(raw, tmp_path / "db.sqlite", TODAY)
 
 
 def test_load_raw_pede_a_coleta_quando_nao_ha_despesas(tmp_path):

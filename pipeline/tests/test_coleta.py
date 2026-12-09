@@ -23,6 +23,22 @@ DESPESAS = [
 ]
 
 
+def legis(*codes: int) -> dict:
+    """A lista de senadores em exercício da API legislativa, só com o que a coleta lê."""
+    return {
+        "ListaParlamentarEmExercicio": {
+            "Parlamentares": {
+                "Parlamentar": [
+                    {"IdentificacaoParlamentar": {"CodigoParlamentar": str(code)}} for code in codes
+                ]
+            }
+        }
+    }
+
+
+LEGIS_PATH = "/dadosabertos/senador/lista/atual"
+
+
 def make_client(routes: dict, calls: list | None = None) -> httpx.Client:
     def handler(request: httpx.Request) -> httpx.Response:
         if calls is not None:
@@ -39,6 +55,7 @@ def make_client(routes: dict, calls: list | None = None) -> httpx.Client:
 
 ROUTES = {
     "/api/v1/senadores": SENADORES,
+    LEGIS_PATH: legis(1, 2),
     "/api/v1/senadores/despesas_ceaps/2024": DESPESAS,
 }
 
@@ -203,3 +220,123 @@ def test_falha_se_um_senador_da_lista_nao_tiver_codigo(tmp_path):
 def test_linha_de_comando_recusa_ano_invalido(capsys):
     assert coleta.main(["--anos", "2007"]) == 1
     assert "erro:" in capsys.readouterr().err
+
+
+# --- escopo do dia: as duas listas oficiais têm de concordar (D063) ---------
+def lista_adm(*codes: int) -> dict:
+    return {"data": [{"codigoParlamentar": code, "nomeParlamentar": f"S{code}"} for code in codes]}
+
+
+# Listas de tamanho real: com poucos senadores, uma divergência já passa de 5%.
+COMUNS = list(range(100, 160))
+
+
+def test_escopo_e_quem_esta_nas_duas_listas(tmp_path):
+    # O caso de 09/12/2026: o suplente (3) saiu da lista legislativa, e o titular (4) ainda não
+    # entrou na administrativa.
+    routes = {
+        **ROUTES,
+        "/api/v1/senadores": lista_adm(*COMUNS, 3),
+        LEGIS_PATH: legis(*COMUNS, 4),
+        "/api/v1/senadores/despesas_ceaps/2024": [
+            {"id": 1, "codSenador": 100},
+            {"id": 2, "codSenador": 3},
+            {"id": 3, "codSenador": 4},
+        ],
+    }
+    coleta.collect(make_client(routes), tmp_path, [2024], log=lambda _: None)
+
+    escopo = json.loads((tmp_path / "escopo.json").read_text(encoding="utf-8"))
+    assert escopo == {"escopo": COMUNS, "so_administrativa": [3], "so_legislativa": [4]}
+    saved = json.loads((tmp_path / "api" / "ceaps_2024.json").read_text(encoding="utf-8"))
+    assert [row["id"] for row in saved] == [1]
+
+
+def test_a_lista_administrativa_continua_como_o_senado_publica(tmp_path):
+    routes = {
+        **ROUTES,
+        "/api/v1/senadores": lista_adm(*COMUNS, 3),
+        LEGIS_PATH: legis(*COMUNS),
+        "/api/v1/senadores/despesas_ceaps/2024": [],
+    }
+    coleta.collect(make_client(routes), tmp_path, [2024], log=lambda _: None)
+
+    saved = json.loads((tmp_path / "senadores_atuais.json").read_text(encoding="utf-8"))
+    assert saved == lista_adm(*COMUNS, 3)
+
+
+def test_avisa_quem_ficou_fora_do_escopo(tmp_path):
+    routes = {
+        **ROUTES,
+        "/api/v1/senadores": lista_adm(*COMUNS, 3),
+        LEGIS_PATH: legis(*COMUNS),
+        "/api/v1/senadores/despesas_ceaps/2024": [],
+    }
+    avisos: list[str] = []
+    coleta.collect(make_client(routes), tmp_path, [2024], log=avisos.append)
+
+    assert any("só na lista administrativa" in aviso and "[3]" in aviso for aviso in avisos)
+
+
+def test_pede_a_lista_legislativa_em_json(tmp_path):
+    vistos: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == LEGIS_PATH:
+            vistos.append(request.headers.get("accept", ""))
+        body = ROUTES.get(request.url.path)
+        return httpx.Response(404) if body is None else httpx.Response(200, json=body)
+
+    client = httpx.Client(
+        base_url="https://example.test/api/v1", transport=httpx.MockTransport(handler)
+    )
+    coleta.collect(client, tmp_path, [2024], log=lambda _: None)
+
+    assert vistos == ["application/json"]
+
+
+def test_reconcile_aceita_ate_5_por_cento_de_divergencia():
+    adm = set(range(100))
+    assert coleta.reconcile(adm, set(range(95)))["so_administrativa"] == [95, 96, 97, 98, 99]
+    with pytest.raises(coleta.ColetaError, match="divergem demais"):
+        coleta.reconcile(adm, set(range(94)))
+
+
+def test_reconcile_conta_a_divergencia_dos_dois_lados():
+    adm = set(range(100))
+    legis_ = set(range(3)) | set(range(5, 100)) | {200, 201, 202, 203}
+    # 2 só na administrativa (3, 4) e 4 só na legislativa: 6 de 106 passa de 5%.
+    with pytest.raises(coleta.ColetaError, match="divergem demais"):
+        coleta.reconcile(adm, legis_)
+
+
+def test_reconcile_recusa_listas_sem_nada_em_comum():
+    with pytest.raises(coleta.ColetaError, match="nenhum código em comum"):
+        coleta.reconcile({1, 2}, {3, 4})
+
+
+def test_para_se_a_lista_legislativa_vier_quebrada(tmp_path):
+    for corpo in ({"erro": True}, legis(), {"ListaParlamentarEmExercicio": []}):
+        routes = {**ROUTES, LEGIS_PATH: corpo}
+        with pytest.raises(coleta.ColetaError):
+            coleta.collect(make_client(routes), tmp_path, [2024], log=lambda _: None)
+    assert not (tmp_path / "escopo.json").exists()
+
+
+def test_para_se_a_lista_legislativa_estiver_fora_do_ar(tmp_path):
+    routes = {k: v for k, v in ROUTES.items() if k != LEGIS_PATH}
+    with pytest.raises(coleta.ColetaError):
+        coleta.collect(make_client(routes), tmp_path, [2024], log=lambda _: None)
+
+
+def test_read_escopo_le_o_que_a_coleta_gravou(tmp_path):
+    coleta.collect(make_client(ROUTES), tmp_path, [2024], log=lambda _: None)
+    assert coleta.read_escopo(tmp_path) == {1, 2}
+
+
+@pytest.mark.parametrize("conteudo", [None, "{}", "[]", '{"escopo": []}', '{"escopo": ["a"]}'])
+def test_read_escopo_falha_fechada(tmp_path, conteudo):
+    if conteudo is not None:
+        (tmp_path / "escopo.json").write_text(conteudo, encoding="utf-8")
+    with pytest.raises(coleta.ColetaError):
+        coleta.read_escopo(tmp_path)
