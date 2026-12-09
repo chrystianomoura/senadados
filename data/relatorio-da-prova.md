@@ -1,23 +1,24 @@
 # Relatório da prova dos dados
 
-Gerado em 08/12/2026 12:19 pela rotina diária. Dados do Senado de 08/12/2026, anos 2025-2026, 81 senadores. As promessas estão em `docs/prova.md`. Prova que o site mostra o que o Senado publica, e não que o Senado esteja certo: não é uma auditoria (P10).
+Gerado em 09/12/2026 19:59 pela rotina diária. Dados do Senado de 09/12/2026, anos 2025-2026, 80 senadores. As promessas estão em `docs/prova.md`. Prova que o site mostra o que o Senado publica, e não que o Senado esteja certo: não é uma auditoria (P10).
 
 | Promessa | Conferência | Erros | Mutações acusadas | O que ela disse |
 |---|---|---|---|---|
 | P01 Todo campo exibido tem origem registrada no manifesto | manifesto.py | 0 | 3 de 3 | campos nos dados: 70 / campos e blocos no manifesto: 61 · mutações acusadas: 3 de 3 |
 | P02 O Senado concorda com ele mesmo, ou o número não aparece | testes do pipeline | não roda na rotina | | veja a última rodada completa em docs/andamento.md |
-| P03 Do dado bruto à tela, nada se perde nem muda | dados.py | 0 |  | anos no banco: [2025, 2026] / anos fornecedores: [2025, 2026] · verificações no resumo: 11 / iguais ao local: True · blocos de cota conferidos contra o banco: 153 / moradia: 158 / salário: 77 · despesas brutas (JSON do Senado) x site: 153 totais, 0 diferenças |
-| P03 Do dado bruto à tela, nada se perde nem muda | brutos.py | 0 |  | dados de 2026-12-08 / anos 2025-2026 / senadores no site: 81 · campos conferidos: 9994 |
-| P03 Do dado bruto à tela, nada se perde nem muda | paginas.mjs | 0 | 951 de 951 | páginas comparadas com os dados: 157 (perfis, a página inicial, "Verificações" e "Sobre os dados") · mutações da página inicial, "Verificações" e "Sobre os dados" acusadas: 13 de 13 · o teste sabe falhar? mutações da tela acusadas: 28 de 28 · dados estragados de propósito em cada perfil, acusados pela tela: 910 de 910 |
+| P03 Do dado bruto à tela, nada se perde nem muda | dados.py | 0 |  | anos no banco: [2025, 2026] / anos fornecedores: [2025, 2026] · verificações no resumo: 11 / iguais ao local: True · blocos de cota conferidos contra o banco: 152 / moradia: 156 / salário: 77 · despesas brutas (JSON do Senado) x site: 152 totais, 0 diferenças |
+| P03 Do dado bruto à tela, nada se perde nem muda | brutos.py | 0 |  | dados de 2026-12-09 / anos 2025-2026 / senadores no site: 80 · campos conferidos: 9926 |
+| P03 Do dado bruto à tela, nada se perde nem muda | paginas.mjs | 0 | 945 de 945 | páginas comparadas com os dados: 156 (perfis, a página inicial, "Verificações" e "Sobre os dados") · mutações da página inicial, "Verificações" e "Sobre os dados" acusadas: 13 de 13 · o teste sabe falhar? mutações da tela acusadas: 28 de 28 · dados estragados de propósito em cada perfil, acusados pela tela: 904 de 904 |
 | P03 Do dado bruto à tela, nada se perde nem muda | fluxos.mjs | não roda na rotina | | veja a última rodada completa em docs/andamento.md |
-| P04 Nada aparece na tela sem estar nos dados | reverso.py | 0 | 11 de 11 | páginas de senador lidas: 154 / mais 'Verificações' e a página inicial · mutações acusadas: 11 de 11 |
-| P05 O site mostra o que o portal do Senado mostra | portal.py | 0 | 640 de 640 | mutações acusadas: 640 de 640 · observações (não são erro): 0 · o portal mudou de formato: 0 · divergências: 0 |
-| P07 Com os mesmos dados, a mesma saída | repetir.py | 0 |  | dados brutos: 11 arquivos com hash em ferramentas/saida/repetibilidade.json · limpeza: 2 rodadas com os dados de 2026-12-08 / despesas: 39148 / iguais entre si: True / iguais ao banco local: True · exportação: 2 rodadas / arquivos: 84 / iguais byte a byte: True |
-| P08 Nenhum CPF nem nome de assessor chega ao site | privacidade.py | 0 |  | site: 998 arquivos, 33.4 MB · git: 164 arquivos e 29048 linhas acrescentadas no histórico |
+| P04 Nada aparece na tela sem estar nos dados | reverso.py | 0 | 11 de 11 | páginas de senador lidas: 153 / mais 'Verificações' e a página inicial · mutações acusadas: 11 de 11 |
+| P05 O site mostra o que o portal do Senado mostra | portal.py | 22 | 458 de 458 | mutações acusadas: 458 de 458 · observações (não são erro): 0 · o portal mudou de formato: 0 · divergências: 22 |
+| P07 Com os mesmos dados, a mesma saída | repetir.py | 0 |  | dados brutos: 12 arquivos com hash em ferramentas/saida/repetibilidade.json · limpeza: 2 rodadas com os dados de 2026-12-09 / despesas: 39267 / iguais entre si: True / iguais ao banco local: True · exportação: 2 rodadas / arquivos: 83 / iguais byte a byte: True |
+| P08 Nenhum CPF nem nome de assessor chega ao site | privacidade.py | 0 |  | site: 991 arquivos, 33.2 MB · git: 165 arquivos e 29456 linhas acrescentadas no histórico |
 | P08 Nenhum CPF nem nome de assessor chega ao site | site.py | 0 |  | páginas de outro ano: 73 · sem nenhum dado comprovado: [] · botões de trocar de ano conferidos (ida): 73 · botões de volta: 73 de 73 |
-| P09 O que ficou de fora é contado em Verificações | fora.py | 0 | 5 de 5 | verificações conferidas: 11 / senadores: 81 · nota: contato_email 2026: 2 sem e-mail nas duas fontes, contados como idênticos (RENZO BRAZ, SARGENTO REGINAURO) · mutações acusadas: 5 de 5 |
-| P09 O que ficou de fora é contado em Verificações | paginas.mjs (outras.mjs) | 0 | 951 de 951 | páginas comparadas com os dados: 157 (perfis, a página inicial, "Verificações" e "Sobre os dados") · mutações da página inicial, "Verificações" e "Sobre os dados" acusadas: 13 de 13 · o teste sabe falhar? mutações da tela acusadas: 28 de 28 · dados estragados de propósito em cada perfil, acusados pela tela: 910 de 910 |
+| P09 O que ficou de fora é contado em Verificações | fora.py | 0 | 5 de 5 | verificações conferidas: 11 / senadores: 80 · nota: contato_email 2026: 1 sem e-mail nas duas fontes, contados como idênticos (RENZO BRAZ) · mutações acusadas: 5 de 5 |
+| P09 O que ficou de fora é contado em Verificações | paginas.mjs (outras.mjs) | 0 | 945 de 945 | páginas comparadas com os dados: 156 (perfis, a página inicial, "Verificações" e "Sobre os dados") · mutações da página inicial, "Verificações" e "Sobre os dados" acusadas: 13 de 13 · o teste sabe falhar? mutações da tela acusadas: 28 de 28 · dados estragados de propósito em cada perfil, acusados pela tela: 904 de 904 |
 
-**P06, o teste sabe falhar:** 1610 de 1610 mutações acusadas, somando as conferências acima.
+**P06, o teste sabe falhar:** 1422 de 1422 mutações acusadas, somando as conferências acima.
 
-**Resultado:** todas as conferências passaram.
+**Resultado:** há pendências:
+- P05: portal.py com 22 erro(s)
