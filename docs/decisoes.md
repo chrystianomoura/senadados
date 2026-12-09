@@ -75,7 +75,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D060 | Licença MIT para o código e CC BY 4.0 para os textos | Aceita (04/12/2026) |
 | D061 | Relatório da prova publicado em `data/`, pela rotina diária | Aceita (04/12/2026) |
 | D062 | Cartão de compartilhamento, com uma imagem só para o site | Aceita (04/12/2026; opção creme, escolhida numa página de teste) |
-| D063 | Escopo do dia pela concordância das duas listas oficiais | Proposta (09/12/2026; implementada na branch, aguarda o OK do mantenedor) |
+| D063 | Escopo do dia pela concordância das duas listas oficiais | Aceita (09/12/2026; do mantenedor, depois de ensaio e de rodada integrada numa cópia do banco) |
 
 ---
 
@@ -921,7 +921,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 
 - **Contexto:** em 09/12/2026 a rotina diária parou na verificação da cota. O Eduardo Girão (código 5976) voltou ao Senado, e o mandato do suplente Sargento Reginauro (5974) terminou em 08/12 ("Retorno do titular"). A API legislativa (`lista/atual`) já tinha trocado os dois, mas a lista da API administrativa (`/senadores`), que define o escopo do projeto ([D026](#d026-só-senadores-em-exercício)), ainda trazia o Reginauro e não trazia o Girão. A rota `recursos-utilizados` da mesma API administrativa já respondia 404 ("Senador não encontrado") para o Reginauro e 200 para o Girão. A verificação tratou o 404 de um senador como falha da verificação inteira, e a rotina parou, com o site nos dados do dia anterior (falha fechada, como a [D059](#d059-atualização-diária-no-github-actions-com-registro-no-git) pede). Troca de suplente por titular é rotina (11 suplentes em exercício; 54 mandatos terminam em 2027), e as duas listas não mudam juntas.
 - **Opções:** (a) esperar a lista administrativa se corrigir; (b) tratar todo 404 de um senador como "saiu" (esconderia uma rota que mudou de nome em todos os 81); (c) o escopo do dia é a **interseção** das duas listas oficiais.
-- **Decisão (09/12/2026, proposta; aguarda o OK do mantenedor): (c).**
+- **Decisão (09/12/2026, do mantenedor): (c).**
   1. A coleta baixa também a lista legislativa e grava `data/raw/escopo.json` com os senadores em que as duas listas concordam, e os códigos que ficaram de fora (só na administrativa, só na legislativa). `senadores_atuais.json` continua como o Senado publica.
   2. As despesas são filtradas por esse escopo, e a limpeza só lê os senadores dele. Todas as etapas seguintes leem os senadores do banco limpo, então o escopo vale para todas sem mudar nenhuma.
   3. **Falha fechada:** se as duas listas divergem em mais de 5% (`MAX_DIVERGENCIA_LISTAS`), se não têm nenhum código em comum, ou se a lista legislativa vem vazia, fora do formato ou fora do ar, a coleta para. Um 404 no resumo de um senador **do escopo** continua sendo erro.
@@ -929,5 +929,6 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Por quê:** duas fontes oficiais independentes concordando é uma prova melhor do que interpretar um erro, vale para quem entra e para quem sai, e acompanha o Senado sem mudar o código. A guarda da carga ([D058](#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)) já não conta como perda quem saiu da lista.
 - **Descartado:** (a), porque só adia e fevereiro de 2027 traria a mesma parada em escala maior; (b), porque transforma um sinal em silêncio.
 - **Limites:** (1) o limite de 5% é um julgamento, como o da [D037](#d037-exibição-por-tipo-de-dado-e-freio-de-segurança); numa troca em massa (fevereiro de 2027) as listas podem divergir mais que isso por um dia, e a rotina para até alguém conferir. (2) Enquanto as listas divergem, o estado fica sem o senador de uma delas (o CE ficou com 2 em 09/12/2026) e volta sozinho quando concordam. (3) A etapa `perfil` baixa a lista legislativa de novo; as duas leituras são de horários diferentes, e uma diferença entre elas aparece no aviso do perfil. (4) A verificação da cota e a da equipe ainda param a rotina inteira por falha de um só senador, ao contrário de moradia e salário; isso não muda aqui.
+- **Validação (09/12/2026):** (1) ensaio da rotina no GitHub, fora da `main`: coleta com 80 senadores, guarda da carga sem queda, build do site e conferências; as conferências do site acusaram só o 5974, porque o ensaio não grava e o site foi gerado do banco antigo. (2) Rodada completa numa cópia (branch) do banco Neon, depois apagada: carga gravada com 80 senadores, exportação, build e todas as conferências, incluindo `dados.py` e `brutos.py`, com 0 erros. A mutação "contagem trocada" da página inicial usava o valor fixo 80 e passou a partir da contagem real.
 - **Testes:** 19 casos novos (escopo, caso real de 09/12/2026, limite de 5% pelos dois lados, listas sem nada em comum, lista legislativa quebrada ou fora do ar, o pedido em JSON, leitura do arquivo de escopo e a limpeza só com o escopo). Total: 483.
-- **Status:** proposta.
+- **Status:** aceita.
