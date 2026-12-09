@@ -8,7 +8,8 @@ Esta pasta guarda os dados baixados do Senado para análise e conferência. **Na
 |---|---|---|
 | `raw/api/ceaps_AAAA.json` | Despesas da cota do ano atual e do anterior (fonte principal; [D048](../docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) | API `despesas_ceaps/{ano}` |
 | `raw/recursos/{código}.json` | Resumo de recursos de cada um dos 81 senadores em exercício, **baixado à mão em 11/11** (o pipeline não o usa: baixa o resumo na hora) | API `recursos-utilizados` |
-| `raw/senadores_atuais.json` | Lista dos 81 senadores em exercício | API `senadores` |
+| `raw/senadores_atuais.json` | Lista dos senadores em exercício da API administrativa, como o Senado publica (81 em 09/12/2026) | API `senadores` |
+| `raw/escopo.json` | Os senadores do dia: quem **as duas listas oficiais** (a administrativa e a legislativa) dizem que está em exercício, mais os códigos que ficaram de fora por estarem em uma lista só ([D063](../docs/decisoes.md#d063-escopo-do-dia-pela-concordância-das-duas-listas-oficiais)) | Gerado pela coleta |
 | `raw/perfil/` | `auxilio_moradia.json` e `escritorios_apoio.json`, **baixados à mão em 11 e 12/11** (o pipeline não os usa); a lista legislativa está na linha abaixo | APIs do Senado |
 | `raw/folha/` | Só as lotações (unidades do Senado, sem pessoas). A folha de setembro e a lista de servidores ativos, que traziam nomes de servidores, foram apagadas em 18/11/2026 | API `servidores` |
 | `raw/equipe/` | Número de pessoas por gabinete e vínculo (lista de servidores contada na hora, **sem nomes**) e o bloco de pessoal do resumo de cada senador | Pipeline (`equipe`) |

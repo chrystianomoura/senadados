@@ -20,9 +20,17 @@ from pathlib import Path
 
 import httpx
 
-from senadados_pipeline.config import BASE_URL, FIRST_YEAR, RAW_DIR, anos_do_projeto
+from senadados_pipeline.config import (
+    BASE_URL,
+    FIRST_YEAR,
+    LEGIS_URL,
+    MAX_DIVERGENCIA_LISTAS,
+    RAW_DIR,
+    anos_do_projeto,
+)
 
 MANIFEST = "coleta.json"
+ESCOPO = "escopo.json"
 
 # Erros que costumam passar sozinhos: vale tentar de novo. Os outros (404, 400...) não.
 TRANSIENT_STATUS = {429, 500, 502, 503, 504}
@@ -32,12 +40,12 @@ class ColetaError(Exception):
     """A coleta falhou ou o Senado devolveu algo diferente do esperado."""
 
 
-def _fetch(client: httpx.Client, path: str, parse, *, attempts: int, wait: float):
+def _fetch(client: httpx.Client, path: str, parse, *, attempts: int, wait: float, headers=None):
     """Faz um GET e devolve `parse(resposta)`. Tenta de novo em erro de rede ou de servidor."""
     last_error: Exception | None = None
     for attempt in range(1, attempts + 1):
         try:
-            response = client.get(path)
+            response = client.get(path, headers=headers)
             response.raise_for_status()
             return parse(response)
         except httpx.HTTPStatusError as error:
@@ -51,9 +59,18 @@ def _fetch(client: httpx.Client, path: str, parse, *, attempts: int, wait: float
     raise ColetaError(f"falha ao ler {path}: {last_error}") from last_error
 
 
-def get_json(client: httpx.Client, path: str, *, attempts: int = 3, wait: float = 2.0):
+def get_json(
+    client: httpx.Client, path: str, *, attempts: int = 3, wait: float = 2.0, headers=None
+):
     """GET que devolve o JSON."""
-    return _fetch(client, path, lambda response: response.json(), attempts=attempts, wait=wait)
+    return _fetch(
+        client,
+        path,
+        lambda response: response.json(),
+        attempts=attempts,
+        wait=wait,
+        headers=headers,
+    )
 
 
 def get_text(client: httpx.Client, path: str, *, attempts: int = 3, wait: float = 2.0) -> str:
@@ -76,6 +93,58 @@ def fetch_senadores(client: httpx.Client) -> dict:
 
 def senator_codes(senadores: dict) -> set[int]:
     return {int(item["codigoParlamentar"]) for item in senadores["data"]}
+
+
+def fetch_legis_codes(client: httpx.Client) -> set[int]:
+    """Códigos da lista de senadores em exercício da API legislativa.
+
+    Essa API só devolve JSON a quem pede (sem o cabeçalho, devolve XML).
+    """
+    payload = get_json(
+        client, f"{LEGIS_URL}/senador/lista/atual", headers={"Accept": "application/json"}
+    )
+    try:
+        lista = payload["ListaParlamentarEmExercicio"]["Parlamentares"]["Parlamentar"]
+        codes = {int(item["IdentificacaoParlamentar"]["CodigoParlamentar"]) for item in lista}
+    except (KeyError, TypeError, ValueError) as error:
+        raise ColetaError(f"a lista legislativa veio em formato inesperado: {error!r}") from error
+    if not codes:
+        raise ColetaError("a lista legislativa veio vazia")
+    return codes
+
+
+def reconcile(adm: set[int], legis: set[int]) -> dict:
+    """Escopo do dia: só quem as duas listas oficiais dizem que está em exercício (D063).
+
+    Quando um senador troca de lugar com o suplente, as duas APIs do Senado não mudam ao mesmo
+    tempo. Quem está em uma só fica de fora no dia e é registrado. Se as listas divergem em mais
+    de 5% dos senadores, algo está errado com uma delas e a coleta para.
+    """
+    escopo = sorted(adm & legis)
+    so_adm, so_legis = sorted(adm - legis), sorted(legis - adm)
+    if not escopo:
+        raise ColetaError("as duas listas de senadores não têm nenhum código em comum")
+    if len(so_adm) + len(so_legis) > MAX_DIVERGENCIA_LISTAS * len(adm | legis):
+        raise ColetaError(
+            "as listas de senadores do Senado divergem demais: "
+            f"só na administrativa {so_adm}; só na legislativa {so_legis}"
+        )
+    return {"escopo": escopo, "so_administrativa": so_adm, "so_legislativa": so_legis}
+
+
+def read_escopo(raw_dir: Path) -> set[int]:
+    """Os senadores do escopo que a coleta gravou. Falha fechada se faltar ou estiver errado."""
+    path = raw_dir / ESCOPO
+    if not path.exists():
+        raise ColetaError(f"falta {path}; rode a coleta antes")
+    try:
+        escopo = json.loads(path.read_text(encoding="utf-8"))["escopo"]
+        codes = {int(code) for code in escopo}
+    except (ValueError, KeyError, TypeError) as error:
+        raise ColetaError(f"{path.name} está em formato inesperado: {error!r}") from error
+    if not codes:
+        raise ColetaError(f"{path.name} não tem nenhum senador")
+    return codes
 
 
 def fetch_despesas(client: httpx.Client, year: int, codes: set[int]) -> list[dict]:
@@ -138,16 +207,25 @@ def collect(
     skipped: list[Path] = []
 
     senadores = fetch_senadores(client)
-    codes = senator_codes(senadores)
+    reconciliado = reconcile(senator_codes(senadores), fetch_legis_codes(client))
+    codes = set(reconciliado["escopo"])
 
     list_path = output / "senadores_atuais.json"
     if list_path.exists() and not overwrite:
         skipped.append(list_path)
     else:
+        # A lista fica como o Senado publica; o escopo do dia vai num arquivo ao lado.
         write_json(list_path, senadores)
+        write_json(output / ESCOPO, reconciliado)
         update_manifest(output, clock())
         written.append(list_path)
     log(f"{len(codes)} senadores em exercício")
+    for chave, rotulo in (
+        ("so_administrativa", "só na lista administrativa"),
+        ("so_legislativa", "só na lista legislativa"),
+    ):
+        if reconciliado[chave]:
+            log(f"fora do escopo, {rotulo}: {reconciliado[chave]}")
 
     for year in years:
         path = output / "api" / f"ceaps_{year}.json"

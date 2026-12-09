@@ -21,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 from pandera.errors import SchemaError, SchemaErrors
 
-from senadados_pipeline.coleta import read_manifest
+from senadados_pipeline.coleta import ColetaError, read_escopo, read_manifest
 from senadados_pipeline.config import CLEAN_DB, FIRST_YEAR, RAW_DIR, anos_do_projeto
 from senadados_pipeline.cpf import remove_cpf
 from senadados_pipeline.esquemas import (
@@ -194,6 +194,14 @@ def load_raw(
     senadores = payload.get("data") if isinstance(payload, dict) else None
     if not isinstance(senadores, list) or not senadores:
         raise LimpezaError("a lista de senadores está vazia ou em formato inesperado")
+    try:
+        escopo = read_escopo(raw_dir)
+    except ColetaError as error:
+        raise LimpezaError(str(error)) from error
+    # Só quem as duas listas do Senado concordam que está em exercício (D063).
+    senadores = [item for item in senadores if int(item["codigoParlamentar"]) in escopo]
+    if not senadores:
+        raise LimpezaError("nenhum senador da lista está no escopo do dia")
 
     if years is None:
         files = sorted((raw_dir / "api").glob("ceaps_*.json"))

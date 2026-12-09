@@ -39,11 +39,12 @@ def ok(cond, msg):
 D = ROOT / "web/dados"
 lista = json.load(open(D / "senadores.json"))
 meta = json.load(open(D / "metadados.json"))
-# Só o ano dos dados e o anterior (D048); quantos senadores, pela lista oficial do mesmo dia (D026).
+# Só o ano dos dados e o anterior (D048); quantos senadores, pelo escopo do mesmo dia: quem as duas
+# listas oficiais concordam que está em exercício (D026, D063).
 ANO = int(meta["data_referencia"][:4])
 ANOS = (ANO - 1, ANO)
-oficiais = len(json.load(open(ROOT / "data/raw/senadores_atuais.json"))["data"])
-print(f"anos esperados: {ANOS[0]} e {ANOS[1]} | senadores na lista oficial: {oficiais}")
+oficiais = len(json.load(open(ROOT / "data/raw/escopo.json"))["escopo"])
+print(f"anos esperados: {ANOS[0]} e {ANOS[1]} | senadores no escopo do dia: {oficiais}")
 
 
 # 1) banco na nuvem x banco local
@@ -57,7 +58,7 @@ for ano, soma in q(
     print(f"cota {ano}: nuvem {soma / 100:,.2f} | local {loc / 100:,.2f}")
     ok(soma == loc, f"soma da cota {ano} difere")
 nuv = {r[0]: r[1] for r in q("SELECT 'sen', count(*) FROM publico.senadores")}
-ok(nuv["sen"] == oficiais, f"senadores na nuvem ({nuv['sen']}) != lista oficial ({oficiais})")
+ok(nuv["sen"] == oficiais, f"senadores na nuvem ({nuv['sen']}) != escopo do dia ({oficiais})")
 anos_verba_db = [r[0] for r in q("SELECT DISTINCT ano FROM publico.despesas_mensais ORDER BY 1")]
 anos_forn = [r[0] for r in q("SELECT DISTINCT ano FROM publico.fornecedores_anuais ORDER BY 1")]
 print("anos no banco:", anos_verba_db, "| anos fornecedores:", anos_forn)
@@ -88,7 +89,7 @@ print(
 # 2) exportação (JSON) x banco da nuvem
 ok(
     len(lista) == oficiais == meta["senadores"],
-    "lista do site, metadados e lista oficial com tamanhos diferentes",
+    "lista do site, metadados e escopo do dia com tamanhos diferentes",
 )
 ok(meta["versao_contrato"] == 2, "versão do contrato")
 ok(meta["anos"] == f"{ANOS[0]}-{ANOS[1]}", f"metadados.anos {meta['anos']} != {ANOS[0]}-{ANOS[1]}")
