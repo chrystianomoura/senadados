@@ -43,21 +43,43 @@ export async function servidor() {
   throw new Error("o servidor local não respondeu (rode `npm run build` em web/ antes)");
 }
 
-/** Abre o Chrome numa pasta de perfil nova (sem cookies, extensões ou histórico de ninguém). */
-export async function navegador(base) {
-  const perfil = fs.mkdtempSync(path.join(os.tmpdir(), "senadados-chrome-"));
-  const chrome = spawn(CHROME, [
-    "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${perfil}`,
-    "--no-first-run", "--disable-gpu", "about:blank",
-  ], { stdio: "ignore" });
-  let porta = null;
-  for (let i = 0; i < 100 && !porta; i++) {
-    await dorme(100);
-    try {
-      porta = fs.readFileSync(path.join(perfil, "DevToolsActivePort"), "utf8").split("\n")[0];
-    } catch {}
+/**
+ * Sobe o Chrome numa pasta de perfil nova (sem cookies, extensões ou histórico de ninguém) e espera a porta de
+ * depuração. No GitHub o Chrome às vezes não abre (09 e 10/12/2026): em vez de derrubar a rotina, tenta de novo,
+ * com um perfil novo a cada vez, e só desiste depois de TENTATIVAS falhas.
+ */
+const TENTATIVAS = Number(process.env.CHROME_TENTATIVAS ?? 3);
+const ESPERA_MS = Number(process.env.CHROME_ESPERA_MS ?? 10000);
+
+export async function abreChrome(executavel = CHROME, tentativas = TENTATIVAS, espera = ESPERA_MS) {
+  for (let t = 1; t <= tentativas; t++) {
+    const perfil = fs.mkdtempSync(path.join(os.tmpdir(), "senadados-chrome-"));
+    const chrome = spawn(executavel, [
+      "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${perfil}`,
+      "--no-first-run", "--disable-gpu", "about:blank",
+    ], { stdio: "ignore" });
+    chrome.on("error", () => {}); // executável inexistente: vira "não abriu" abaixo, sem derrubar o processo
+    let porta = null;
+    for (let i = 0; i < espera / 100 && !porta; i++) {
+      await dorme(100);
+      try {
+        porta = fs.readFileSync(path.join(perfil, "DevToolsActivePort"), "utf8").split("\n")[0];
+      } catch {}
+      if (!porta && chrome.exitCode !== null) break; // já morreu: não adianta esperar
+    }
+    if (porta) return { chrome, perfil, porta };
+    console.error(`o Chrome não abriu (tentativa ${t} de ${tentativas})`);
+    chrome.kill("SIGKILL");
+    await dorme(300);
+    fs.rmSync(perfil, { recursive: true, force: true });
+    if (t < tentativas) await dorme(2000 * t);
   }
-  if (!porta) throw new Error("o Chrome não abriu; defina CHROME=/caminho/do/chrome");
+  throw new Error("o Chrome não abriu; defina CHROME=/caminho/do/chrome");
+}
+
+/** Abre o Chrome e conecta ao protocolo de depuração. */
+export async function navegador(base) {
+  const { chrome, perfil, porta } = await abreChrome();
   const alvo = await (await fetch(`http://127.0.0.1:${porta}/json/new?about:blank`, { method: "PUT" })).json();
   const ws = new WebSocket(alvo.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
