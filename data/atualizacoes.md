@@ -20,3 +20,4 @@ Uma linha por execução da rotina diária ([D059](../docs/decisoes.md#d059-atua
 | 12/12/2026 05:15 | Publicado: dados de 2026-12-12, 80 senadores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/48949205822) |
 | 13/12/2026 03:29 | Publicado: dados de 2026-12-13, 80 senadores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/49074951734) |
 | 14/12/2026 03:19 | Publicado: dados de 2026-12-14, 80 senadores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/49223037716) |
+| 15/12/2026 09:37 | Publicado: dados de 2026-12-15, 80 senadores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/49537331965) |
