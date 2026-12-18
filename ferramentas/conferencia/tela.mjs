@@ -57,19 +57,24 @@ export function lerTela() {
 // --- regras de exibição, escritas de novo -------------------------------------------------------------------------
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const nomeMes = (m) => MESES[m - 1];
-const MOEDA = /R\$\s*(-?[\d.]+(?:,\d+)?)(\s*mil(?!h))?/;
+// O sinal vem antes do "R$" por inteiro ("-R$ 1.600,15") e depois dele em milhares ("R$ -2 mil"): os dois contam.
+const MOEDA = /(-?)R\$\s*(-?)([\d.]+(?:,\d+)?)(\s*mil(?!h))?/;
 const centavosDe = (s) => Math.round(Number(s.replace(/\./g, "").replace(",", ".")) * 100);
-/** Valor mostrado por inteiro ("R$ 46.366,19"): tem de bater no centavo. */
-const cheio = (texto, c) => {
+const lerMoeda = (texto) => {
   const m = texto?.match(MOEDA);
-  return Boolean(m) && !m[2] && centavosDe(m[1]) === c;
+  return m ? { sinal: m[1] || m[2] ? -1 : 1, numero: m[3], mil: Boolean(m[4]) } : null;
+};
+/** Valor mostrado por inteiro ("R$ 46.366,19"): tem de bater no centavo, com o sinal. */
+const cheio = (texto, c) => {
+  const m = lerMoeda(texto);
+  return Boolean(m) && !m.mil && m.sinal * centavosDe(m.numero) === c;
 };
 /** Valor mostrado em milhares ("R$ 431 mil"), ou por inteiro se for menos de R$ 1.000. */
 const emMil = (texto, c) => {
-  const m = texto?.match(MOEDA);
+  const m = lerMoeda(texto);
   if (!m) return false;
-  if (Math.abs(c) < 100_000) return !m[2] && centavosDe(m[1]) === c;
-  return Boolean(m[2]) && Number(m[1].replace(/\./g, "")) === Math.round(c / 100_000);
+  if (Math.abs(c) < 100_000) return !m.mil && m.sinal * centavosDe(m.numero) === c;
+  return m.mil && m.sinal * Number(m.numero.replace(/\./g, "")) === Math.round(c / 100_000);
 };
 const milharesDe = (c) => Math.round(c / 100_000);
 const percentual = (parte, total) => (total <= 0 ? 0 : Math.round((Math.max(parte, 0) / total) * 100));
@@ -136,14 +141,14 @@ export function conferirTela(p, ano, v, { dataReferencia, anoDosDados }) {
     const c = v.cartoes["Verba do mandato usada"];
     valor("verba no resumo", emMil, c?.n, cota.total_centavos);
     if (varios) {
-      const mm = c?.s[0]?.match(/^Média de (R\$ [\d.,]+(?: mil)?) por mês, (.+)\.$/);
+      const mm = c?.s[0]?.match(/^Média de (-?R\$ -?[\d.,]+(?: mil)?) por mês, (.+)\.$/);
       if (!mm) erro("média no resumo", c?.s[0], "Média de R$ … por mês, …");
       else {
         valor("média mensal no resumo", emMil, mm[1], media);
         igual("período no resumo", mm[2], periodo);
       }
     } else igual("período no resumo", c?.s[0], `Valor registrado ${periodo}.`);
-    const q2 = v.q2.quanto?.match(/^(R\$ [\d.,]+(?: mil)?) (de .+ a .+|em .+) de (\d{4})(?:, uma média de (R\$ [\d.,]+(?: mil)?) por mês)?\./);
+    const q2 = v.q2.quanto?.match(/^(-?R\$ -?[\d.,]+(?: mil)?) (de .+ a .+|em .+) de (\d{4})(?:, uma média de (-?R\$ -?[\d.,]+(?: mil)?) por mês)?\./);
     if (!q2) erro("verba na guia", v.q2.quanto?.slice(0, 80), "o molde de sempre");
     else {
       valor("verba na guia", emMil, q2[1], cota.total_centavos);
@@ -157,19 +162,19 @@ export function conferirTela(p, ano, v, { dataReferencia, anoDosDados }) {
     igual("rótulos do gráfico", v.q2.rotulos, cota.meses.map((x) => nomeMes(x.mes).slice(0, 3)));
     for (const [i, x] of cota.meses.entries()) {
       const barra = v.q2.grafico[i];
-      igual(`valor do mês ${nomeMes(x.mes)} no gráfico`, Number(barra?.texto.match(/(\d[\d.]*)\s*mil/)?.[1].replace(/\./g, "")), milharesDe(x.total_centavos));
+      igual(`valor do mês ${nomeMes(x.mes)} no gráfico`, Number(barra?.texto.match(/(-?\d[\d.]*)\s*mil/)?.[1].replace(/\./g, "")), milharesDe(x.total_centavos));
       igual(`destaque do mês ${nomeMes(x.mes)} no gráfico`, barra?.top ?? null, varios && x.mes === cota.maior_mes.mes);
     }
     const maior = v.cartoes["Mês de maior uso da verba"];
     if (varios) {
       igual("mês de maior uso no resumo", maior?.n, maiuscula(nomeMes(cota.maior_mes.mes)));
-      const mm = maior?.s[0]?.match(/^(R\$ [\d.,]+(?: mil)?): o maior valor (.+)\.$/);
+      const mm = maior?.s[0]?.match(/^(-?R\$ -?[\d.,]+(?: mil)?): o maior valor (.+)\.$/);
       if (!mm) erro("valor do mês de maior uso", maior?.s[0], "R$ …: o maior valor …");
       else {
         valor("valor do mês de maior uso", emMil, mm[1], cota.maior_mes.total_centavos);
         igual("período do mês de maior uso", mm[2], periodo);
       }
-      const al = v.q2.alerta?.match(/^Mês de maior uso: (\S+) de (\d{4}), (R\$ [\d.,]+(?: mil)?)\.$/);
+      const al = v.q2.alerta?.match(/^Mês de maior uso: (\S+) de (\d{4}), (-?R\$ -?[\d.,]+(?: mil)?)\.$/);
       if (!al) erro("aviso do mês de maior uso", v.q2.alerta, "Mês de maior uso: … de …, R$ ….");
       else {
         igual("mês no aviso", [al[1], al[2]], [nomeMes(cota.maior_mes.mes), String(cota.ano)]);
@@ -219,7 +224,7 @@ export function conferirTela(p, ano, v, { dataReferencia, anoDosDados }) {
     const nota = v.q4.notas.find((n) => /não trazem?|não traz/.test(n)) ?? null;
     if (qtd > 0) {
       igual("outros pagamentos: quantidade", nota?.startsWith(qtd === 1 ? "Outro pagamento não traz" : `Outros ${qtd} pagamentos não trazem`), true);
-      valor("outros pagamentos: total", emMil, nota?.match(/somando (R\$ [\d.,]+(?: mil)?)/)?.[1], soma);
+      valor("outros pagamentos: total", emMil, nota?.match(/somando (-?R\$ -?[\d.,]+(?: mil)?)/)?.[1], soma);
     } else igual("outros pagamentos sem dado", nota, null);
   } else igual("fornecedores sem dado", [v.cartoes["Quem vendeu ou prestou serviço"] ?? null, v.q4.barras.length], [null, 0]);
 

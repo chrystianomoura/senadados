@@ -18,6 +18,7 @@ Termina com a contagem de ERROS; zero é o esperado.
 
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -48,13 +49,18 @@ def texto(arquivo: Path) -> str:
 
 
 def arred(x: float) -> int:
-    """Arredondamento de meio para cima (como o Math.round do navegador), e não o do Python."""
-    return int(x + 0.5) if x >= 0 else -int(-x + 0.5)
+    """Arredondamento de meio para cima (como o Math.round do navegador), e não o do Python.
+
+    Vale também para negativos: Math.round(-1.5) é -1 (e não -2), e Math.round(-0.5) é -0, que o site escreve "0".
+    """
+    return math.floor(x + 0.5)
 
 
 def reais(c: int) -> str:
+    """O valor como o site o escreve depois do "R$": "1.600,15", e "-1.600,15" se for negativo (estorno)."""
     inteiro, cent = divmod(abs(c), 100)
-    return f"{inteiro:,}".replace(",", ".") + f",{cent:02d}"
+    sinal = "-" if c < 0 else ""
+    return sinal + f"{inteiro:,}".replace(",", ".") + f",{cent:02d}"
 
 
 def mil(c: int) -> str:
@@ -140,8 +146,9 @@ CLASSES = [
     ("telefone", re.compile(r"\(\d{2}\)\s?\d{4,5}-\d{4}")),
     ("data", re.compile(r"\b\d{2}/\d{2}/\d{4}\b")),
     ("cnpj", re.compile(r"terminado em (\d{4}-\d{2})\b")),
-    ("exato", re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})*,\d{2})")),
-    ("mil", re.compile(r"(?:R\$\s?)?\b(\d{1,3}(?:\.\d{3})*)\s?mil\b")),
+    # O sinal faz parte do valor: o site escreve "-R$ 1.600,15" (reais) e "R$ -2 mil" ou "-2 mil" (milhares).
+    ("exato", re.compile(r"(-?)R\$\s?(\d{1,3}(?:\.\d{3})*,\d{2})")),
+    ("mil", re.compile(r"(?:R\$\s?)?(?<!\w)(-?)(\d{1,3}(?:\.\d{3})*)\s?mil\b")),
     ("pct", re.compile(r"\b(\d{1,3})\s?%")),
     ("meses", re.compile(r"\b(\d+)(?= de \d+ meses\b)")),
     ("meses", re.compile(r"\b(\d+)\s+(?=(?:meses|mês)\b)")),
@@ -170,7 +177,7 @@ def conferir_texto(t: str, ok: dict, onde: str) -> list[str]:
         t = t.replace(chave, " ")
     for classe, rx in CLASSES:
         for m in rx.finditer(t):
-            bruto = m.group(1) if m.groups() else m.group(0)
+            bruto = "".join(g or "" for g in m.groups()) if m.groups() else m.group(0)
             valor = bruto if classe in TEXTO else int(bruto)
             if valor not in ok[classe]:
                 erros.append(f"{onde}: {classe} '{m.group(0).strip()}' não vem dos dados")
@@ -289,6 +296,12 @@ def mutacoes(textos: dict[str, str]) -> list[tuple[str, dict[str, str]]]:
             perfil,
             r"\b(\d{1,3}) mil\b",
             lambda m: f"{int(m.group(1)) + 1} mil",
+        ),
+        troca(
+            "sinal de menos inventado num valor em milhares",
+            perfil,
+            r"R\$\s?(\d{1,3}) mil",
+            lambda m: f"R$ -{m.group(1)} mil",
         ),
         troca(
             "percentual trocado", perfil, r"\b(\d{1,2}) ?%", lambda m: f"{int(m.group(1)) + 50} %"

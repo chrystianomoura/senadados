@@ -140,9 +140,11 @@ function lerPerfil() {
 const numero = (texto) => Number(texto.replace(/\./g, "").replace(",", "."));
 /** "R$ 46.366,19" -> { centavos, folga: 0 }; "R$ 431 mil" -> folga de meio milhar. */
 function dinheiro(texto) {
-  const m = texto?.match(/R\$\s*(-?[\d.]+(?:,\d+)?)(\s*mil(?!h))?/);
+  // O sinal vem antes do "R$" por inteiro ("-R$ 1.600,15") e depois dele em milhares ("R$ -2 mil").
+  const m = texto?.match(/(-?)R\$\s*(-?[\d.]+(?:,\d+)?)(\s*mil(?!h))?/);
   if (!m) return null;
-  return m[2] ? { centavos: numero(m[1]) * 100_000, folga: 50_000 } : { centavos: Math.round(numero(m[1]) * 100), folga: 0 };
+  const n = numero(m[2]) * (m[1] ? -1 : 1);
+  return m[3] ? { centavos: n * 100_000, folga: 50_000 } : { centavos: Math.round(n * 100), folga: 0 };
 }
 
 /** Um perfil com todos os blocos, para estragar de propósito (o teste sabe falhar). */
