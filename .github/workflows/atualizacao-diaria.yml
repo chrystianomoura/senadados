@@ -155,6 +155,8 @@ jobs:
           roda manifesto $p ferramentas/conferencia/manifesto.py --mutacoes
           roda fora $p ferramentas/conferencia/fora.py --mutacoes
           roda reverso $p ferramentas/conferencia/reverso.py --mutacoes
+          # O verificador acima escreve os valores como o site escreve; aqui as bordas (negativos, meios-valores).
+          roda formatacao $p ferramentas/conferencia/formatacao.py
           # Limpeza e exportação rodadas de novo, duas vezes, com os mesmos dados: a saída não pode mudar (P07).
           roda repetibilidade $p ferramentas/conferencia/repetir.py
           # No ensaio o banco continua com os dados de ontem, e estas duas comparam o que foi

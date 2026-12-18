@@ -54,7 +54,10 @@ PROMESSAS = {
             ("fluxos.mjs", "fluxos"),
         ],
     ),
-    "P04": ("Nada aparece na tela sem estar nos dados", [("reverso.py", "reverso")]),
+    "P04": (
+        "Nada aparece na tela sem estar nos dados",
+        [("reverso.py", "reverso"), ("formatacao.py", "formatacao")],
+    ),
     "P05": ("O site mostra o que o portal do Senado mostra", [("portal.py", "portal")]),
     "P06": ("O teste sabe falhar", []),  # as mutações de cada conferência, somadas no fim
     "P07": ("Com os mesmos dados, a mesma saída", [("repetir.py", "repetibilidade")]),

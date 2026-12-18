@@ -39,6 +39,8 @@ etapa html python3 ferramentas/conferencia/site.py
 etapa manifesto python3 ferramentas/conferencia/manifesto.py --mutacoes
 etapa fora python3 ferramentas/conferencia/fora.py --mutacoes
 etapa reverso python3 ferramentas/conferencia/reverso.py --mutacoes
+# O verificador escreve os valores como o site escreve, inclusive nas bordas (negativos, meios-valores).
+etapa formatacao python3 ferramentas/conferencia/formatacao.py
 if [ -d data/raw/api ] && [ -d web/dados ]; then
   etapa brutos python3 ferramentas/conferencia/brutos.py --mutacoes
 else
