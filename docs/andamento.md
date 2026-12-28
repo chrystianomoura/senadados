@@ -30,6 +30,14 @@ Fora do escopo, por decisão: ranking entre os senadores ([D051](decisoes.md#d05
 
 Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros: lint, 464 testes do pipeline, tipos e 79 testes do site, `npm audit`, build, links dos documentos, privacidade, HTML, manifesto, sentido inverso, brutos, banco, repetibilidade, permissões do banco, `paginas.mjs` (1.106 aberturas nas sete larguras, 157 páginas comparadas com os dados) e `fluxos.mjs` (10.341 verificações). Mutações: 1.013 de 1.013 acusadas. A leitura do portal (P05) rodou ao vivo em 04/12: 81 páginas, 617 de 617 mutações acusadas. **Publicado pela rotina em 04/12/2026, às 12h56, com os dados do dia:** todas as conferências da rotina com 0 erros, a leitura do portal com as 81 páginas e 0 divergências, e 1.611 de 1.611 mutações acusadas ([data/relatorio-da-prova.md](../data/relatorio-da-prova.md)). **Lighthouse no site publicado: 100 em desempenho, acessibilidade, boas práticas e busca, nas cinco páginas, no celular e no computador** ([testes.md](testes.md#9-versão-1-publicada-04122026-dados-de-0412)).
 
+## Pendências abertas em 28/12/2026 (para quem continuar)
+
+Apague esta seção quando as três estiverem resolvidas.
+
+1. **Release v1.1.0: ainda não lançado.** O mantenedor decidiu esperar o item 3. O atual é o v1.0.0. O texto deve resumir a [Versão 1.1](#versão-11-28122026); há um rascunho local, fora do git, em `ferramentas/saida/release-v1.1.0.md`.
+2. **Horário da rotina:** conferir em [data/atualizacoes.md](../data/atualizacoes.md) se a partir de 29/12 a linha do dia sai logo depois da 0h43 ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)).
+3. **6 diferenças na verba entre o site e o portal (P05), em 28/12:** Eduardo Gomes, Randolfe Rodrigues, Renzo Braz, Romário, Carlos Viana e Ivete da Silveira, com o portal sempre maior, e as mesmas em duas leituras no mesmo dia. **Hipótese não confirmada:** o arquivo de despesas é gerado de madrugada (em 28/12, às 02:03) e o portal se atualiza ao longo do dia. Conferir o P05 em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md): se der 0, ou se as diferenças mudarem depois de um arquivo novo, a hipótese ganha força; se as mesmas seis continuarem, investigar antes do release.
+
 ## Como o projeto segue sozinho
 
 - **Todo dia, às 0h43** (o despertador da Cloudflare pede a execução; o GitHub tem dois horários de reserva, que atrasam horas e não fazem nada se o dia já foi publicado): a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
