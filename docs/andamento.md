@@ -6,21 +6,21 @@ Resumo do que existe e do que foi provado. É o documento para quem chega agora 
 
 ## Em uma frase
 
-**A versão 1 do Senadados está entregue (04/12/2026).** O site está no ar em [senadados.pages.dev](https://senadados.pages.dev), com início, perfil de cada senador em exercício (ano atual e anterior), comparação de dois senadores, "Verificações" e "Sobre os dados". Ele se atualiza sozinho todo dia às 0h43 de Brasília, com uma reserva às 12h43 se a primeira não tiver publicado, do download dos dados do Senado à publicação, e cada número que aparece passou pelas verificações entre as bases do Senado e por uma conferência independente do pipeline, com um teste que sabe falhar. **A única parte do plano que não foi feita é a API**, que fica para uma versão futura, **sem data prevista** ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
+**O Senadados está na versão 1.1 (28/12/2026); a versão 1 foi entregue em 04/12.** O site está no ar em [senadados.pages.dev](https://senadados.pages.dev), com início, perfil de cada senador em exercício (ano atual e anterior), comparação de dois senadores, "Verificações" e "Sobre os dados". Ele se atualiza sozinho todo dia às 0h43 de Brasília ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)), do download dos dados do Senado à publicação, e cada número que aparece passou pelas verificações entre as bases do Senado e por uma conferência independente do pipeline, com um teste que sabe falhar. **A única parte do plano que não foi feita é a API**, que fica para uma versão futura, **sem data prevista** ([D044](decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)).
 
 ## O que foi entregue
 
 | Parte | Estado |
 |---|---|
 | Escopo, regras, protótipo e identidade visual | Concluídos ([escopo.md](escopo.md), [D029](decisoes.md#d029-identidade-visual)) |
-| Pipeline: coleta, validação, limpeza e as verificações da cota, da equipe, da moradia, do contato, do salário e do perfil | Concluído ([pipeline/README.md](../pipeline/README.md)); 464 testes de Python |
+| Pipeline: coleta, validação, limpeza e as verificações da cota, da equipe, da moradia, do contato, do salário e do perfil | Concluído ([pipeline/README.md](../pipeline/README.md)); 518 testes de Python |
 | Freio por causa da falha e guarda antes de gravar | Concluídos ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)) |
 | Banco no Neon | No ar desde 19/11/2026, atualizado pela rotina diária ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | Exportador dos dados do site | Concluído ([contrato-dos-dados.md](contrato-dos-dados.md)) |
 | Site | No ar desde 03/12/2026: início, perfil (com a troca de ano), comparação, "Verificações" e "Sobre os dados"; cartão com imagem ao compartilhar um link ([D062](decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)); 79 testes de TypeScript |
-| Documento público de divergências nos dados do Senado | Concluído; cinco casos com imagens, refeitas em 04/12/2026, às 12h12 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)) |
+| Documento público de divergências nos dados do Senado | Concluído; cinco casos com imagens, refeitas em 28/12/2026, às 16h10 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)) |
 | Prova dos dados | Concluída ([prova.md](prova.md), [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): manifesto (P01), verba, fornecedores, cadastro e fotos a partir dos brutos, a tela de todas as páginas e a comparação (P03), o sentido inverso (P04), a leitura do portal (P05), as mutações (P06) e a repetibilidade (P07). Relatório do último dia publicado em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md) ([D061](decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)) |
-| Atualização diária | Ligada desde 04/12/2026, às 0h43 de Brasília, com reserva às 12h43 ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), com uma linha por execução em [data/atualizacoes.md](../data/atualizacoes.md) |
+| Atualização diária | Ligada desde 04/12/2026, às 0h43 de Brasília, pedida pela Cloudflare ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)), com o GitHub de reserva ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), com uma linha por execução em [data/atualizacoes.md](../data/atualizacoes.md) |
 | Licença | MIT para o código e CC BY 4.0 para os textos ([D060](decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos)) |
 | **API** | **Não feita.** Fica para uma versão futura, sem data prevista |
 
@@ -32,12 +32,14 @@ Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros:
 
 ## Como o projeto segue sozinho
 
-- **Todo dia, às 0h43 (reserva às 12h43):** a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
+- **Todo dia, às 0h43** (o despertador da Cloudflare pede a execução; o GitHub tem dois horários de reserva, que atrasam horas e não fazem nada se o dia já foi publicado): a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
 - **Quem sai do mandato sai do site, e quem entra aparece**, pela lista oficial do Senado (D026), sem mexer no código.
 - **A virada do ano é automática:** o site mostra o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e as conferências leem o ano dos próprios dados.
 - **Casos que o Senado resolve sozinho, acompanhados pela rotina:** os 3 pendentes da moradia de 2026 (Esperidião Amin, Flávio Arns e Sargento Reginauro; o dado fica de fora só para os três), a equipe de 1 gabinete e o salário de 4 senadores. A investigação de cada um está em [Limites conhecidos](#limites-conhecidos).
 
 ## Para quem quiser continuar
+
+**A chave do despertador vence em 28/12/2027** ([agendador/](../agendador/README.md)).
 
 Leia o [AGENTS.md](../AGENTS.md), o [README.md](../README.md) e o [prova.md](prova.md). Os dados locais (`data/raw/`, `data/limpo/`, `web/dados/`, `web/out/`, `web/public/fotos/`) **não vão para o git**: refaça-os com o pipeline ([Como rodar tudo, do zero](#como-rodar-tudo-do-zero)). Antes de mexer em qualquer coisa, rode `sh ferramentas/conferencia/testar.sh`.
 
@@ -157,7 +159,7 @@ Não são tarefas abertas: são limites da versão 1, escritos para ninguém ser
   - **A diferença é só no auxílio-moradia.** Na página mensal, 4 senadores usaram o auxílio em novembro (os três e Renzo Braz); a lista de dezembro marca o auxílio só para Renzo Braz, o mais recente deles (desde outubro). No imóvel funcional, a lista e a página mensal concordam (62 na página em novembro, 63 na lista).
   - **Causa: não verificada.** Há duas leituras possíveis, e os dados públicos de hoje não separam uma da outra: (a) os três deixaram de receber o auxílio em dezembro, e a lista está à frente da página mensal; (b) a lista do mês não registra o auxílio de quem o recebe há mais tempo. A regra atual (pendente, o dado fica de fora só para os três) já trata os dois casos sem mostrar nada errado.
   - **Como saber:** quando a página mensal publicar dezembro de 2026 (começo de janeiro), se ela disser "Não utilizou" para os três, vale a leitura (a), e a verificação passa sozinha; se disser "Utilizou", vale a (b), e a lista do mês deixa de ser uma fonte confiável para o auxílio. Os números são de uma coleta; a investigação não baixou nada de novo do Senado.
-- **Salário, 4 sem explicação (os mesmos em 30/11 e 03/12; nenhum conta para o freio, D058):** 3 com folha suplementar com valores em novembro e 1 (Jussara Lima, que entrou na lista) que o portal informa como desligado. Auxílios e gratificação natalina existem na folha, mas não são guardados nem mostrados.
+- **Salário, 3 de fora (28/12/2026, folha de dezembro):** um com outros valores na folha suplementar, um com valor não positivo na folha normal e um que o portal informa como desligado ([D065](decisoes.md#d065-folha-suplementar-de-13º-e-diárias-não-esconde-o-salário)). O salário aparece para 78 de 81.
 - **Equipe e salário de 2025:** ficam de fora. As provas atuais não passam para o ano anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)).
 - **Anos de 2008 a 2024:** deixaram de ser processados ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); as medições antigas ficam como registro histórico.
 
@@ -165,7 +167,7 @@ Não são tarefas abertas: são limites da versão 1, escritos para ninguém ser
 
 - **O que não foi verificado:** Safari, Firefox e um celular de verdade (o celular foi simulado no navegador, em 320, 375 e 430 pontos). O roteiro manual M1 a M13 fica em [testes.md](testes.md) para quem quiser fazê-lo; só o M10 foi feito (03/12/2026).
 - **Ordem da rotina diária:** a carga grava no Neon antes das conferências (`brutos.py` e `dados.py` comparam o banco com o que foi baixado no dia, por isso vêm depois). Se uma conferência falha, nada é publicado, mas o banco fica com os dados novos e o site com os anteriores até a próxima execução que passar. O site, que é o que o cidadão vê, nunca mostra um dado que não passou.
-- **Prints do documento de divergências:** são de 04/12/2026, às 12h12, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão.
+- **Prints do documento de divergências:** são de 28/12/2026, às 16h10, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão.
 - **Limites dos planos gratuitos:** os da Neon foram reconfirmados em 19/11/2026, os do Cloudflare Pages em 30/11 e 03/12, e os do GitHub Actions em 03/12/2026, nas páginas oficiais. A rotina usa uma fração de cada um.
 - **A prova mostra consistência, não é auditoria:** o site mostra o que o Senado publica, e não diz se o Senado está certo (P10).
 
@@ -400,3 +402,15 @@ Na branch `chore/encerramento`, depois do merge dos pull requests #30 e #31:
 | `docs: registra a entrega da versão 1 e reescreve o README` | Todos os documentos passam a descrever a versão entregue; só a API fica de fora, sem data |
 
 Também em 04/12/2026: os 3 pendentes da moradia foram olhados de novo com os dados de 04/12 (os mesmos três; a página mensal de dezembro, no começo de janeiro, decide, e a rotina confere sozinha), e o piscar das fotos ao rolar foi dado como resolvido pelo mantenedor.
+
+## Versão 1.1 (28/12/2026)
+
+| O quê | Por quê |
+|---|---|
+| Folha suplementar só com 13º, diárias e descontos não esconde o salário ([D065](decisoes.md#d065-folha-suplementar-de-13º-e-diárias-não-esconde-o-salário)) | O 13º zerou o salário na verificação, e a guarda barrou a atualização de 28/12 |
+| Texto do salário diz o que entra, e corrige a frase sobre auxílios | A tela precisa dizer o que o número cobre |
+| Imagens de prova refeitas em 28/12, às 16h10, com os números do dia | Os casos 1 e 4 mudaram desde 04/12 |
+| Despertador na Cloudflare ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)) | O agendamento do GitHub atrasava horas |
+
+A correção foi publicada no mesmo dia pela própria rotina (16h07): 81 senadores, salário para 78.
+

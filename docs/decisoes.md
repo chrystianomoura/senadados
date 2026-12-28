@@ -963,3 +963,18 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Limites:** (1) um tipo novo de pagamento em suplementar, para muitos senadores, volta a barrar a carga. (2) O salário continua com fonte única.
 - **Testes:** casos novos em `test_salario.py` (13º, diárias e os dois juntos passam; cada outro campo junto do 13º esconde; conta que não fecha conta no freio). Antes da mudança, os casos de aceitação falhavam.
 - **Status:** aceita.
+
+## D066: Despertador da rotina diária na Cloudflare
+
+- **Contexto:** o agendamento do GitHub ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)) nunca começou no horário. Nas execuções de 05/12 a 28/12/2026, o atraso foi de 1h40 a mais de 11h, e os documentos diziam "0h43". O próprio GitHub avisa que o agendamento pode atrasar e até ser descartado. Já um pedido de execução começa em segundos (4 medições: de 7 a 26 segundos).
+- **Opções:** (a) mudar de novo o horário no GitHub; (b) um serviço de agendamento de terceiros; (c) rodar no computador do mantenedor; (d) um Cron Trigger da Cloudflare que pede a execução ao GitHub.
+- **Decisão (28/12/2026, do mantenedor): (d).**
+  1. Um Worker (`agendador/`), sem endereço público, roda à 0h43 de Brasília (`43 3 * * *` em UTC) e chama o `workflow_dispatch` da rotina na `main`, com "publicar".
+  2. A rotina não muda. Os dois horários do GitHub ficam como reserva: não fazem nada se o dia já foi publicado.
+  3. O segredo `GITHUB_TOKEN` é uma chave *fine-grained* só deste repositório, com `Actions: Read and write`, criada pelo mantenedor, que vence em 28/12/2027.
+- **Por quê:** a Cloudflare já hospeda o site, o plano gratuito inclui 5 agendamentos por conta ([limites](https://developers.cloudflare.com/workers/platform/limits/), lidos em 28/12/2026) e não há serviço novo nem custo.
+- **Descartado:** (a), porque já foi tentado; (b), porque entregaria a chave a mais uma empresa; (c), porque depende do computador ligado.
+- **Teste (28/12/2026):** um horário extra de teste, marcado para as 16h05, fez o pedido chegar ao GitHub às 16h05min35s. O horário extra foi removido.
+- **Limites e não verificado:** (1) não há promessa escrita, que eu tenha visto, do minuto exato do Cron Trigger; a pontualidade precisa ser observada por alguns dias. (2) A chave vence e precisa ser trocada à mão. (3) Uma recusa do GitHub só aparece nos registros do Worker; a reserva cobre o dia.
+- **Status:** aceita.
+

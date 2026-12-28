@@ -12,10 +12,10 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 ## O que o Senadados é hoje
 
-A **versão 1 está entregue** (04/12/2026):
+A **versão 1 foi entregue** em 04/12/2026, e a **1.1** saiu em 28/12/2026:
 
 - **Um site no ar**, com uma página para cada um dos 81 senadores em exercício, no ano atual e no anterior, a comparação de dois senadores lado a lado, a página "Verificações" (o que foi conferido e o que ficou de fora) e a página "Sobre os dados" (de onde vem cada número e o que as palavras significam).
-- **Atualização automática, todo dia às 0h43 de Brasília, com uma reserva às 12h43 se a primeira não tiver publicado**: do download dos dados do Senado à publicação, sem ninguém apertar um botão. Se qualquer etapa falhar, nada é publicado e o site continua com os dados do dia anterior. Cada execução fica registrada em [data/atualizacoes.md](data/atualizacoes.md).
+- **Atualização automática, todo dia às 0h43 de Brasília** (um despertador na Cloudflare pede a execução, e o agendamento do GitHub fica de reserva; [D066](docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)): do download dos dados do Senado à publicação, sem ninguém apertar um botão. Se qualquer etapa falhar, nada é publicado e o site continua com os dados do dia anterior. Cada execução fica registrada em [data/atualizacoes.md](data/atualizacoes.md).
 - **Uma prova pública de cada dia publicado**: o resultado de cada conferência fica em [data/relatorio-da-prova.md](data/relatorio-da-prova.md).
 - **Um documento público das divergências** que o próprio Senado publica, com imagens para qualquer pessoa conferir: [docs/divergencias-nos-dados-do-senado.md](docs/divergencias-nos-dados-do-senado.md).
 - **Custo zero**: tudo roda em planos gratuitos.
@@ -81,7 +81,7 @@ Só os **senadores em exercício**, pela lista oficial do Senado. Quem deixa o m
 ## Como funciona
 
 ```
-  Todo dia, às 0h43 de Brasília, com reserva às 12h43 (GitHub Actions)
+  Todo dia, às 0h43 de Brasília (Cloudflare chama o GitHub Actions)
           │
           ▼
   1. COLETAR    baixa os dados oficiais do Senado
@@ -186,6 +186,7 @@ A regra: **nada entra "porque é moderno"**, e o custo precisa ser **zero**, por
 | **Next.js com TypeScript** | O site | Um endereço por senador, páginas prontas, rápido no celular ([D046](docs/decisoes.md#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)) |
 | **Cloudflare Pages** | Hospedar o site | Páginas prontas, plano gratuito sem a restrição de uso não comercial da Vercel ([D003](docs/decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)) |
 | **GitHub Actions** | A atualização diária ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)) | Gratuito para repositórios públicos |
+| **Cloudflare Workers** | O despertador da 0h43 ([D066](docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)) | O agendamento do GitHub atrasa horas; o plano gratuito basta |
 | **Chrome sem janela** | Conferir a tela e gerar as imagens | Já instalado; nenhuma dependência nova para testar as páginas como o cidadão as vê |
 | **pytest, ruff, uv e Vitest** | Testes e qualidade | Uma correção não quebra outra coisa sem aviso |
 
@@ -216,6 +217,7 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 | **Pipeline e prova real** | Concluída: coleta, limpeza e verificações automáticas |
 | **Banco na nuvem** | Concluída: dados provados no Neon, com permissões mínimas |
 | **Versão 1** | **Entregue em 04/12/2026:** site no ar, atualização diária, prova dos dados e relatório público |
+| **Versão 1.1** | **28/12/2026:** salário não some mais por 13º ou diárias pagos à parte, e a atualização passa a começar no horário |
 | **API** | Não feita; fica para uma versão futura, sem data prevista |
 | **Ideias para depois** | Atuação parlamentar (votações, projetos e comissões) e outras fontes públicas, como o TSE. É uma intenção, não uma promessa |
 

@@ -12,6 +12,8 @@ name: atualização diária
 
 on:
   schedule:
+    # Desde 28/12/2026 quem começa a rotina no horário é o despertador da Cloudflare (agendador/, D066);
+    # estes dois horários são a reserva.
     # 0h43 de Brasília, escrito em UTC (3h43): Brasília não tem horário de verão desde 2019. Com o fuso
     # escrito no agendamento ("timezone"), a primeira manhã, 04/12/2026, passou sem nenhuma execução.
     # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora. Cedo de

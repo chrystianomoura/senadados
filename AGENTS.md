@@ -8,7 +8,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 
 **Escopo de pessoas:** só os **senadores em exercício**, pela lista oficial do Senado (D026). Quem sai do mandato sai do site.
 
-**Estado atual (04/12/2026): versão 1 entregue.** O resumo do que existe, o teste final e como o projeto segue sozinho estão em [docs/andamento.md](docs/andamento.md). **Quem for continuar começa por [Para quem quiser continuar](docs/andamento.md#para-quem-quiser-continuar)**, que diz onde as coisas estão e os cuidados.
+**Estado atual (28/12/2026): versão 1.1** (a versão 1 foi entregue em 04/12). O resumo do que existe, o teste final e como o projeto segue sozinho estão em [docs/andamento.md](docs/andamento.md). **Quem for continuar começa por [Para quem quiser continuar](docs/andamento.md#para-quem-quiser-continuar)**, que diz onde as coisas estão e os cuidados.
 
 | Parte | Situação |
 |---|---|
@@ -18,7 +18,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 | Exportador dos dados do site | Concluído, contra a produção ([contrato](docs/contrato-dos-dados.md)) |
 | Site | No ar em [senadados.pages.dev](https://senadados.pages.dev) desde 03/12/2026 ([D003](docs/decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)): início, perfil do senador (com a troca de ano), comparação de dois senadores ([D050](docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)), "Verificações", "Sobre os dados" e o cartão de compartilhamento ([D062](docs/decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)). Não há ranking ([D051](docs/decisoes.md#d051-sem-ranking-entre-os-senadores)) nem canal para reportar erro ([D053](docs/decisoes.md#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)) |
 | Prova dos dados | Concluída ([docs/prova.md](docs/prova.md), [D057](docs/decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): as promessas P01 a P10 têm teste que passa e sabe falhar, de forma independente do pipeline. O resultado do último dia publicado fica em [data/relatorio-da-prova.md](data/relatorio-da-prova.md) ([D061](docs/decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)) |
-| Atualização diária | Ligada desde 04/12/2026 ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): todo dia às 0h43 de Brasília, com uma reserva às 12h43 se a primeira não tiver publicado, do download à publicação, com uma linha por execução em [data/atualizacoes.md](data/atualizacoes.md) |
+| Atualização diária | Ligada desde 04/12/2026 ([D059](docs/decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)): todo dia às 0h43 de Brasília, pedida por um despertador na Cloudflare ([D066](docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)), com o agendamento do GitHub de reserva, do download à publicação, com uma linha por execução em [data/atualizacoes.md](data/atualizacoes.md) |
 | Não feito | **A API**, que fica para uma versão futura, sem data prevista |
 
 O site vem antes da API ([D044](docs/decisoes.md#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)); a ordem de construção está em [docs/escopo.md](docs/escopo.md). Índice dos documentos em [docs/README.md](docs/README.md).
@@ -134,7 +134,7 @@ senador fica errada.
 
 ## 7. Stack aprovada
 
-Python (httpx, Pandas, Pandera, Pillow para as cópias reduzidas das fotos ([D047](docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) e, para falar com o Neon, psycopg 3: [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) para pipeline, verificação, migrações e carga do banco (scikit-learn só se o modelo voltar na versão 2); SQLite local para os dados limpos por enquanto ([D034](docs/decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) e PostgreSQL no Neon como banco da API; FastAPI para a API; Next.js com TypeScript como site, exportado de forma estática no Cloudflare Pages; GitHub Actions para atualização diária; pytest, ruff, uv e Vitest para qualidade. O motivo de cada escolha está no [README.md](README.md).
+Python (httpx, Pandas, Pandera, Pillow para as cópias reduzidas das fotos ([D047](docs/decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) e, para falar com o Neon, psycopg 3: [D043](docs/decisoes.md#d043-migrações-em-sql-puro-driver-psycopg-e-carga-que-ensaia-antes-de-gravar)) para pipeline, verificação, migrações e carga do banco (scikit-learn só se o modelo voltar na versão 2); SQLite local para os dados limpos por enquanto ([D034](docs/decisoes.md#d034-limpeza-com-validação-em-sqlite-local-sem-nome-nem-documento-de-pessoa-física)) e PostgreSQL no Neon como banco da API; FastAPI para a API; Next.js com TypeScript como site, exportado de forma estática no Cloudflare Pages; GitHub Actions para atualização diária, chamada à 0h43 por um Cron Trigger de um Cloudflare Worker (D066); pytest, ruff, uv e Vitest para qualidade. O motivo de cada escolha está no [README.md](README.md).
 
 Não troque nem acrescente tecnologia sem registrar a decisão e o motivo. Os limites dos planos gratuitos foram pesquisados em 11/11/2026, em grande parte em fontes secundárias, e precisam ser reconfirmados nas páginas oficiais antes de publicar.
 
@@ -160,6 +160,7 @@ senadados/
 ├── pipeline/        # coleta, limpeza, verificações, migrações e carga do banco (Python, uv)
 ├── api/             # (não criada) FastAPI, se a API for feita numa versão futura
 ├── web/             # site (Next.js, TypeScript): início, perfil, comparação, verificações e sobre os dados
+├── agendador/       # despertador da atualização diária (Cloudflare Worker, D066)
 ├── ferramentas/     # scripts de apoio: refazer as imagens de prova, conferir os dados, testar o site e pesquisas
 └── .github/         # automações: a atualização diária (D059)
 ```
