@@ -3,7 +3,7 @@
 // só caso que toca dado que o site mostra: os de 2008, 2009 e 2024 saíram com a regra dos dois anos (D048).
 
 /** Dia em que as imagens e os números dos casos foram capturados de novo. Muda junto com as imagens. */
-export const CAPTURADO_EM = "04/12/2026";
+export const CAPTURADO_EM = "28/12/2026";
 
 export interface Imagem {
   arquivo: string;
@@ -24,17 +24,17 @@ export interface Caso {
 
 export const CASOS: Caso[] = [
   {
-    id: "gabinete-27-ou-28",
-    titulo: "A tela diz 27 pessoas; a exportação da mesma tela diz 28",
+    id: "gabinete-28-ou-29",
+    titulo: "A tela diz 28 pessoas; a exportação da mesma tela diz 29",
     onde: "Página “Recursos Utilizados em 2026” do senador Camilo Santana, bloco “Pessoal”, e o botão “Exportar HTML” da mesma página.",
     blocos: [
       {
-        texto: "Na tela do portal, o gabinete tem 27 pessoas, todas comissionadas.",
-        imagens: [{ arquivo: "01-portal-camilo-pessoal.png", alt: "Tela do portal de transparência: gabinete do senador Camilo Santana com 27 pessoas, todas comissionadas" }],
+        texto: "Na tela do portal, o gabinete tem 28 pessoas, todas comissionadas.",
+        imagens: [{ arquivo: "01-portal-camilo-pessoal.png", alt: "Tela do portal de transparência: gabinete do senador Camilo Santana com 28 pessoas, todas comissionadas" }],
       },
       {
-        texto: "Na exportação da mesma página, gerada às 12h12 de 04/12/2026, o gabinete tem 28 pessoas: 27 comissionadas e 1 efetiva.",
-        imagens: [{ arquivo: "02-exportacao-camilo-pessoal.png", alt: "Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 28 pessoas, sendo 27 comissionadas e 1 efetiva" }],
+        texto: "Na exportação da mesma página, gerada em 28/12/2026, o gabinete tem 29 pessoas: 28 comissionadas e 1 efetiva.",
+        imagens: [{ arquivo: "02-exportacao-camilo-pessoal.png", alt: "Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 29 pessoas, sendo 28 comissionadas e 1 efetiva" }],
       },
     ],
     argumento: "Em 18/11/2026, o Senadados comparou a tela com a exportação nos 81 gabinetes, nos três tipos de vínculo que as duas publicam: em 80 elas concordavam e neste não. Essa contagem não foi refeita desde então.",
@@ -65,11 +65,11 @@ export const CASOS: Caso[] = [
     onde: "Página “Recursos Utilizados em 2026” do senador Hamilton Mourão, bloco “Cotas”, e o arquivo oficial de despesas de 2026.",
     blocos: [
       {
-        texto: "A tela mostra um total de cota de R$ 462.386,11, somando as sete categorias.",
-        imagens: [{ arquivo: "09-portal-mourao-2026.png", alt: "Tela do portal de transparência: cota de 2026 do senador Hamilton Mourão, com total de R$ 462.386,11" }],
+        texto: "A tela mostra um total de cota de R$ 508.177,41, somando as sete categorias.",
+        imagens: [{ arquivo: "09-portal-mourao-2026.png", alt: "Tela do portal de transparência: cota de 2026 do senador Hamilton Mourão, com total de R$ 508.177,41" }],
       },
       {
-        texto: "O arquivo oficial de 2026 soma R$ 497.386,11 para o mesmo senador. A diferença, de R$ 35.000,00, é exatamente a soma de 10 linhas em que a categoria da despesa está em branco.",
+        texto: "O arquivo oficial de 2026 soma R$ 546.677,41 para o mesmo senador. A diferença, de R$ 38.500,00, é exatamente a soma de 11 linhas em que a categoria da despesa está em branco.",
         imagens: [{ arquivo: "10-arquivo-mourao-2026.png", alt: "Linhas do arquivo oficial com categoria em branco para o senador Hamilton Mourão e a conta da diferença" }],
       },
     ],
