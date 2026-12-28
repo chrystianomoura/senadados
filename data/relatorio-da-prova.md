@@ -1,6 +1,6 @@
 # Relatório da prova dos dados
 
-Gerado em 28/12/2026 16:07 pela rotina diária. Dados do Senado de 28/12/2026, anos 2025-2026, 81 senadores. As promessas estão em `docs/prova.md`. Prova que o site mostra o que o Senado publica, e não que o Senado esteja certo: não é uma auditoria (P10).
+Gerado em 28/12/2026 16:30 pela rotina diária. Dados do Senado de 28/12/2026, anos 2025-2026, 81 senadores. As promessas estão em `docs/prova.md`. Prova que o site mostra o que o Senado publica, e não que o Senado esteja certo: não é uma auditoria (P10).
 
 | Promessa | Conferência | Erros | Mutações acusadas | O que ela disse |
 |---|---|---|---|---|
