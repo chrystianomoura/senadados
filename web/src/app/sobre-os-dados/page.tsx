@@ -77,7 +77,7 @@ const PALAVRAS: Palavra[] = [
   {
     termo: "Salário-base",
     explicacao:
-      "O valor do salário no mês antes dos descontos. Na folha de pagamento, o Senado chama esse valor de “remuneração básica”. “Depois dos descontos” é o que resta no mês, e em alguns meses a folha traz também outros valores.",
+      "O valor do salário no mês antes dos descontos. Na folha de pagamento, o Senado chama esse valor de “remuneração básica”. “Depois dos descontos” é o que resta na folha normal do mês. O 13º e as diárias pagos em folha separada não entram.",
   },
   {
     termo: "Equipe do gabinete",

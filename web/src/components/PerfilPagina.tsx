@@ -277,13 +277,14 @@ export function PerfilPagina({
               <p className="src">
                 O salário-base (que o Senado chama de remuneração básica) é o valor do salário no mês,
                 antes dos descontos. Os descontos que aparecem na folha são a previdência e o imposto
-                de renda. Em alguns meses a folha traz também outros valores, como auxílios e
-                gratificação natalina (13º), que entram na conta do valor depois dos descontos.
+                de renda. Os dois valores são os da folha normal do mês: o que o Senado paga em
+                folha separada, como o 13º e as diárias de viagem, não entra aqui. Quando a própria
+                folha normal traz 13º, ele entra na conta do valor depois dos descontos.
               </p>
             </Linha>
             <Origem
               onde="Na folha de pagamento mensal que o Senado publica no portal de transparência."
-              como="A folha traz nomes, e não o código do senador. Ligamos os dois pela página de identificação do próprio portal do Senado e só mostramos o valor quando a ligação é segura: um único cadastro (matrícula) com esse nome e uma única folha normal no mês."
+              como="A folha traz nomes, e não o código do senador. Ligamos os dois pela página de identificação do próprio portal do Senado e só mostramos o valor quando a ligação é segura: um único cadastro (matrícula) com esse nome e uma única folha normal no mês. Se houver folha separada, ela só pode trazer 13º, diárias e descontos."
               atualizado={atualizado}
               href={portal}
               textoLink="Ver a página do senador no portal do Senado"

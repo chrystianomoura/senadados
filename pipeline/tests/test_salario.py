@@ -192,6 +192,63 @@ def test_suplementar_zerada_e_aceita_e_com_valores_nao():
     assert result.resultado == v.UNEXPLAINED and "suplementar" in result.detalhe
 
 
+def suplementar(**values):
+    row = payroll_row(kind="Suplementar", basic="0,00", net="0,00", pension="0,00", tax="0,00")
+    row.update(values)
+    return row
+
+
+DECIMO = {
+    "gratificacao_natalina": "46.366,19",
+    "previdencia": "-7.552,74",
+    "imposto_renda": "-9.764,96",
+    "remuneracao_liquida": "29.048,49",
+}
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [suplementar(**DECIMO)],
+        [suplementar(diarias="3.000,00")],
+        [suplementar(**DECIMO, diarias="3.000,00")],
+        [suplementar(**DECIMO), suplementar(diarias="3.000,00")],
+    ],
+)
+def test_suplementar_de_13_e_diarias_nao_esconde_o_salario_da_folha_normal(rows):
+    result = check(rows=[payroll_row(), *rows])
+    assert result.resultado == v.IDENTICAL
+    assert (result.basica_centavos, result.liquida_centavos) == (4636619, 2904849)
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "remuneracao_basica",
+        "vantagens_pessoais",
+        "funcao_comissionada",
+        "horas_extras",
+        "outras_eventuais",
+        "abono_permanencia",
+        "reversao_teto_constitucional",
+        "faltas",
+        "auxilios",
+        "vantagens_indenizatorias",
+    ],
+)
+def test_suplementar_com_outro_valor_junto_do_13_continua_escondendo(field):
+    result = check(rows=[payroll_row(), suplementar(**DECIMO, **{field: "1,00"})])
+    assert result.resultado == v.UNEXPLAINED and "suplementar" in result.detalhe
+    assert not result.conta_no_freio
+
+
+def test_suplementar_de_13_com_conta_que_nao_fecha_conta_no_freio():
+    wrong = suplementar(**{**DECIMO, "remuneracao_liquida": "29.048,50"})
+    result = check(rows=[payroll_row(), wrong])
+    assert result.resultado == v.UNEXPLAINED and "soma" in result.detalhe
+    assert result.conta_no_freio
+
+
 def test_conta_interna_que_nao_fecha_e_sem_explicacao():
     result = check(rows=[payroll_row(net="29.048,50")])
     assert result.resultado == v.UNEXPLAINED and "soma" in result.detalhe

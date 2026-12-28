@@ -11,8 +11,9 @@ parlamentar, só o nome, e só tem uma fonte. Por isso a prova é de outro tipo:
    a UF precisam bater com o que sabemos do senador.
 2. **Uma única matrícula na folha** com esse nome. Zero ou mais de uma não se resolve e o
    salário fica oculto.
-3. **Uma única folha normal no mês.** Folhas suplementares só são aceitas se estiverem
-   zeradas.
+3. **Uma única folha normal no mês.** Uma folha suplementar só é aceita se não mexer no
+   salário do mês: zerada, ou só com 13º, diárias e os descontos, com a conta fechando. O
+   valor mostrado é sempre o da folha normal.
 4. **Conta interna:** a remuneração líquida é a soma dos componentes (11 campos). Todas as
    10.480 linhas normais de outubro de 2026 fecham a conta.
 5. **Valores positivos.**
@@ -24,8 +25,8 @@ Resultados: `identico` (passou em tudo) ou `sem_explicacao`. Exibição (D037): 
 aparece para quem passou, com o freio de segurança de 5%.
 
 O freio conta só as falhas que podem ser defeito nosso ou mudança do Senado (D058). Não contam
-as falhas em que o Senado publica um fato que impede a ligação: folha suplementar com valores,
-duas ou mais matrículas com o mesmo nome, e vínculo ou situação diferente de "parlamentar"
+as falhas em que o Senado publica um fato que impede a ligação: folha suplementar com outros
+valores, duas ou mais matrículas com o mesmo nome, e vínculo ou situação diferente de "parlamentar"
 "ativo". Quem falha, por qualquer causa, continua sem salário.
 
 Só as linhas da folha dos senadores são guardadas: o nome de qualquer outro servidor é
@@ -98,6 +99,11 @@ MONEY_FIELDS = (
     "diarias",
     "auxilios",
     "vantagens_indenizatorias",
+)
+# O que uma folha suplementar pode trazer sem mexer no salário do mês: o 13º, as diárias
+# (que ficam fora da remuneração líquida) e os descontos.
+SUPPLEMENT_FIELDS = frozenset(
+    ("gratificacao_natalina", "diarias", "previdencia", "imposto_renda", "remuneracao_liquida")
 )
 
 
@@ -289,8 +295,11 @@ def check_salary(
         return fail(f"{len(normal)} folhas normais no mês")
     try:
         for row in other:
-            if any(parse_money(row[field]) for field in MONEY_FIELDS):
-                return fail("há folha suplementar com valores no mês", fato_do_senado=True)
+            extra = {field: parse_money(row[field]) for field in MONEY_FIELDS}
+            if any(value and field not in SUPPLEMENT_FIELDS for field, value in extra.items()):
+                return fail("há folha suplementar com outros valores no mês", fato_do_senado=True)
+            if sum(extra[field] for field in COMPONENTS) != extra["remuneracao_liquida"]:
+                return fail("a líquida da folha suplementar não é a soma dos componentes")
         values = {field: parse_money(normal[0][field]) for field in MONEY_FIELDS}
     except (ColetaError, KeyError) as error:
         return fail(f"folha em formato inesperado: {error}")

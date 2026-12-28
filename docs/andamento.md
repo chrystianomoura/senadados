@@ -143,6 +143,7 @@ Os números da cota são os de 2026 contra o resumo do Senado **do mesmo dia**. 
 - **Um teste que nunca falha pode estar vazio.** A conferência da tela passou de primeira nos 154 perfis; só depois de estragar o dado de propósito em cada um (909 casos, todos acusados) dá para confiar nela. Os alarmes falsos do dia (nomes com espaços duplos, um nome da API com espaço no fim, uma foto mais larga que 4 por 5) foram erro do script, e a regra foi corrigida em vez de afrouxada.
 - **A varredura completa acha o que a amostra não acha.** Só ao abrir as 158 páginas em sete larguras apareceu o perfil que alargava a 320 pontos, por um nome de empresa de 25 caracteres sem espaço.
 - **"O mês mais recente que tem linhas" não é "a folha do mês".** Em 01/12 a API já trazia a folha de dezembro com 10.191 linhas, todas suplementares (a do 13º): a verificação teria escondido o salário dos 81. A escolha do mês passou a exigir uma folha normal.
+- **O Senado paga à parte e mexe em mês já publicado.** Em 28/12 o 13º em folha suplementar zerou o salário na verificação e a guarda barrou a carga; a folha de novembro também tinha ganhado suplementares de diárias. A regra passou a olhar o que a suplementar traz ([D065](decisoes.md#d065-folha-suplementar-de-13º-e-diárias-não-esconde-o-salário)).
 
 ## Limites conhecidos
 

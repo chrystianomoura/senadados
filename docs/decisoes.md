@@ -534,7 +534,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Decisão (18/11/2026):** a verificação virou código (`python -m senadados_pipeline.salario`) e **muda a chave de ligação**. Em vez do nome da lista legislativa, usa o **nome civil da página de identificação do próprio senador**, alcançada pelo link "Subsídios do Senador" da página dele no portal (ou seja, pelo código do senador). Cada senador passa por **cinco provas**:
   1. **Identidade:** a página de identificação diz vínculo "parlamentar", situação "ativo" e a mesma UF que o senador tem.
   2. **Uma única matrícula** com esse nome na folha do mês. Nenhuma ou mais de uma impede a ligação, e **as linhas nem são guardadas** quando há mais de uma (podem ser de outra pessoa).
-  3. **Uma única folha normal** no mês. Folhas suplementares só são aceitas se estiverem **zeradas**.
+  3. **Uma única folha normal** no mês. Folhas suplementares só são aceitas se estiverem **zeradas**. **Mudou em 28/12/2026:** também são aceitas as que só trazem 13º, diárias e descontos ([D065](#d065-folha-suplementar-de-13º-e-diárias-não-esconde-o-salário)).
   4. **Conta interna:** a remuneração líquida é a soma dos 11 componentes. Conferido em **todas as 10.480 linhas normais** de outubro de 2026.
   5. **Remuneração básica e líquida positivas.**
 - **Exibição (D037):** dado descritivo, aparece para quem passou, com o freio de segurança de 5%. O que se mostra é a **remuneração básica e a líquida do mês**. ~~O site deve dizer que a básica não é o total antes dos descontos.~~ **Corrigido em 20/11/2026 ([D046](#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest)):** olhando a folha de outubro, a básica é o valor antes dos descontos (previdência e imposto de renda) para quase todos, e só em poucos casos a folha traz outros valores (auxílios, gratificação natalina). O site diz isso.
@@ -947,3 +947,19 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Limites:** (1) cada pedido pode levar até 30 segundos a mais num dia de instabilidade; como a etapa para no primeiro pedido que desiste, o dia de uma queda longa demora mais para falhar, não mais para terminar. (2) Uma instabilidade de mais de 30 segundos ainda derruba o dia.
 - **Testes:** 10 casos novos (as esperas de 3, 6, 9 e 12 segundos, aguentar 4 falhas seguidas, desistir na 5.ª, repetir cada status transitório e o erro de rede, e o `get_text`). Mutação (voltar para 3 tentativas) acusada por 4 testes. Total: 503.
 - **Status:** aceita em parte (retentativa feita; isolamento adiado).
+
+## D065: Folha suplementar de 13º e diárias não esconde o salário
+
+- **Contexto:** em 28/12/2026 a rotina diária não publicou. A folha de 12/2026 ganhou a folha normal, e quase todos os senadores tinham também uma folha suplementar com o 13º. Pela prova 3 da [D041](#d041-verificação-automática-do-salário-pela-identidade-do-senador), qualquer valor numa suplementar escondia o salário: nenhum dos 81 passava, e a guarda da [D058](#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar) barrou a carga. O Senado também acrescenta suplementares a meses já publicados: a folha de 11/2026, com 77 aprovados na rotina de 27/12, só tinha 57 no dia 28, com 20 suplementares de diárias.
+- **Opções:** (a) continuar no mês anterior enquanto o novo tiver suplementar; (b) afrouxar a guarda (`--aceitar-queda` ou um limite maior que 5%); (c) aceitar a suplementar só com 13º; (d) aceitar a suplementar com 13º, diárias e descontos.
+- **Decisão (28/12/2026, do mantenedor): (d).**
+  1. Uma folha suplementar é aceita quando os únicos campos com valor são `gratificacao_natalina`, `diarias`, `previdencia`, `imposto_renda` e `remuneracao_liquida`, e a líquida dela é a soma dos componentes.
+  2. Qualquer outro valor (salário-base, auxílios, vantagens etc.) continua escondendo o salário do senador e continua sendo fato do Senado, fora do freio. Uma conta que não fecha conta no freio.
+  3. O valor mostrado continua sendo só o da folha normal. A guarda e o limite de 5% não mudam.
+- **Por quê:** o site mostra o salário do mês. O 13º e as diárias são pagos à parte e não mudam esse número (as diárias ficam fora da própria líquida).
+- **Descartado:** (a), porque não resolve (o mês anterior também recebe suplementares) e mostraria um mês velho; (b), porque desliga a proteção em vez de corrigir a regra; (c), porque num ensaio passavam 70 de 81, e a guarda barraria.
+- **Texto do site:** passa a dizer que os valores são os da folha normal e que 13º e diárias pagos em folha separada não entram. Corrige também a frase da [D046](#d046-site-em-nextjs-16-com-exportação-estática-fontes-hospedadas-e-testes-com-vitest) que dizia que auxílios entram no valor depois dos descontos: eles não fazem parte da líquida.
+- **Ensaio (28/12/2026):** só a etapa do salário, com a lista oficial e a folha do dia, sem gravar no banco. Passam 78 de 81; a regra anterior dava 0. Dois que apareciam somem (limite da guarda: 4). A gravação no banco e a montagem do site não foram ensaiadas.
+- **Limites:** (1) um tipo novo de pagamento em suplementar, para muitos senadores, volta a barrar a carga. (2) O salário continua com fonte única.
+- **Testes:** casos novos em `test_salario.py` (13º, diárias e os dois juntos passam; cada outro campo junto do 13º esconde; conta que não fecha conta no freio). Antes da mudança, os casos de aceitação falhavam.
+- **Status:** aceita.

@@ -117,6 +117,7 @@ Comparei endereço do gabinete, telefones e e-mail da API (`senadores`) com a se
 - **O suplente que antes não tinha correspondência** (nome com "de" na folha e sem "de" na lista legislativa) agora é ligado, porque a chave é o nome civil da página de identificação do próprio senador, e não o da lista legislativa.
 - **A conta interna fecha em 100% das 10.480 linhas normais da folha de outubro.**
 - **A consulta de remuneração do portal de servidores exige reCAPTCHA.** O pipeline **não tenta contorná-lo** e lê só a identificação, que o portal mostra sem desafio. Por isso a folha continua sendo **fonte única do valor**.
+- **Mudança de 28/12/2026 ([D065](decisoes.md#d065-folha-suplementar-de-13º-e-diárias-não-esconde-o-salário)):** folha suplementar só com 13º, diárias e descontos deixou de esconder o salário. Ensaio com a folha de 12/2026: 78 de 81 passam. Ficam de fora um com outros valores na suplementar, um com valor não positivo na folha normal e um que o portal informa como desligado.
 
 **Primeira medição (11/11/2026), superada:**
 
