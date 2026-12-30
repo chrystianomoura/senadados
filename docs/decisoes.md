@@ -77,6 +77,8 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D062 | Cartão de compartilhamento, com uma imagem só para o site | Aceita (04/12/2026; opção creme, escolhida numa página de teste) |
 | D063 | Escopo do dia pela concordância das duas listas oficiais | Aceita (09/12/2026; do mantenedor, depois de ensaio e de rodada integrada numa cópia do banco) |
 | D064 | Falha de um senador na cota e na equipe: retentativa mais paciente agora, isolamento adiado | Aceita em parte (09/12/2026; retentativa feita, isolamento adiado com gatilho) |
+| D065 | Folha suplementar de 13º e diárias não esconde o salário | Aceita (28/12/2026; do mantenedor) |
+| D066 | Despertador da rotina diária na Cloudflare | Aceita (28/12/2026; do mantenedor). Horário mudado para 3h43 em 29/12/2026 |
 
 ---
 

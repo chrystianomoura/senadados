@@ -2,7 +2,7 @@
 
 Resumo do que existe e do que foi provado. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md). Daqui para baixo, as seções com data são o **registro histórico** de como se chegou até aqui.
 
-**Última atualização:** 04/12/2026, no encerramento da versão 1.
+**Última atualização:** 29/12/2026, com a mudança da rotina para as 3h43.
 
 ## Em uma frase
 
