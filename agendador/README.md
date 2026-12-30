@@ -1,6 +1,6 @@
 # agendador/
 
-O despertador da atualização diária ([D066](../docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)): um Worker da Cloudflare que, **à 0h43 de Brasília**, pede ao GitHub para rodar a rotina publicando. Ele não coleta nem publica nada.
+O despertador da atualização diária ([D066](../docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)): um Worker da Cloudflare que, **às 3h43 de Brasília**, pede ao GitHub para rodar a rotina publicando. Ele não coleta nem publica nada.
 
 | Arquivo | O que faz |
 |---|---|

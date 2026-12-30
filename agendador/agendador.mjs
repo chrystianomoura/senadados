@@ -1,4 +1,4 @@
-// Despertador da atualização diária (D066): à 0h43 de Brasília, pede ao GitHub para rodar a rotina
+// Despertador da atualização diária (D066): às 3h43 de Brasília, pede ao GitHub para rodar a rotina
 // publicando. Não faz mais nada: coleta, conferências e publicação continuam no GitHub Actions.
 export const URL_ROTINA =
   "https://api.github.com/repos/chrystianomoura/senadados/actions/workflows/atualizacao-diaria.yml/dispatches";

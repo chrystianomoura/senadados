@@ -14,11 +14,12 @@ on:
   schedule:
     # Desde 28/12/2026 quem começa a rotina no horário é o despertador da Cloudflare (agendador/, D066);
     # estes dois horários são a reserva.
-    # 0h43 de Brasília, escrito em UTC (3h43): Brasília não tem horário de verão desde 2019. Com o fuso
-    # escrito no agendamento ("timezone"), a primeira manhã, 04/12/2026, passou sem nenhuma execução.
-    # Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no começo da hora. Cedo de
-    # propósito: em 05 e 06/12 a execução das 7h17 só começou por volta das 15h45, e a madrugada dá folga.
-    - cron: "43 3 * * *"
+    # 3h43 de Brasília, escrito em UTC (6h43). Em 29/12/2026 o Senado gravou o arquivo de despesas por
+    # volta das 2h30 e a API informou atualização às 3h (D066). Em UTC porque Brasília não tem horário de
+    # verão desde 2019 e, com o fuso escrito no agendamento ("timezone"), a primeira manhã, 04/12/2026,
+    # passou sem nenhuma execução. Minuto "quebrado": o GitHub atrasa (e pode até descartar) execuções no
+    # começo da hora. Cedo de propósito: em 05 e 06/12 a execução das 7h17 só começou por volta das 15h45.
+    - cron: "43 6 * * *"
     # Reserva, 12h43 de Brasília (15h43 UTC): só roda de verdade se a de madrugada ainda não publicou o dia
     # (job "decidir"); se já publicou, termina em segundos e não faz nada.
     - cron: "43 15 * * *"

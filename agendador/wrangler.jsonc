@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  // Em UTC: 3h43 é 0h43 em Brasília (sem horário de verão desde 2019).
-  "triggers": { "crons": ["43 3 * * *"] },
+  // Em UTC: 6h43 é 3h43 em Brasília (sem horário de verão desde 2019).
+  "triggers": { "crons": ["43 6 * * *"] },
   "observability": { "enabled": true }
 }
