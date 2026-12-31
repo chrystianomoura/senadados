@@ -2,7 +2,7 @@
 
 O Senado Federal publica, na internet, quanto cada senador usa da verba do mandato e quantas pessoas trabalham no gabinete. Ao reunir esses dados, o Senadados encontrou lugares em que **duas publicações oficiais do próprio Senado mostram números diferentes para a mesma coisa**.
 
-Este documento mostra cada caso com **imagens (prints) das telas e dos arquivos do Senado**, para que qualquer pessoa confira sozinha. Tudo foi capturado de novo em **28/12/2026, às 16h10** (horário de Brasília), e substitui as capturas anteriores. O Senado continua mostrando as mesmas cinco diferenças; desde 04/12, os números mudaram nos casos 1 e 4.
+Este documento mostra cada caso com **imagens (prints) das telas e dos arquivos do Senado**, para que qualquer pessoa confira sozinha. Tudo foi capturado de novo em **31/12/2026, entre 16h e 16h21** (horário de Brasília), e substitui as capturas anteriores. O Senado continua mostrando as mesmas cinco diferenças; desde 28/12, os números mudaram só no caso 1.
 
 > **Atenção:** desde 23/11/2026 o Senadados processa só o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os casos **3** (cota de 2008 e 2009) e **5** (datas de 2024) tratam de anos que o site não usa mais e **saíram da página "Verificações"**; ficam neste documento só como registro.
 
@@ -25,17 +25,17 @@ Cada caso traz o endereço da tela ou do arquivo e o passo a passo. A tela de ca
 
 ---
 
-## 1. A tela diz 28 pessoas; a exportação da mesma tela diz 29
+## 1. A tela diz 22 pessoas; a exportação da mesma tela diz 23
 
 **Onde:** página “Recursos Utilizados em 2026” do senador Camilo Santana, bloco “Pessoal”, e o botão “Exportar HTML” da mesma página.
 
-**Na tela** do portal, o gabinete tem **28 pessoas**, todas comissionadas:
+**Na tela** do portal, o gabinete tem **22 pessoas**, todas comissionadas:
 
-![Tela do portal de transparência: gabinete do senador Camilo Santana com 28 pessoas, todas comissionadas](evidencias/01-portal-camilo-pessoal.png)
+![Tela do portal de transparência: gabinete do senador Camilo Santana com 22 pessoas, todas comissionadas](evidencias/01-portal-camilo-pessoal.png)
 
-**Na exportação da mesma página** (o botão “Exportar HTML”), gerada em 28/12/2026, o gabinete tem **29 pessoas**: 28 comissionadas e **1 efetiva**:
+**Na exportação da mesma página** (o botão “Exportar HTML”), gerada em 31/12/2026, o gabinete tem **23 pessoas**: 22 comissionadas e **1 efetiva**:
 
-![Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 29 pessoas, sendo 28 comissionadas e 1 efetiva](evidencias/02-exportacao-camilo-pessoal.png)
+![Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 23 pessoas, sendo 22 comissionadas e 1 efetiva](evidencias/02-exportacao-camilo-pessoal.png)
 
 **O argumento:** o Senado tem 81 gabinetes de senadores em exercício. Comparamos a tela com a exportação nos 81, nos três tipos de vínculo que as duas publicam (comissionado, efetivo e requisitado). **Em 80 gabinetes elas concordam. Neste, não:** a tela não mostra nenhum efetivo, e a exportação mostra um.
 
@@ -131,7 +131,7 @@ O arquivo traz notas com data de ano **0204** e **0202**, que não podem ser dat
 
 | Caso | O que aparece no Senadados |
 |---|---|
-| 1. Gabinete com 28 ou 29 pessoas | O número de pessoas desse gabinete **não aparece**. Em 28/12/2026 continua de fora |
+| 1. Gabinete com 22 ou 23 pessoas | O número de pessoas desse gabinete **não aparece**. Em 31/12/2026 continua de fora |
 | 2. Totais diferentes na linha “Gabinete” | O Senadados usa o total da exportação (comissionados, efetivos e requisitados) e **diz o que ele inclui** |
 | 3. Cota de 2008 e de 2009 | A cota desses anos, para esses senadores, **não aparece** |
 | 4. Linhas sem categoria | As linhas **aparecem**, como “Sem categoria”, com a explicação |

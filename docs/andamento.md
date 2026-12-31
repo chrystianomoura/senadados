@@ -18,7 +18,7 @@ Resumo do que existe e do que foi provado. É o documento para quem chega agora 
 | Banco no Neon | No ar desde 19/11/2026, atualizado pela rotina diária ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | Exportador dos dados do site | Concluído ([contrato-dos-dados.md](contrato-dos-dados.md)) |
 | Site | No ar desde 03/12/2026: início, perfil (com a troca de ano), comparação, "Verificações" e "Sobre os dados"; cartão com imagem ao compartilhar um link ([D062](decisoes.md#d062-cartão-de-compartilhamento-com-uma-imagem-só-para-o-site)); 81 testes de TypeScript |
-| Documento público de divergências nos dados do Senado | Concluído; cinco casos com imagens, refeitas em 28/12/2026, às 16h10 ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)) |
+| Documento público de divergências nos dados do Senado | Concluído; cinco casos com imagens, refeitas em 31/12/2026, à tarde ([divergencias-nos-dados-do-senado.md](divergencias-nos-dados-do-senado.md)) |
 | Prova dos dados | Concluída ([prova.md](prova.md), [D057](decisoes.md#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)): manifesto (P01), verba, fornecedores, cadastro e fotos a partir dos brutos, a tela de todas as páginas e a comparação (P03), o sentido inverso (P04), a leitura do portal (P05), as mutações (P06) e a repetibilidade (P07). Relatório do último dia publicado em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md) ([D061](decisoes.md#d061-relatório-da-prova-publicado-em-data-pela-rotina-diária)) |
 | Atualização diária | Ligada desde 04/12/2026, às 3h43 de Brasília desde o ajuste de 29/12, pedida pela Cloudflare ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)), com o GitHub de reserva ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)), com uma linha por execução em [data/atualizacoes.md](../data/atualizacoes.md) |
 | Licença | MIT para o código e CC BY 4.0 para os textos ([D060](decisoes.md#d060-licença-mit-para-o-código-e-cc-by-40-para-os-textos)) |
@@ -40,7 +40,7 @@ Apague esta seção quando todas estiverem resolvidas.
 4. **Frases fixas sobre 2026** em `web/src/lib/divergencias.ts`: rever em janeiro se continuam corretas.
 5. **Segurança no GitHub:** a `main` não tem proteção, e a busca de segredos, o bloqueio no push e o Dependabot estão desligados. Ao proteger a `main`, o robô precisa continuar gravando nela.
 6. **Pillow 13.0.0:** há um aviso moderado (GHSA-rr9w-vmjp-9cg9) numa função que o projeto não usa (`ImageMath`), e não havia versão nova em 31/12.
-7. **Prints das divergências:** são de 28/12/2026; refazê-los é opcional. A segunda revisão dos documentos foi feita em 31/12, depois do release; o histórico das verificações ficou como registro, sem conferência nova.
+7. **Prints das divergências:** refeitos em 31/12/2026. A segunda revisão dos documentos foi feita em 31/12, depois do release; o histórico das verificações ficou como registro, sem conferência nova.
 
 **Resolvida em 31/12:** as 6 diferenças na verba entre o site e o portal (P05, 28 e 29/12). A rotina rodava antes de o Senado gerar o arquivo do dia; em 30 e 31/12 o P05 passou com 0 diferenças.
 
@@ -182,7 +182,7 @@ Não são tarefas abertas: são limites da versão 1, escritos para ninguém ser
 
 - **O que não foi verificado:** Safari, Firefox e um celular de verdade (o celular foi simulado no navegador, em 320, 375 e 430 pontos). O roteiro manual M1 a M13 fica em [testes.md](testes.md) para quem quiser fazê-lo; só o M10 foi feito (03/12/2026).
 - **Ordem da rotina diária:** a carga grava no Neon antes das conferências (`brutos.py` e `dados.py` comparam o banco com o que foi baixado no dia, por isso vêm depois). Se uma conferência falha, nada é publicado, mas o banco fica com os dados novos e o site com os anteriores até a próxima execução que passar. O site, que é o que o cidadão vê, nunca mostra um dado que não passou.
-- **Prints do documento de divergências:** são de 28/12/2026, às 16h10, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão.
+- **Prints do documento de divergências:** são de 31/12/2026, entre 16h e 16h21, e **não se atualizam sozinhos**; para refazer, use [ferramentas/provas/](../ferramentas/README.md#provas-refazer-as-imagens-da-página-verificações) e confira os números do texto à mão.
 - **Limites dos planos gratuitos:** os da Neon foram reconfirmados em 19/11/2026, os do Cloudflare Pages em 30/11 e 03/12, e os do GitHub Actions em 03/12/2026, nas páginas oficiais. A rotina usa uma fração de cada um.
 - **A prova mostra consistência, não é auditoria:** o site mostra o que o Senado publica, e não diz se o Senado está certo (P10).
 
@@ -431,6 +431,8 @@ Também em 04/12/2026: os 3 pendentes da moradia foram olhados de novo com os da
 | A página que abre mostra salário, equipe e contato atuais (31/12) | Em janeiro ela é a do ano anterior e perderia esses dados |
 | Quem ainda não está na folha não conta no freio do salário (31/12) | Senadores recém-empossados esconderiam o salário de todos |
 | Resumo de gabinete vazio é falha só daquele senador; o registro do dia tenta o `git push` de novo; actions presas ao código do commit (31/12) | Achados da auditoria antes do release |
+
+Na tarde de 31/12, depois do release, as imagens de prova foram refeitas. Os cinco casos continuam valendo, e só o caso 1 mudou de números (22 pessoas na tela e 23 na exportação).
 
 A correção do salário foi publicada em 28/12 pela própria rotina (16h07): 81 senadores, salário para 78. O [release v1.1.0](https://github.com/chrystianomoura/senadados/releases/tag/v1.1.0) saiu em 31/12/2026.
 
