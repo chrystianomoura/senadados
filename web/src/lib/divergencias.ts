@@ -3,7 +3,7 @@
 // só caso que toca dado que o site mostra: os de 2008, 2009 e 2024 saíram com a regra dos dois anos (D048).
 
 /** Dia em que as imagens e os números dos casos foram capturados de novo. Muda junto com as imagens. */
-export const CAPTURADO_EM = "28/12/2026";
+export const CAPTURADO_EM = "31/12/2026";
 
 export interface Imagem {
   arquivo: string;
@@ -25,16 +25,16 @@ export interface Caso {
 export const CASOS: Caso[] = [
   {
     id: "gabinete-28-ou-29",
-    titulo: "A tela diz 28 pessoas; a exportação da mesma tela diz 29",
+    titulo: "A tela diz 22 pessoas; a exportação da mesma tela diz 23",
     onde: "Página “Recursos Utilizados em 2026” do senador Camilo Santana, bloco “Pessoal”, e o botão “Exportar HTML” da mesma página.",
     blocos: [
       {
-        texto: "Na tela do portal, o gabinete tem 28 pessoas, todas comissionadas.",
-        imagens: [{ arquivo: "01-portal-camilo-pessoal.png", alt: "Tela do portal de transparência: gabinete do senador Camilo Santana com 28 pessoas, todas comissionadas" }],
+        texto: "Na tela do portal, o gabinete tem 22 pessoas, todas comissionadas.",
+        imagens: [{ arquivo: "01-portal-camilo-pessoal.png", alt: "Tela do portal de transparência: gabinete do senador Camilo Santana com 22 pessoas, todas comissionadas" }],
       },
       {
-        texto: "Na exportação da mesma página, gerada em 28/12/2026, o gabinete tem 29 pessoas: 28 comissionadas e 1 efetiva.",
-        imagens: [{ arquivo: "02-exportacao-camilo-pessoal.png", alt: "Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 29 pessoas, sendo 28 comissionadas e 1 efetiva" }],
+        texto: "Na exportação da mesma página, gerada em 31/12/2026, o gabinete tem 23 pessoas: 22 comissionadas e 1 efetiva.",
+        imagens: [{ arquivo: "02-exportacao-camilo-pessoal.png", alt: "Relatório exportado pelo Senado: gabinete do senador Camilo Santana com 23 pessoas, sendo 22 comissionadas e 1 efetiva" }],
       },
     ],
     argumento: "Em 18/11/2026, o Senadados comparou a tela com a exportação nos 81 gabinetes, nos três tipos de vínculo que as duas publicam: em 80 elas concordavam e neste não. Essa contagem não foi refeita desde então.",
