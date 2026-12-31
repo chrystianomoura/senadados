@@ -401,6 +401,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Alternativas descartadas:** manter as páginas de exploração "por histórico" (o git não as tem ainda, mas as decisões já registram o raciocínio); um único documento grande (difícil de manter coerente).
 - **Status:** aceita.
 - **Exceção (04/12/2026):** a pasta `.github/` não tem `README.md` próprio. O GitHub mostra um `README.md` de `.github/` no lugar do README da raiz, na página do repositório, e isso escondeu o README principal de 03 a 04/12/2026. A explicação da rotina fica em `.github/workflows/README.md`.
+- **Atualização (31/12/2026, do mantenedor):** o item (4) passa a valer para as **pastas principais**. Uma subpasta é explicada no `README.md` da pasta de cima quando o nome não basta. **Por quê:** nomes como `src` e `tests` se explicam sozinhos, e um README a mais é outro texto para manter em dia. **Descartado:** criar um README em cada subpasta.
 
 ## D033: Coleta local que só grava quem está em exercício
 

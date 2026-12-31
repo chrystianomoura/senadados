@@ -22,6 +22,8 @@ Leia nesta ordem se for a primeira vez no projeto.
 | [../web/README.md](../web/README.md) | O site: como rodar, as páginas e de onde cada arquivo vem |
 | [../.github/workflows/README.md](../.github/workflows/README.md) | A atualização diária no GitHub Actions e os segredos que ela usa |
 
+A pasta [evidencias/](evidencias/) guarda as imagens de prova das divergências nos dados do Senado.
+
 ## Regra de manutenção
 
 Mudou o código ou uma regra? Atualize o documento afetado **no mesmo commit**. Decisões não são apagadas: marcam-se como substituídas ([decisoes.md](decisoes.md)).
