@@ -12,7 +12,7 @@ import path from "node:path";
 
 import { RAIZ, lerJson, navegador, relatorio, servidor } from "./chrome.mjs";
 import { conferirOutras, lerOutras, mutacoesOutras } from "./outras.mjs";
-import { conferirTela, lerTela, mutacoes } from "./tela.mjs";
+import { conferirTela, lerTela, mutacoes, mostraDeAgora } from "./tela.mjs";
 
 const LARGURAS = (process.env.LARGURAS ?? "320,375,430,768,1024,1280,1920").split(",").map(Number);
 const AMOSTRA = Number(process.env.AMOSTRA ?? 0);
@@ -167,8 +167,8 @@ const mudancasNosDados = [
   ["um mês da verba", (q, ano) => q.cota?.anos.find((a) => a.ano === ano)?.meses[0], (m) => { m.total_centavos += GRANDE; }],
   ["uma categoria", (q, ano) => q.cota?.anos.find((a) => a.ano === ano)?.categorias[0], (c) => { c.total_centavos += GRANDE; }],
   ["uma empresa", (q, ano) => q.fornecedores?.anos.find((a) => a.ano === ano)?.empresas[0], (e) => { e.total_centavos += GRANDE; }],
-  ["o endereço do gabinete", (q, ano) => (ano === anoDosDados && q.contato?.endereco ? q.contato : null), (c) => { c.endereco += "x"; }],
-  ["o salário em um centavo", (q, ano) => (q.salario?.ano === ano ? q.salario : null), (x) => { x.basica_centavos += 1; }],
+  ["o endereço do gabinete", (q, ano) => (mostraDeAgora(q, ano, anoDosDados) && q.contato?.endereco ? q.contato : null), (c) => { c.endereco += "x"; }],
+  ["o salário em um centavo", (q, ano) => (q.salario && (mostraDeAgora(q, ano, anoDosDados) || q.salario.ano === ano) ? q.salario : null), (x) => { x.basica_centavos += 1; }],
   ["um mês de moradia", (q, ano) => q.moradia?.anos.find((a) => a.ano === ano)?.meses[0], (m) => { m.auxilio_moradia = !m.auxilio_moradia; }],
   ["o fim do mandato", (q) => q.quem_e?.mandato, (m) => { m.fim += 1; }],
 ];
@@ -197,8 +197,9 @@ function comparaPerfil(caminho, slug, v) {
   if (v.credito !== credito) erro(`crédito da foto: tela "${v.credito}", dado "${credito}"`);
 
   const cota = p.cota?.anos.find((a) => a.ano === ano) ?? null;
-  const salario = p.salario?.ano === ano ? p.salario : null;
-  const equipe = p.equipe?.ano === ano ? p.equipe : null;
+  const deAgora = mostraDeAgora(p, ano, anoDosDados);
+  const salario = p.salario && (deAgora || p.salario.ano === ano) ? p.salario : null;
+  const equipe = p.equipe && (deAgora || p.equipe.ano === ano) ? p.equipe : null;
   const moradia = p.moradia?.anos.find((a) => a.ano === ano) ?? null;
   const forn = p.fornecedores?.anos.find((a) => a.ano === ano) ?? null;
 
@@ -229,11 +230,11 @@ function comparaPerfil(caminho, slug, v) {
       if (!v.cartoes.Moradia?.includes(`${rotulo}: ${esperado}`)) erro(`moradia, ${rotulo}: esperado "${esperado}"`);
     }
   } else if (v.cartoes.Moradia) erro("cartão de moradia sem dado");
-  for (const [id, tem] of [["q1", salario], ["q2", cota], ["q5", equipe || (ano === anoDosDados && p.contato)], ["q7", moradia]])
+  for (const [id, tem] of [["q1", salario], ["q2", cota], ["q5", equipe || (deAgora && p.contato)], ["q7", moradia]])
     if (Boolean(tem) !== v.guias.includes(id)) erro(`guia ${id} ${tem ? "sumiu" : "aparece sem dado"}`);
   if (p.contato?.email) {
     const mostra = v.texto.replace(/\s/g, "").includes(p.contato.email);
-    if (mostra !== (ano === anoDosDados)) erro(`e-mail do gabinete ${mostra ? "aparece em ano errado" : "sumiu"}`);
+    if (mostra !== deAgora) erro(`e-mail do gabinete ${mostra ? "aparece em ano errado" : "sumiu"}`);
   }
   // tudo o que o perfil mostra, sem tolerância (tela.mjs)
   for (const e of conferirTela(p, ano, v.tela, { dataReferencia: meta.data_referencia, anoDosDados })) erro(e);

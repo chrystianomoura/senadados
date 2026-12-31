@@ -55,6 +55,14 @@ export function lerTela() {
 }
 
 // --- regras de exibição, escritas de novo -------------------------------------------------------------------------
+/**
+ * Salário, equipe e contato valem agora: aparecem no ano dos dados e, quando a verba dele ainda não tem dois meses,
+ * também na página do ano anterior, que é a que abre (D067).
+ */
+export function mostraDeAgora(p, ano, anoDosDados) {
+  const meses = (a) => p.cota?.anos.find((x) => x.ano === a)?.meses.length;
+  return ano === anoDosDados || (ano === anoDosDados - 1 && (meses(anoDosDados) ?? 0) < 2 && meses(ano) !== undefined);
+}
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const nomeMes = (m) => MESES[m - 1];
 // O sinal vem antes do "R$" por inteiro ("-R$ 1.600,15") e depois dele em milhares ("R$ -2 mil"): os dois contam.
@@ -99,10 +107,11 @@ export function conferirTela(p, ano, v, { dataReferencia, anoDosDados }) {
   };
 
   const cota = p.cota?.anos.find((a) => a.ano === ano) ?? null;
-  const salario = p.salario?.ano === ano ? p.salario : null;
+  const deAgora = mostraDeAgora(p, ano, anoDosDados);
+  const salario = p.salario && (deAgora || p.salario.ano === ano) ? p.salario : null;
   const moradia = p.moradia?.anos.find((a) => a.ano === ano) ?? null;
   const forn = p.fornecedores?.anos.find((a) => a.ano === ano) ?? null;
-  const contato = ano === anoDosDados ? p.contato : null;
+  const contato = deAgora ? p.contato : null;
 
   // identificação e data
   igual("mandato no cartão", v.ficha.Mandato ?? null, p.quem_e?.mandato ? `${p.quem_e.mandato.inicio} a ${p.quem_e.mandato.fim}` : null);
@@ -123,7 +132,7 @@ export function conferirTela(p, ano, v, { dataReferencia, anoDosDados }) {
     valor("salário no cartão do senador", cheio, v.ficha["Salário"], salario.basica_centavos);
     const c = v.cartoes["Salário por mês"];
     valor("salário no resumo", cheio, c?.n, salario.basica_centavos);
-    igual("mês do salário no resumo", c?.s[0], `salário-base de ${mes}.`);
+    igual("mês do salário no resumo", c?.s[0], `salário-base de ${mes}${salario.ano === ano ? "" : ` de ${salario.ano}`}.`);
     valor("salário depois dos descontos no resumo", cheio, c?.s[1], salario.liquida_centavos);
     igual("resposta da guia do salário", v.q1.resposta, v.cartoes["Salário por mês"]?.n);
   } else {
