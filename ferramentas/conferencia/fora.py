@@ -94,13 +94,10 @@ def main() -> int:
     for n in notas:
         print(f"nota: {n}")
     if "--mutacoes" in sys.argv:
-        moradia = next(r for r in resumo if r["verificacao"] == "moradia")
-        com_moradia = next(p for p in perfis if tem(p, "moradia", moradia["ano"]))
-        com_salario = next(p for p in perfis if p.get("salario"))
-
-        def resumo_mexido(f):
+        # Nenhum estrago depende de haver pendente ou oculto no dia: num dia sem nenhum, o teste tem de rodar.
+        def moradia_mexida(f):
             r = copy.deepcopy(resumo)
-            f(r)
+            f(next(x for x in r if x["verificacao"] == "moradia"))
             return r, perfis
 
         def perfil_sem(campo, quem):
@@ -112,25 +109,27 @@ def main() -> int:
         mutacoes = [
             (
                 "um idêntico a mais",
-                lambda: resumo_mexido(lambda r: r[0].update(identicos=r[0]["identicos"] + 1)),
+                lambda: moradia_mexida(lambda x: x.update(identicos=x["identicos"] + 1)),
             ),
             (
-                "um pendente a menos",
-                lambda: resumo_mexido(
-                    lambda r: next(x for x in r if x["pendentes"]).update(pendentes=0)
+                "um idêntico virou pendente",
+                lambda: moradia_mexida(
+                    lambda x: x.update(identicos=x["identicos"] - 1, pendentes=x["pendentes"] + 1)
                 ),
             ),
             (
-                "oculto virou explicado",
-                lambda: resumo_mexido(
-                    lambda r: next(x for x in r if x["ocultos"]).update(
-                        ocultos=0, explicados=next(x for x in r if x["ocultos"])["explicados"] + 1
-                    )
-                ),
+                "um oculto a mais",
+                lambda: moradia_mexida(lambda x: x.update(ocultos=x["ocultos"] + 1)),
             ),
-            ("moradia sumiu de um senador", lambda: perfil_sem("moradia", com_moradia)),
-            ("salário sumiu de um senador", lambda: perfil_sem("salario", com_salario)),
         ]
+        # um dado que o freio escondeu de todos não tem de quem sumir
+        for nome, campo in (("moradia", "moradia"), ("salário", "salario")):
+            if quem := next((p for p in perfis if p.get(campo)), None):
+                mutacoes.append(
+                    (f"{nome} sumiu de um senador", lambda c=campo, q=quem: perfil_sem(c, q))
+                )
+            else:
+                print(f"aviso: nenhum senador tem {nome}")
         acusadas = 0
         for nome, faz in mutacoes:
             r, ps = faz()
