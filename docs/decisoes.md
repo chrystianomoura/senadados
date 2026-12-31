@@ -11,7 +11,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 
 ## Índice
 
-| # | Decisão | Situação em 04/12/2026 |
+| # | Decisão | Situação em 31/12/2026 |
 |---|---|---|
 | D001 | Python para pipeline, análise e API | Vale |
 | D002 | PostgreSQL no Neon como banco | Vale |
@@ -79,6 +79,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D064 | Falha de um senador na cota e na equipe: retentativa mais paciente agora, isolamento adiado | Aceita em parte (09/12/2026; retentativa feita, isolamento adiado com gatilho) |
 | D065 | Folha suplementar de 13º e diárias não esconde o salário | Aceita (28/12/2026; do mantenedor) |
 | D066 | Despertador da rotina diária na Cloudflare | Aceita (28/12/2026; do mantenedor). Horário mudado para 3h43 em 29/12/2026 |
+| D067 | A virada do ano e a troca de legislatura | Aceita (31/12/2026; do mantenedor). Falta planejar a troca de fevereiro de 2027 |
 
 ---
 
@@ -113,6 +114,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Status:** aceita.
 - **Atualização (30/11/2026), antes de publicar:** a documentação oficial passou a recomendar os **Workers** (arquivos estáticos) para sites novos. O mantenedor **manteve o Pages**. **Por quê:** o endereço do Pages leva o nome do projeto (`<nome>.pages.dev`), enquanto o dos Workers levaria também o nome da conta, que é de outra marca; e não foi encontrada data para o fim do Pages. Limites do plano gratuito lidos nesse dia nas páginas oficiais: 20.000 arquivos por site, 25 MiB por arquivo, 100 regras no `_headers`, 500 builds por mês, e visitas a páginas prontas gratuitas e sem limite. Em 30/11, o site gerado tinha 995 arquivos, o maior com menos de 0,3 MiB. **Descartado:** Workers com arquivos estáticos (também gratuito; fica como caminho de migração se o Pages for descontinuado).
 - **Atualização (03/12/2026), no dia da publicação:** limites do plano gratuito **relidos nas páginas oficiais** (`developers.cloudflare.com/pages/platform/limits/`, revisada em 28/11/2026, e `/pages/functions/pricing/`, revisada em 03/12/2026), sem mudança: 20.000 arquivos por site, 25 MiB por arquivo, 100 regras no `_headers` (até 2.000 caracteres por linha), 500 builds por mês (um por vez, até 20 minutos), e visitas a páginas prontas **gratuitas e sem limite** (só as Functions, que o site não usa, contam na cota diária). Novos: cada publicação fica guardada por 30 dias, e as 100 mais recentes e a que está no ar ficam sempre; numa conta nova, a Cloudflare limita a criação de projetos nas primeiras 48 horas. O site de 03/12 tem 1.004 arquivos, o maior com 0,29 MiB, e o `_headers` tem 2 regras, com a linha mais longa de 281 caracteres. **Não verificado:** se a página de planos pede cartão para o plano gratuito.
+- **Atualização (31/12/2026):** a publicação deixou de ser à mão: a rotina diária gera e publica o site desde 04/12/2026 ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
 
 ## D004: FastAPI no Render, e o site não depende dela
 
@@ -148,6 +150,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Decisão:** mostrar apenas quantidades e custos agregados, nunca nomes de assessores.
 - **Por quê:** são pessoas comuns, não os agentes políticos que o projeto fiscaliza. Reduz risco com a LGPD.
 - **Status:** aceita.
+- **Atualização (31/12/2026):** o site mostra só **quantidades** de pessoas. Os custos agregados saíram com a [D025](#d025-só-o-comprovado-a-prova-real).
 
 ## D008: Pessoas físicas agrupadas e CPF nunca exibido
 
@@ -338,6 +341,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Limite:** todos vêm do mesmo sistema (o Sistema Cotas, da Secretaria de Finanças, Orçamento e Contabilidade). Provam a consistência e a origem, não a independência.
 - **Fora do Senado:** o Internet Archive acusa uma cópia do CSV de 2024, mas não consegui listar nem ler as cópias (**a testar**). O TSE serviria só para identidade (versão 3). O Portal da Transparência do Governo Federal não mostrou sinal de cobrir a cota por senador (*não verificado*).
 - **Status:** aceita; testes pendentes.
+- **Atualização (31/12/2026):** os testes pendentes viraram as verificações automáticas (D035 em diante) e a leitura do portal (P05, [D057](#d057-prova-dos-dados-promessas-escritas-primeiro-e-um-teste-para-cada-uma)). A cópia no Internet Archive não foi testada.
 
 ## D028: Gastos fora da cota e moradia entram, só provados
 
@@ -573,6 +577,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Custo:** com só agregados não dá para mostrar a nota individual sem recarregar o banco com outra carga.
 - **Status:** aceita (19/11/2026). Aplicada na produção no mesmo dia, depois do ensaio numa branch; a atualização diária automática ainda não existe.
 - **Atualização (19/11/2026):** a migração 003 acrescenta `publico.moradia_verificada` (quem teve a moradia provada, mesmo sem mês de uso). `moradia_meses` só tem linha de quem usou algum benefício, e sem a nova tabela "não usou" e "não provado" não se distinguiam. Foi descoberto ao escrever o exportador dos dados do site ([D044](#d044-site-antes-da-api-com-dados-em-arquivos-json-gerados-do-esquema-público)). Ensaiada numa branch e **aplicada na produção em 19/11/2026**, com o OK do mantenedor: `sd_leitura` lê as 77 linhas e é negado em escrever, e `sd_carga` é negado em `UPDATE`; nenhum mês de moradia ficou sem prova; o exportador rodou contra a produção e gerou os mesmos 84 arquivos do ensaio, exceto a hora da carga.
+- **Atualização (31/12/2026):** a atualização diária automática existe desde 04/12/2026 ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
 
 ## D043: Migrações em SQL puro, driver psycopg e carga que ensaia antes de gravar
 
@@ -594,6 +599,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Ainda não feito:** a **atualização diária automática** (GitHub Actions, que guardaria as URLs como segredos do repositório) e a API, que vai ler com o papel `sd_leitura`.
 - **Descartado:** ORM e Alembic (complexidade sem ganho para 2 migrações); asyncpg (não há necessidade de assincronia); views para o resumo (menos testáveis).
 - **Status:** aceita e aplicada. Falta a atualização diária automática.
+- **Atualização (31/12/2026):** a atualização diária automática existe desde 04/12/2026 ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
 
 ## D044: Site antes da API, com dados em arquivos JSON gerados do esquema público
 
@@ -645,6 +651,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
   - **Peso das fotos (medido em 23/11/2026):** 81 arquivos JPEG de 480 por 600, 23,2 MB no total, média de 287 KB, mediana de 253 KB, quatro com mais de 1,2 MB. A lista mostra cada uma com 84 pontos de largura e o mosaico da home baixa 12 de uma vez. O Senado as serve com `cache-control: max-age=600`, não aceita parâmetro de tamanho e não entrega WebP. Opções: **(a) sem copiar:** `preconnect` ao endereço do Senado, menos fotos no mosaico em tela pequena ou com economia de dados, e reservar o espaço da imagem; **(b) copiar e reduzir** as fotos (uns 15 KB cada em WebP), que resolve o peso; **(c) redimensionar na hora no Cloudflare**, que exige conferir os limites do plano gratuito (não verificado). Escolhida a (b), na D047.
   - **Escolhida a opção (b)** pelo mantenedor em 23/11/2026: ver a [D047](#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow).
 - **Prévia (20/11/2026):** o mantenedor viu as fotos no perfil e na lista dos 81 senadores, com o endereço oficial preenchido **só nos arquivos locais de teste** (a verificação "perfil" ainda não existe, e o exportador apaga esse preenchimento na próxima execução). As imagens têm 480 por 600 pontos, na proporção 4 por 5, e cabem na caixa do perfil sem corte. A página mostra as iniciais no lugar de uma foto que não carrega. **Em aberto, decisão do mantenedor:** a lista de senadores mostra a foto (como na prévia) ou só as iniciais (como decidido acima, por causa do peso: 22 MB para as 81, mesmo carregando só as que aparecem na tela).
+- **Atualização (31/12/2026):** o canal para reportar erros citado nos limites não foi feito ([D053](#d053-sem-canal-para-reportar-erro-nem-registro-de-correções)).
 
 ## D046: Site em Next.js 16 com exportação estática, fontes hospedadas e testes com Vitest
 
@@ -686,6 +693,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Atualização (30/11/2026): empresas com o mesmo nome.** Nas listas de empresas (perfil e comparação), cada linha é identificada pelo **CNPJ**; quando o mesmo nome se repete na lista, aparece embaixo dele "Registro (CNPJ) terminado em ...", e o texto "De onde vem este número" diz que cada CNPJ conta como uma empresa. **Por quê:** o código identificava a linha pelo nome, o que gerava erro no navegador, e a pessoa podia achar que a linha estava repetida. Em 30/11/2026, nos dados de 23/11, eram 5 casos entre 1.435 linhas de empresas, em 4 senadores, todos com a mesma raiz de CNPJ. Os números não mudam.
 - **Atualização (30/11/2026, a pedido do mantenedor):** a abertura da página inicial deixava de caber em telas de até 340 pontos (saía cortada à direita); agora encolhe, e os itens compridos quebram em duas linhas. O **"De onde vem este número"** ganhou área de toque maior (de 22 para 34 pontos de altura), com o mesmo desenho.
 - **Atualização (04/12/2026): as fontes passam pelo `next/font`.** Os arquivos continuam os mesmos dos pacotes do Fontsource (só o subconjunto latino, que cobre o português e todos os nomes dos dados), mas agora são carregados pelo `next/font/local`, que vem com o Next.js: ele pede as fontes logo no começo da página e cria uma fonte reserva com as mesmas medidas. Antes, o texto aparecia com a fonte do sistema e mudava de largura quando a fonte chegava, e isso movia o conteúdo ("Verificações" e "Sobre os dados" tiravam 90 em desempenho no site publicado). Nenhum pacote novo; continua sem pedido a outro endereço.
+- **Atualização (31/12/2026):** a página "Sobre os dados" traz a frase da auditoria desde 30/11/2026; a pendência acima está resolvida.
 
 ## D047: Cópias reduzidas das fotos oficiais, com Pillow
 
@@ -699,6 +707,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Descartado:** só `preconnect` e menos fotos no mosaico (ajuda, mas não reduz o peso de cada foto); redimensionar na hora no Cloudflare (os limites do plano gratuito não foram verificados).
 - **Pendente:** rodar este passo faz parte do build do site; ele ainda não está na rotina diária (que não existe).
 - **Status:** aceita.
+- **Atualização (31/12/2026):** o passo das fotos faz parte da rotina diária desde 04/12/2026 ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
 
 ## D048: Só o ano atual e o anterior, com troca de ano na página do senador
 
@@ -859,6 +868,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Atualização (31/12/2026):** "nome não está na folha" deixou de contar no freio ([D067](#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
 - **Status:** aceita.
 - **Resultado (03/12/2026, com o OK do mantenedor):** coleta, limpeza, verificações e carga na Neon com os dados do dia. **Salário** (folha de 11/2026): 77 passam e 4 falham, todos fatos do Senado (3 com folha suplementar com valores e 1 "desligado"), então **0 contam para o freio**; antes da D058 seriam 4,9%, a um caso de esconder o salário de todos. **Guarda:** leu o banco de verdade (81 senadores no ar, todos continuam) e só achou perda na moradia de 2026, em 2 senadores que viraram pendentes, abaixo do limite; a carga foi gravada. Um segundo ensaio logo depois não achou perda nenhuma, e a soma da verba de 2026 é a mesma no banco local e na nuvem (R$ 27.531.860,25).
+- **Atualização (31/12/2026):** a rotina diária existe e para quando a carga recusa ([D059](#d059-atualização-diária-no-github-actions-com-registro-no-git)).
 
 ## D059: Atualização diária no GitHub Actions, com registro no git
 
@@ -884,6 +894,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Resultado (04/12/2026):** depois do merge, a rotina foi rodada à mão com "publicar". Gravou na Neon os dados de 04/12/2026 (guarda sem queda), passou nas conferências com 0 erros (`privacidade.py`, `site.py`, `brutos.py`, `dados.py` e `paginas.mjs`, com 154 perfis comparados com os dados), publicou em senadados.pages.dev e gravou a primeira linha de `data/atualizacoes.md`, num commit do `github-actions[bot]`. Tudo em 8min21s. A partir daí, roda sozinha às 7h17.
 - **Ajuste (04/12/2026):** na primeira manhã, a execução agendada das 7h17 **não aconteceu** (nenhuma execução "schedule" no histórico do GitHub). O agendamento usava o fuso escrito (`timezone: America/Sao_Paulo`); passou a ser em UTC, `17 10 * * *`, que é 7h17 em Brasília, sem horário de verão desde 2019. A causa exata não foi confirmada; o horário em UTC é o formato que o GitHub documenta há mais tempo.
 - **Ajuste (07/12/2026):** em 05 e 06/12 a execução das 7h17 só começou por volta das 15h45 (atraso do GitHub, causa não confirmada). A rotina passou para **0h43 de Brasília** (`43 3 * * *`), para o atraso caber antes da manhã, com uma **reserva às 12h43** (`43 15 * * *`) que só roda se o dia ainda não tiver "Publicado" em `data/atualizacoes.md` (job `decidir`). Um job `aviso` comenta, a cada execução de verdade, na issue "Aviso da atualização diária" (atribuída ao dono, que recebe e-mail e notificação) se atualizou ou não e a que horas. Custo: repositório público, minutos do Actions gratuitos; a reserva, quando não precisa rodar, dura segundos.
+- **Atualização (31/12/2026):** a rotina hoje começa às **3h43 de Brasília**, pedida por um despertador na Cloudflare, com os horários do GitHub de reserva ([D066](#d066-despertador-da-rotina-diária-na-cloudflare)). Os horários de 7h17 e 0h43 acima são históricos.
 
 ## D060: Licença MIT para o código e CC BY 4.0 para os textos
 

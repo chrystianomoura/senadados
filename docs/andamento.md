@@ -40,7 +40,7 @@ Apague esta seção quando todas estiverem resolvidas.
 4. **Frases fixas sobre 2026** em `web/src/lib/divergencias.ts`: rever em janeiro se continuam corretas.
 5. **Segurança no GitHub:** a `main` não tem proteção, e a busca de segredos, o bloqueio no push e o Dependabot estão desligados. Ao proteger a `main`, o robô precisa continuar gravando nela.
 6. **Pillow 13.0.0:** há um aviso moderado (GHSA-rr9w-vmjp-9cg9) numa função que o projeto não usa (`ImageMath`), e não havia versão nova em 31/12.
-7. **Segunda revisão dos documentos, depois do release:** conferir contra o código o que não foi relido em 31/12 (seções históricas do andamento, histórico das verificações, decisões e textos das telas). Os prints das divergências são de 28/12; refazê-los é opcional.
+7. **Prints das divergências:** são de 28/12/2026; refazê-los é opcional. A segunda revisão dos documentos foi feita em 31/12, depois do release; o histórico das verificações ficou como registro, sem conferência nova.
 
 **Resolvida em 31/12:** as 6 diferenças na verba entre o site e o portal (P05, 28 e 29/12). A rotina rodava antes de o Senado gerar o arquivo do dia; em 30 e 31/12 o P05 passou com 0 diferenças.
 
@@ -49,7 +49,7 @@ Apague esta seção quando todas estiverem resolvidas.
 - **Todo dia, às 3h43** (o despertador da Cloudflare pede a execução; o GitHub tem dois horários de reserva, que atrasam horas e não fazem nada se o dia já foi publicado): a rotina baixa os dados, verifica, grava no banco, gera o site, confere e publica. Se algo falha, nada é publicado e o site continua com os dados do dia anterior (falha fechada); a linha do dia em `data/atualizacoes.md` diz em que etapa parou.
 - **Quem sai do mandato sai do site, e quem entra aparece**, pela lista oficial do Senado (D026), sem mexer no código.
 - **A virada do ano é automática:** o site mostra o ano atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)), e as conferências leem o ano dos próprios dados.
-- **Casos que o Senado resolve sozinho, acompanhados pela rotina:** os 3 pendentes da moradia de 2026 (Esperidião Amin, Flávio Arns e Sargento Reginauro; o dado fica de fora só para os três), a equipe de 1 gabinete e o salário de 4 senadores. A investigação de cada um está em [Limites conhecidos](#limites-conhecidos).
+- **Casos que o Senado resolve sozinho, acompanhados pela rotina:** nos dados de 31/12/2026, a moradia de 4 senadores está pendente, a equipe de 3 gabinetes e o salário de 3 senadores ficam ocultos, e 1 telefone diverge. O dado fica de fora só para quem não passou. Os números de cada dia estão na página "Verificações" do site.
 
 ## Para quem quiser continuar
 
@@ -174,6 +174,7 @@ Não são tarefas abertas: são limites da versão 1, escritos para ninguém ser
   - **Causa: não verificada.** Há duas leituras possíveis, e os dados públicos de hoje não separam uma da outra: (a) os três deixaram de receber o auxílio em dezembro, e a lista está à frente da página mensal; (b) a lista do mês não registra o auxílio de quem o recebe há mais tempo. A regra atual (pendente, o dado fica de fora só para os três) já trata os dois casos sem mostrar nada errado.
   - **Como saber:** quando a página mensal publicar dezembro de 2026 (começo de janeiro), se ela disser "Não utilizou" para os três, vale a leitura (a), e a verificação passa sozinha; se disser "Utilizou", vale a (b), e a lista do mês deixa de ser uma fonte confiável para o auxílio. Os números são de uma coleta; a investigação não baixou nada de novo do Senado.
 - **Salário, 3 de fora (28/12/2026, folha de dezembro):** um com outros valores na folha suplementar, um com valor não positivo na folha normal e um que o portal informa como desligado ([D065](decisoes.md#d065-folha-suplementar-de-13º-e-diárias-não-esconde-o-salário)). O salário aparece para 78 de 81.
+- **Situação em 31/12/2026 (publicada no site):** salário para 78 de 81, equipe para 78, moradia de 2026 para 77 (4 pendentes) e telefones para 80. Os três itens acima são o registro das datas em que foram investigados; os casos de hoje não foram investigados um a um.
 - **Equipe e salário de 2025:** ficam de fora. As provas atuais não passam para o ano anterior ([D049](decisoes.md#d049-moradia-do-ano-anterior-com-três-fontes)).
 - **Anos de 2008 a 2024:** deixaram de ser processados ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)); as medições antigas ficam como registro histórico.
 
