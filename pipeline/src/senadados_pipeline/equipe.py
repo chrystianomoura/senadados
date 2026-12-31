@@ -89,13 +89,19 @@ def aggregate_gabinetes(servers) -> list[dict]:
 def fetch_pessoal(
     client: httpx.Client, codes: Iterable[int], year: int, *, workers: int = 8
 ) -> dict[str, list]:
-    """O bloco `pessoal` do resumo de cada senador, como o Senado publica."""
+    """O bloco `pessoal` do resumo de cada senador, como o Senado publica.
+
+    Resumo vazio (`data: []`, possível no começo do ano ou logo depois de uma posse) vale `None`:
+    é a falha daquele senador, contada no freio, e não da coleta inteira.
+    """
     codes = list(codes)
 
     def one(code: int):
         payload = get_json(client, f"/senadores/{code}/recursos-utilizados?ano={year}")
         data = payload.get("data") if isinstance(payload, dict) else None
-        if not isinstance(data, list) or not data or "pessoal" not in data[0]:
+        if data == []:
+            return str(code), None
+        if not isinstance(data, list) or "pessoal" not in data[0]:
             raise ColetaError(f"o resumo do senador {code} veio em formato inesperado")
         return str(code), data[0]["pessoal"]
 
@@ -200,6 +206,8 @@ def resumo_gabinete(pessoal) -> tuple[int, dict[str, int]]:
 
 def compare_equipe(cod_senador: int, year: int, pessoal, listed: dict[str, int] | None) -> Result:
     """Compara a equipe do resumo com a lista de servidores (`listed`: vínculo -> pessoas)."""
+    if pessoal is None:
+        return Result(cod_senador, year, None, None, UNEXPLAINED, "o resumo do ano veio vazio")
     try:
         total, by_link = resumo_gabinete(pessoal)
     except VerificacaoError as error:
