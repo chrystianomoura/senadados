@@ -217,7 +217,7 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 | **Pipeline e prova real** | Concluída: coleta, limpeza e verificações automáticas |
 | **Banco na nuvem** | Concluída: dados provados no Neon, com permissões mínimas |
 | **Versão 1** | **Entregue em 04/12/2026:** site no ar, atualização diária, prova dos dados e relatório público |
-| **Versão 1.1** | **28/12/2026:** salário não some mais por 13º ou diárias pagos à parte, e a atualização passa a começar no horário |
+| **Versão 1.1** | **31/12/2026:** salário não some mais por 13º ou diárias pagos à parte, a atualização passa a começar no horário e o projeto fica preparado para a virada do ano |
 | **API** | Não feita; fica para uma versão futura, sem data prevista |
 | **Ideias para depois** | Atuação parlamentar (votações, projetos e comissões) e outras fontes públicas, como o TSE. É uma intenção, não uma promessa |
 
