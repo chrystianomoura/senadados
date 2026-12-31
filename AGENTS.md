@@ -8,7 +8,7 @@ Instruções para qualquer agente (humano ou de IA) que trabalhe neste repositó
 
 **Escopo de pessoas:** só os **senadores em exercício**, pela lista oficial do Senado (D026). Quem sai do mandato sai do site.
 
-**Estado atual (28/12/2026): versão 1.1** (a versão 1 foi entregue em 04/12). O resumo do que existe, o teste final e como o projeto segue sozinho estão em [docs/andamento.md](docs/andamento.md). **Quem for continuar começa por [Para quem quiser continuar](docs/andamento.md#para-quem-quiser-continuar)**, que diz onde as coisas estão e os cuidados.
+**Estado atual (31/12/2026): versão 1.1** (a versão 1 foi entregue em 04/12). O resumo do que existe, o teste final e como o projeto segue sozinho estão em [docs/andamento.md](docs/andamento.md). **Quem for continuar começa por [Para quem quiser continuar](docs/andamento.md#para-quem-quiser-continuar)**, que diz onde as coisas estão e os cuidados.
 
 | Parte | Situação |
 |---|---|

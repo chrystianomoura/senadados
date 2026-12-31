@@ -77,6 +77,20 @@ def coberto(campo: str, cobertos: dict[str, str]) -> bool:
     return any(c.startswith(campo) and c[len(campo)] in ".[" for c in cobertos)
 
 
+def bloco_vazio_em_todos(linha: str, campos: set[str]) -> bool:
+    """O campo da linha fica dentro de um bloco que hoje está nulo, ou de uma lista vazia, em todos os arquivos.
+
+    Acontece quando o freio esconde um dado de todos, ou quando não há motivo nenhum em "Verificações". Não é
+    linha sobrando. Basta um arquivo com o bloco preenchido para o campo voltar a ser exigido.
+    """
+    return any(
+        linha.startswith(bloco)
+        and linha[len(bloco)] in ".["
+        and not any(c != bloco and c.startswith(bloco) and c[len(bloco)] in ".[" for c in campos)
+        for bloco in campos
+    )
+
+
 def conferir(campos: set[str], cobertos: dict[str, str]) -> list[str]:
     erros = []
     for campo in sorted(campos):
@@ -86,7 +100,7 @@ def conferir(campos: set[str], cobertos: dict[str, str]) -> list[str]:
         if not coberto(campo, cobertos):
             erros.append(f"campo sem linha no manifesto: {campo}")
     for c, dado in cobertos.items():
-        if c not in campos:
+        if c not in campos and not bloco_vazio_em_todos(c, campos):
             erros.append(f"linha do manifesto ({dado}) aponta para um campo que não existe: {c}")
     return erros
 
@@ -102,7 +116,7 @@ def main() -> int:
             "campo novo nos dados": (campos | {"perfil:salario.bruta_centavos"}, cobertos),
             "linha tirada do manifesto": (
                 campos,
-                {k: v for k, v in cobertos.items() if k != "perfil:equipe.pessoas"},
+                {k: v for k, v in cobertos.items() if k != "perfil:nome"},
             ),
             "linha que aponta para campo que não existe": (
                 campos,

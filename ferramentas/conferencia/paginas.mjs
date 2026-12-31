@@ -12,7 +12,7 @@ import path from "node:path";
 
 import { RAIZ, lerJson, navegador, relatorio, servidor } from "./chrome.mjs";
 import { conferirOutras, lerOutras, mutacoesOutras } from "./outras.mjs";
-import { conferirTela, lerTela, mutacoes } from "./tela.mjs";
+import { conferirTela, lerTela, mutacoes, mostraDeAgora } from "./tela.mjs";
 
 const LARGURAS = (process.env.LARGURAS ?? "320,375,430,768,1024,1280,1920").split(",").map(Number);
 const AMOSTRA = Number(process.env.AMOSTRA ?? 0);
@@ -157,7 +157,9 @@ function perfilCompleto(p, ano) {
       p.contato?.telefones.length && p.contato.email && p.moradia?.anos.some((a) => a.ano === ano),
   );
 }
-let amostraCompleta = null;
+// Os perfis lidos, para estragar de propósito no fim: os que têm todos os blocos vão na frente. Na virada do ano
+// nenhum tem todos, e cada estrago procura a página que tem o dado dele.
+const amostras = [];
 
 /** Dados estragados de propósito em cada perfil (R$ 50 mil, ou um centavo no salário): a tela tem de acusar. */
 const GRANDE = 5_000_000;
@@ -165,8 +167,8 @@ const mudancasNosDados = [
   ["um mês da verba", (q, ano) => q.cota?.anos.find((a) => a.ano === ano)?.meses[0], (m) => { m.total_centavos += GRANDE; }],
   ["uma categoria", (q, ano) => q.cota?.anos.find((a) => a.ano === ano)?.categorias[0], (c) => { c.total_centavos += GRANDE; }],
   ["uma empresa", (q, ano) => q.fornecedores?.anos.find((a) => a.ano === ano)?.empresas[0], (e) => { e.total_centavos += GRANDE; }],
-  ["o endereço do gabinete", (q, ano) => (ano === anoDosDados && q.contato?.endereco ? q.contato : null), (c) => { c.endereco += "x"; }],
-  ["o salário em um centavo", (q, ano) => (q.salario?.ano === ano ? q.salario : null), (x) => { x.basica_centavos += 1; }],
+  ["o endereço do gabinete", (q, ano) => (mostraDeAgora(q, ano, anoDosDados) && q.contato?.endereco ? q.contato : null), (c) => { c.endereco += "x"; }],
+  ["o salário em um centavo", (q, ano) => (q.salario && (mostraDeAgora(q, ano, anoDosDados) || q.salario.ano === ano) ? q.salario : null), (x) => { x.basica_centavos += 1; }],
   ["um mês de moradia", (q, ano) => q.moradia?.anos.find((a) => a.ano === ano)?.meses[0], (m) => { m.auxilio_moradia = !m.auxilio_moradia; }],
   ["o fim do mandato", (q) => q.quem_e?.mandato, (m) => { m.fim += 1; }],
 ];
@@ -195,8 +197,9 @@ function comparaPerfil(caminho, slug, v) {
   if (v.credito !== credito) erro(`crédito da foto: tela "${v.credito}", dado "${credito}"`);
 
   const cota = p.cota?.anos.find((a) => a.ano === ano) ?? null;
-  const salario = p.salario?.ano === ano ? p.salario : null;
-  const equipe = p.equipe?.ano === ano ? p.equipe : null;
+  const deAgora = mostraDeAgora(p, ano, anoDosDados);
+  const salario = p.salario && (deAgora || p.salario.ano === ano) ? p.salario : null;
+  const equipe = p.equipe && (deAgora || p.equipe.ano === ano) ? p.equipe : null;
   const moradia = p.moradia?.anos.find((a) => a.ano === ano) ?? null;
   const forn = p.fornecedores?.anos.find((a) => a.ano === ano) ?? null;
 
@@ -227,11 +230,11 @@ function comparaPerfil(caminho, slug, v) {
       if (!v.cartoes.Moradia?.includes(`${rotulo}: ${esperado}`)) erro(`moradia, ${rotulo}: esperado "${esperado}"`);
     }
   } else if (v.cartoes.Moradia) erro("cartão de moradia sem dado");
-  for (const [id, tem] of [["q1", salario], ["q2", cota], ["q5", equipe || (ano === anoDosDados && p.contato)], ["q7", moradia]])
+  for (const [id, tem] of [["q1", salario], ["q2", cota], ["q5", equipe || (deAgora && p.contato)], ["q7", moradia]])
     if (Boolean(tem) !== v.guias.includes(id)) erro(`guia ${id} ${tem ? "sumiu" : "aparece sem dado"}`);
   if (p.contato?.email) {
     const mostra = v.texto.replace(/\s/g, "").includes(p.contato.email);
-    if (mostra !== (ano === anoDosDados)) erro(`e-mail do gabinete ${mostra ? "aparece em ano errado" : "sumiu"}`);
+    if (mostra !== deAgora) erro(`e-mail do gabinete ${mostra ? "aparece em ano errado" : "sumiu"}`);
   }
   // tudo o que o perfil mostra, sem tolerância (tela.mjs)
   for (const e of conferirTela(p, ano, v.tela, { dataReferencia: meta.data_referencia, anoDosDados })) erro(e);
@@ -244,7 +247,9 @@ function comparaPerfil(caminho, slug, v) {
     if (conferirTela(copia, ano, v.tela, { dataReferencia: meta.data_referencia, anoDosDados }).length) varredura.acusadas++;
     else erro(`a tela não acusou ${nome} estragado de propósito`);
   }
-  if (!amostraCompleta && ano === anoDosDados && perfilCompleto(p, ano)) amostraCompleta = { p, ano, tela: JSON.parse(JSON.stringify(v.tela)) };
+  const amostra = { p, ano, tela: v.tela };
+  if (ano === anoDosDados && perfilCompleto(p, ano)) amostras.unshift(amostra);
+  else amostras.push(amostra);
   return itens;
 }
 
@@ -288,17 +293,24 @@ try {
 // o teste sabe falhar: estraga de propósito o que a tela mostrou, de vários jeitos, e cada um tem de ser acusado
 let mutacoesAcusadas = 0;
 const todasMutacoes = mutacoes();
-if (!amostraCompleta) itens.push({ tipo: "aviso", onde: "mutações da tela", texto: "nenhum perfil completo na amostra para estragar de propósito" });
-else {
-  const { p, ano, tela } = amostraCompleta;
-  const base = conferirTela(p, ano, tela, { dataReferencia: meta.data_referencia, anoDosDados });
-  if (base.length) itens.push({ tipo: "erro", onde: "mutações da tela", texto: `o perfil de partida já tem diferenças: ${base[0]}` });
-  for (const [nome, estraga] of todasMutacoes) {
-    const copia = JSON.parse(JSON.stringify(tela));
-    try { estraga(copia); } catch (e) { itens.push({ tipo: "erro", onde: "mutações da tela", texto: `mutação "${nome}" não pôde ser aplicada: ${e.message}` }); continue; }
-    if (conferirTela(p, ano, copia, { dataReferencia: meta.data_referencia, anoDosDados }).length) mutacoesAcusadas++;
-    else itens.push({ tipo: "erro", onde: "mutações da tela", texto: `mutação não acusada: ${nome}` });
+let mutacoesFeitas = 0;
+const confere = ({ p, ano }, tela) => conferirTela(p, ano, tela, { dataReferencia: meta.data_referencia, anoDosDados });
+/** A primeira amostra, sem diferença de partida, em que o estrago muda alguma coisa; já estragada. */
+function estragada(estraga) {
+  for (const amostra of amostras) {
+    const copia = JSON.parse(JSON.stringify(amostra.tela));
+    try { estraga(copia); } catch { continue; }
+    if (JSON.stringify(copia) === JSON.stringify(amostra.tela) || confere(amostra, amostra.tela).length) continue;
+    return { amostra, copia };
   }
+  return null;
+}
+for (const [nome, estraga] of todasMutacoes) {
+  const alvo = estragada(estraga);
+  if (!alvo) { itens.push({ tipo: "aviso", onde: "mutações da tela", texto: `nenhum perfil da amostra tem o alvo de: ${nome}` }); continue; }
+  mutacoesFeitas++;
+  if (confere(alvo.amostra, alvo.copia).length) mutacoesAcusadas++;
+  else itens.push({ tipo: "erro", onde: "mutações da tela", texto: `mutação não acusada: ${nome}` });
 }
 // o mesmo para a página inicial, "Verificações" e "Sobre os dados" (outras.mjs)
 let outrasAcusadas = 0;
@@ -316,6 +328,6 @@ relatorio("paginas", [
   `páginas: ${paginas.length} | larguras: ${LARGURAS.join(", ")} | aberturas: ${abertas}`,
   `páginas comparadas com os dados: ${conferidas} (perfis, a página inicial, "Verificações" e "Sobre os dados")`,
   `mutações da página inicial, "Verificações" e "Sobre os dados" acusadas: ${outrasAcusadas} de ${todasOutras.length}`,
-  `o teste sabe falhar? mutações da tela acusadas: ${mutacoesAcusadas} de ${todasMutacoes.length}`,
+  `o teste sabe falhar? mutações da tela acusadas: ${mutacoesAcusadas} de ${mutacoesFeitas}`,
   `dados estragados de propósito em cada perfil, acusados pela tela: ${varredura.acusadas} de ${varredura.feitas}`,
 ], itens);

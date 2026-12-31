@@ -132,7 +132,7 @@ O que foi medido em cada fonte está em [docs/fontes-de-dados.md](docs/fontes-de
 | Ver como se prova cada número | [docs/prova.md](docs/prova.md) e o [relatório do último dia publicado](data/relatorio-da-prova.md) |
 | Conferir os números entre as bases do Senado | [docs/verificacoes.md](docs/verificacoes.md) |
 | Ver onde os dados do Senado não batem, com prints | [docs/divergencias-nos-dados-do-senado.md](docs/divergencias-nos-dados-do-senado.md) |
-| Entender por que cada coisa foi decidida | [docs/decisoes.md](docs/decisoes.md) (66 decisões, cada uma com o porquê) |
+| Entender por que cada coisa foi decidida | [docs/decisoes.md](docs/decisoes.md) (67 decisões, cada uma com o porquê) |
 | Rodar o projeto | [Como rodar](#como-rodar) |
 
 A lista de todos os documentos está em [docs/README.md](docs/README.md).

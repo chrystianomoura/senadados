@@ -410,3 +410,19 @@ def test_run_grava_a_coluna_exibir(tmp_path):
 
     with closing(sqlite3.connect(database)) as connection:
         assert connection.execute("SELECT exibir FROM verificacao_equipe").fetchall() == [(1,)]
+
+
+def test_resumo_vazio_de_um_senador_nao_derruba_a_coleta():
+    def handler(request):
+        vazio = "/senadores/2/" in request.url.path
+        return httpx.Response(200, json={"data": [] if vazio else [{"pessoal": []}]})
+
+    with httpx.Client(base_url="https://x", transport=httpx.MockTransport(handler)) as client:
+        pessoal = e.fetch_pessoal(client, [1, 2], 2027)
+    assert pessoal == {"1": [], "2": None}
+
+
+def test_resumo_vazio_fica_sem_explicacao():
+    result = e.compare_equipe(2, 2027, None, {"COMISSIONADO": 3})
+    assert result.resultado == v.UNEXPLAINED
+    assert result.detalhe == "o resumo do ano veio vazio"

@@ -9,7 +9,7 @@ import {
   dataBr, mandatoTexto, mesAno, nomeEstado, nomeMes, nomePartido, periodo, periodoAno, reais, reaisMil, telefone,
   tituloNome, usoCurto, usoTexto, distinguirPorCnpj,
 } from "@/lib/formato";
-import { anoPadrao, anosDisponiveis, enderecoDoAno } from "@/lib/anos";
+import { anoPadrao, anosDisponiveis, enderecoDoAno, mostraDeAgora } from "@/lib/anos";
 import type { Perfil } from "@/lib/types";
 import { comOrigem } from "@/lib/volta";
 
@@ -88,10 +88,11 @@ export function PerfilPagina({
     ultimoMesCota < mesReferencia - 1;
   const forn = perfil.fornecedores?.anos.find((a) => a.ano === ano) ?? null;
 
-  const salario = perfil.salario?.ano === ano ? perfil.salario : null;
-  const equipe = perfil.equipe?.ano === ano ? perfil.equipe : null;
+  const deAgora = mostraDeAgora(perfil, ano, anoDosDados);
+  const salario = perfil.salario && (deAgora || perfil.salario.ano === ano) ? perfil.salario : null;
+  const equipe = perfil.equipe && (deAgora || perfil.equipe.ano === ano) ? perfil.equipe : null;
   const moradia = perfil.moradia?.anos.find((a) => a.ano === ano) ?? null;
-  const contato = ano === anoDosDados ? perfil.contato : null;
+  const contato = deAgora ? perfil.contato : null;
   const anoResumo = cota || salario || equipe || moradia ? ano : null;
 
   const imovel = moradia?.meses.filter((m) => m.imovel_funcional).length ?? 0;
@@ -192,12 +193,19 @@ export function PerfilPagina({
                 </Link>
               </nav>
             </div>
+            {deAgora && ano !== anoDosDados && (salario || equipe || contato) ? (
+              <p className="src">
+                A verba é de {ano}. Salário, equipe e contato mostram a situação atual, em {atualizado}.
+              </p>
+            ) : null}
             <div className="sum">
               {salario ? (
                 <AbreCartao alvo="q1">
                   <span className="lb">Salário por mês</span>
                   <span className="n">{reais(salario.basica_centavos)}</span>
-                  <span className="s">salário-base de {nomeMes(salario.mes)}.</span>
+                  <span className="s">
+                    salário-base de {salario.ano === ano ? nomeMes(salario.mes) : mesAno(salario.mes, salario.ano)}.
+                  </span>
                   <span className="s">Depois dos descontos: {reais(salario.liquida_centavos)}</span>
                   <span className="go">Entender →</span>
                 </AbreCartao>

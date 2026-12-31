@@ -1,6 +1,6 @@
 // Os anos que o site mostra na página do senador (D048): o dos dados e o anterior. O que vale para um
-// instante (salário, equipe, moradia e contato) só aparece no ano dos dados; a verba e os fornecedores
-// existem por ano, e é por eles que o cidadão troca de ano.
+// instante (salário, equipe, moradia e contato) aparece no ano dos dados (salário, equipe e contato também na
+// página que abre, D067); a verba e os fornecedores existem por ano, e é por eles que o cidadão troca de ano.
 import type { Perfil } from "./types";
 
 /** Anos que a página do senador pode mostrar, do mais recente para o mais antigo. */
@@ -31,4 +31,12 @@ export function anoPadrao(p: Perfil, anoDosDados: number): number {
 /** O endereço da página de um ano: o ano padrão fica no endereço do senador, sem o ano. */
 export function enderecoDoAno(slug: string, ano: number, padrao: number): string {
   return ano === padrao ? `/senador/${slug}/` : `/senador/${slug}/${ano}/`;
+}
+
+/**
+ * Se a página de um ano mostra o que vale agora (salário, equipe e contato): a do ano dos dados e a que abre,
+ * que no começo do ano ainda é a do ano anterior (D067).
+ */
+export function mostraDeAgora(p: Perfil, ano: number, anoDosDados: number): boolean {
+  return ano === anoDosDados || ano === anoPadrao(p, anoDosDados);
 }

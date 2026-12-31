@@ -282,7 +282,9 @@ def check_salary(
         )
     registrations = {row["sequencial"] for row in rows}
     if not rows:
-        return fail("o nome civil não está na folha do mês")
+        # Quem acaba de tomar posse ainda não está na folha (D067). Se a ligação pelo nome quebrar
+        # para todos, quem segura é a guarda da carga (D058), que não deixa o dado sumir do ar.
+        return fail("o nome civil não está na folha do mês", fato_do_senado=True)
     if len(registrations) != 1:
         return fail(
             f"{len(registrations)} matrículas com esse nome na folha: ligação ambígua",

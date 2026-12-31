@@ -272,64 +272,74 @@ def carregar() -> tuple[dict[str, str], dict]:
     return textos, {"meta": meta, "lista": lista, "perfis": perfis, "verificacoes": v}
 
 
-def mutacoes(textos: dict[str, str]) -> list[tuple[str, dict[str, str]]]:
-    """Cada uma estraga uma página de um jeito; o teste tem de acusar todas."""
-    perfil = "senador/alan-rick/"
-    t = textos[perfil]
+def mutacoes(textos: dict[str, str], lista: list[dict]) -> list[tuple[str, dict[str, str]]]:
+    """Cada uma estraga uma página de um jeito; o teste tem de acusar todas.
 
-    def troca(nome, chave, de, para):
+    Nenhuma página é fixa: cada estrago vai na primeira página de senador que tem o alvo. Na virada do ano
+    a página padrão ainda mostra o ano anterior, sem contato nem equipe, e um senador pode sair do mandato.
+    Estrago sem nenhum alvo no site (um dado que o freio escondeu de todos) é avisado e não conta.
+    """
+    perfis = sorted(k for k in textos if k.startswith("senador/"))
+    casos: list[tuple[str, dict[str, str]]] = []
+
+    def troca(nome, chaves, de, para, vezes=1):
+        chave = next((k for k in chaves if re.search(de, textos[k])), None)
+        if chave is None:
+            print(f"aviso: nenhuma página tem o alvo de: {nome}")
+            return
         novo = dict(textos)
-        assert re.search(de, novo[chave]), f"mutação sem alvo: {nome}"
-        novo[chave] = re.sub(de, para, novo[chave], count=1)
-        return nome, novo
+        novo[chave] = re.sub(de, para, novo[chave], count=vezes)
+        casos.append((nome, novo))
 
-    salario = re.search(r"R\$\s?\d{2}\.\d{3},\d{2}", t)
-    return [
-        troca(
-            "um centavo a mais no salário",
-            perfil,
-            re.escape(salario.group(0)),
-            salario.group(0)[:-1] + str((int(salario.group(0)[-1]) + 1) % 10),
-        ),
-        troca(
-            "um valor em milhares trocado",
-            perfil,
-            r"\b(\d{1,3}) mil\b",
-            lambda m: f"{int(m.group(1)) + 1} mil",
-        ),
-        troca(
-            "sinal de menos inventado num valor em milhares",
-            perfil,
-            r"R\$\s?(\d{1,3}) mil",
-            lambda m: f"R$ -{m.group(1)} mil",
-        ),
-        troca(
-            "percentual trocado", perfil, r"\b(\d{1,2}) ?%", lambda m: f"{int(m.group(1)) + 50} %"
-        ),
-        troca(
-            "e-mail que não é do senador",
-            perfil,
-            r"[\w.+-]+@senado\.leg\.br",
-            "outra.pessoa@senado.leg.br",
-        ),
-        troca("telefone a mais", perfil, r"Contato", "Contato (61) 9999-0000"),
-        troca("data de atualização trocada", perfil, r"\d{2}/\d{2}/\d{4}", "01/01/2020"),
-        troca(
-            "contagem de pessoas trocada",
-            perfil,
-            r"\b(\d+) pessoas",
-            lambda m: f"{int(m.group(1)) + 7} pessoas",
-        ),
-        troca("número solto sem origem", perfil, r"Resumo de", "Resumo 777 de"),
-        troca("ano que não está nos dados", perfil, r"Resumo de (\d{4})", "Resumo de 2019"),
-        troca(
-            "contagem trocada em Verificações",
-            "verificacoes",
-            r"\(\s?(\d{4})\s?\)\s?(\d+)",
-            lambda m: f"({m.group(1)}) {int(m.group(2)) + 500}",
-        ),
-        troca("senador sumido da página inicial", "inicio", r"Alan Rick", "Fulano"),
-    ]
+    troca(
+        "um centavo a mais no salário",
+        perfis,
+        r"(R\$\s?\d{2}\.\d{3},\d)(\d)",
+        lambda m: m.group(1) + str((int(m.group(2)) + 1) % 10),
+    )
+    troca(
+        "um valor em milhares trocado",
+        perfis,
+        r"\b(\d{1,3}) mil\b",
+        lambda m: f"{int(m.group(1)) + 1} mil",
+    )
+    troca(
+        "sinal de menos inventado num valor em milhares",
+        perfis,
+        r"R\$\s?(\d{1,3}) mil",
+        lambda m: f"R$ -{m.group(1)} mil",
+    )
+    troca("percentual trocado", perfis, r"\b(\d{1,2}) ?%", lambda m: f"{int(m.group(1)) + 50} %")
+    troca(
+        "e-mail que não é do senador",
+        perfis,
+        r"[\w.+-]+@senado\.leg\.br",
+        "outra.pessoa@senado.leg.br",
+    )
+    troca("telefone a mais", perfis, r"Contato", "Contato (61) 9999-0000")
+    troca("data de atualização trocada", perfis, r"\d{2}/\d{2}/\d{4}", "01/01/2020")
+    troca(
+        "contagem de pessoas trocada",
+        perfis,
+        r"\b(\d+) pessoas",
+        lambda m: f"{int(m.group(1)) + 7} pessoas",
+    )
+    troca("número solto sem origem", perfis, r"Resumo de", "Resumo 777 de")
+    troca("ano que não está nos dados", perfis, r"Resumo de (\d{4})", "Resumo de 2019")
+    troca(
+        "contagem trocada em Verificações",
+        ["verificacoes"],
+        r"\(\s?(\d{4})\s?\)\s?(\d+)",
+        lambda m: f"({m.group(1)}) {int(m.group(2)) + 500}",
+    )
+    troca(
+        "senador sumido da página inicial",
+        ["inicio"],
+        "(?i)" + r"\s+".join(map(re.escape, lista[0]["nome"].split())),
+        "Fulano",
+        vezes=0,
+    )
+    return casos
 
 
 def main() -> int:
@@ -339,7 +349,7 @@ def main() -> int:
     print(f"páginas de senador lidas: {perfis} | mais 'Verificações' e a página inicial")
     falhas_mut = []
     if "--mutacoes" in sys.argv:
-        casos = mutacoes(textos)
+        casos = mutacoes(textos, dados["lista"])
         for nome, estragado in casos:
             if not rodar(estragado, dados):
                 falhas_mut.append(nome)

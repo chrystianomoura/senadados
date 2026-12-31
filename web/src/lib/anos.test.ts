@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { anoPadrao, anosDisponiveis, enderecoDoAno } from "./anos";
+import { anoPadrao, anosDisponiveis, enderecoDoAno, mostraDeAgora } from "./anos";
 import type { CotaAno, Perfil } from "./types";
 
 const cota = (ano: number, meses: number): CotaAno => ({
@@ -39,6 +39,18 @@ describe("anos da página do senador", () => {
 
   it("abre o ano atual se ele é o único, mesmo com um mês só", () => {
     expect(anoPadrao(perfil([cota(2026, 1)]), 2026)).toBe(2026);
+  });
+
+  it("em janeiro, a página que abre também mostra o que vale agora", () => {
+    const p = perfil([cota(2026, 12)]);
+    expect(mostraDeAgora(p, 2026, 2027)).toBe(true);
+    expect(mostraDeAgora(p, 2027, 2027)).toBe(true);
+  });
+
+  it("com o ano atual abrindo, o anterior não mostra o que vale agora", () => {
+    const p = perfil([cota(2025, 12), cota(2026, 2)]);
+    expect(mostraDeAgora(p, 2025, 2026)).toBe(false);
+    expect(mostraDeAgora(p, 2026, 2026)).toBe(true);
   });
 
   it("o ano padrão fica no endereço do senador e o outro leva o ano", () => {
