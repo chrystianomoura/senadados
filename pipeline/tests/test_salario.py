@@ -321,8 +321,16 @@ SUPLEMENTAR_COM_VALORES = payroll_row(
         check(rows=[], ambiguous=2),
         check(identity={**IDENTITY, "situacao": "DESLIGADO"}),
         check(identity={**IDENTITY, "vinculo": "COMISSIONADO"}),
+        check(rows=[]),
     ],
-    ids=["suplementar", "duas-matriculas", "ambiguo-na-coleta", "desligado", "outro-vinculo"],
+    ids=[
+        "suplementar",
+        "duas-matriculas",
+        "ambiguo-na-coleta",
+        "desligado",
+        "outro-vinculo",
+        "fora-da-folha",
+    ],
 )
 def test_fato_publicado_pelo_senado_nao_conta_no_freio(result):
     assert result.resultado == v.UNEXPLAINED
@@ -334,13 +342,12 @@ def test_fato_publicado_pelo_senado_nao_conta_no_freio(result):
     [
         check(identity={"erro": "ColetaError: fora do ar"}),
         check(identity={**IDENTITY, "uf": "SP"}),
-        check(rows=[]),
         check(rows=[payroll_row(kind="Suplementar")]),
         check(rows=[payroll_row(net="29.048,50")]),
         check(rows=[payroll_row(basic="0,00", net="-17.317,70")]),
         check(rows=[payroll_row(basic="46366.19")]),
     ],
-    ids=["coleta", "uf", "fora-da-folha", "sem-normal", "soma", "nao-positivo", "formato"],
+    ids=["coleta", "uf", "sem-normal", "soma", "nao-positivo", "formato"],
 )
 def test_provavel_defeito_conta_no_freio(result):
     assert result.resultado == v.UNEXPLAINED
