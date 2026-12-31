@@ -165,4 +165,4 @@ senadados/
 └── .github/         # automações: a atualização diária (D059)
 ```
 
-A pasta `api/` só nasce se a API for feita. Toda pasta criada ganha um `README.md` curto dizendo o que é ([D032](docs/decisoes.md#d032-organização-do-repositório-e-dos-documentos)).
+A pasta `api/` só nasce se a API for feita. Cada pasta principal tem um `README.md` curto dizendo o que é (a exceção é `.github/`, explicada na D032). Uma subpasta é explicada no `README.md` da pasta de cima quando o nome não basta ([D032](docs/decisoes.md#d032-organização-do-repositório-e-dos-documentos)).
