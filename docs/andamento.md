@@ -2,7 +2,7 @@
 
 Resumo do que existe e do que foi provado. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md). Daqui para baixo, as seções com data são o **registro histórico** de como se chegou até aqui.
 
-**Última atualização:** 29/12/2026, com a mudança da rotina para as 3h43.
+**Última atualização:** 31/12/2026, com a auditoria antes do release ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
 
 ## Em uma frase
 
@@ -13,7 +13,7 @@ Resumo do que existe e do que foi provado. É o documento para quem chega agora 
 | Parte | Estado |
 |---|---|
 | Escopo, regras, protótipo e identidade visual | Concluídos ([escopo.md](escopo.md), [D029](decisoes.md#d029-identidade-visual)) |
-| Pipeline: coleta, validação, limpeza e as verificações da cota, da equipe, da moradia, do contato, do salário e do perfil | Concluído ([pipeline/README.md](../pipeline/README.md)); 518 testes de Python |
+| Pipeline: coleta, validação, limpeza e as verificações da cota, da equipe, da moradia, do contato, do salário e do perfil | Concluído ([pipeline/README.md](../pipeline/README.md)); 520 testes de Python |
 | Freio por causa da falha e guarda antes de gravar | Concluídos ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar)) |
 | Banco no Neon | No ar desde 19/11/2026, atualizado pela rotina diária ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)) |
 | Exportador dos dados do site | Concluído ([contrato-dos-dados.md](contrato-dos-dados.md)) |
@@ -30,13 +30,19 @@ Fora do escopo, por decisão: ranking entre os senadores ([D051](decisoes.md#d05
 
 Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros: lint, 464 testes do pipeline, tipos e 79 testes do site, `npm audit`, build, links dos documentos, privacidade, HTML, manifesto, sentido inverso, brutos, banco, repetibilidade, permissões do banco, `paginas.mjs` (1.106 aberturas nas sete larguras, 157 páginas comparadas com os dados) e `fluxos.mjs` (10.341 verificações). Mutações: 1.013 de 1.013 acusadas. A leitura do portal (P05) rodou ao vivo em 04/12: 81 páginas, 617 de 617 mutações acusadas. **Publicado pela rotina em 04/12/2026, às 12h56, com os dados do dia:** todas as conferências da rotina com 0 erros, a leitura do portal com as 81 páginas e 0 divergências, e 1.611 de 1.611 mutações acusadas ([data/relatorio-da-prova.md](../data/relatorio-da-prova.md)). **Lighthouse no site publicado: 100 em desempenho, acessibilidade, boas práticas e busca, nas cinco páginas, no celular e no computador** ([testes.md](testes.md#9-versão-1-publicada-04122026-dados-de-0412)).
 
-## Pendências abertas em 28/12/2026 (para quem continuar)
+## Pendências abertas em 31/12/2026 (para quem continuar)
 
-Apague esta seção quando as três estiverem resolvidas.
+Apague esta seção quando todas estiverem resolvidas.
 
-1. **Release v1.1.0: ainda não lançado.** O mantenedor decidiu esperar o item 3. O atual é o v1.0.0. O texto deve resumir a [Versão 1.1](#versão-11-28122026); há um rascunho local, fora do git, em `ferramentas/saida/release-v1.1.0.md`.
-2. **Horário da rotina:** mudou de 0h43 para 3h43 em 29/12 ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)). Depois de publicado o despertador, observar por uma semana se a linha do dia em [data/atualizacoes.md](../data/atualizacoes.md) sai perto das 4h10 e se o arquivo do Senado continua saindo antes das 3h.
-3. **6 diferenças na verba entre o site e o portal (P05), em 28 e 29/12:** Eduardo Gomes, Randolfe Rodrigues, Renzo Braz, Romário, Carlos Viana e Ivete da Silveira, com o portal sempre maior. **Causa conferida em 29/12:** a rotina rodava antes de o Senado gerar o arquivo do dia (às 02:03). Nos seis casos, a soma por categoria na API baixada na noite de 29/12 é igual, centavo por centavo, ao que o portal mostrava. Falta ver o P05 em [data/relatorio-da-prova.md](../data/relatorio-da-prova.md) depois da próxima rotina.
+1. **Release v1.1.0: ainda não lançado.** O atual é o v1.0.0. O texto deve resumir a [Versão 1.1](#versão-11-28122026) e a auditoria de 31/12 ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
+2. **Primeira rotina de 2027:** conferir se a de 01/01 publicou e o que o Senado respondeu para o ano novo. A virada foi só simulada.
+3. **Troca de legislatura, antes de 01/02/2027:** planejar o freio da equipe, do contato, do perfil e da moradia e a guarda da carga, com até 54 senadores novos ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
+4. **Horário da rotina:** observar até 05/01 se a linha do dia em [data/atualizacoes.md](../data/atualizacoes.md) sai perto das 4h10 e se o arquivo do Senado continua saindo antes das 3h ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)).
+5. **Frases fixas sobre 2026** em `web/src/lib/divergencias.ts`: rever em janeiro se continuam corretas.
+6. **Segurança no GitHub:** a `main` não tem proteção, e a busca de segredos, o bloqueio no push e o Dependabot estão desligados. Ao proteger a `main`, o robô precisa continuar gravando nela.
+7. **Pillow 13.0.0:** há um aviso moderado (GHSA-rr9w-vmjp-9cg9) numa função que o projeto não usa (`ImageMath`), e não havia versão nova em 31/12.
+
+**Resolvida em 31/12:** as 6 diferenças na verba entre o site e o portal (P05, 28 e 29/12). A rotina rodava antes de o Senado gerar o arquivo do dia; em 30 e 31/12 o P05 passou com 0 diferenças.
 
 ## Como o projeto segue sozinho
 
