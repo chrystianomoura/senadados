@@ -243,8 +243,10 @@ const FLUXOS = {
         for (const [lado, quem] of [s, t].entries()) {
           const p = dados.get(quem.slug);
           const cota = p.cota?.anos.find((a) => a.ano === ano);
-          const salario = p.salario?.ano === ano ? p.salario : null;
-          const equipe = p.equipe?.ano === ano ? p.equipe : null;
+          // sem a verba do ano anterior não há esse ano para o senador, mesmo que o dado de agora ainda seja dele
+          const temAno = Boolean(cota) || ano === anoDosDados;
+          const salario = temAno && p.salario?.ano === ano ? p.salario : null;
+          const equipe = temAno && p.equipe?.ano === ano ? p.equipe : null;
           const forn = p.fornecedores?.anos.find((a) => a.ano === ano);
           // o ano anterior só existe para quem tem a verba dele (D049): sem isso, a moradia também não aparece
           const moradia = cota || ano === anoDosDados ? p.moradia?.anos.find((a) => a.ano === ano) : null;

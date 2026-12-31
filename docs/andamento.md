@@ -34,7 +34,7 @@ Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros:
 
 Apague esta seção quando todas estiverem resolvidas.
 
-1. **Release v1.1.0: ainda não lançado.** O atual é o v1.0.0. O texto deve resumir a [Versão 1.1](#versão-11-28122026) e a auditoria de 31/12 ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
+1. **Release v1.1.0: ainda não lançado.** O atual é o v1.0.0. O texto deve resumir a [Versão 1.1](#versão-11-28-a-31122026) e a auditoria de 31/12 ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
 2. **Primeira rotina de 2027:** conferir se a de 01/01 publicou e o que o Senado respondeu para o ano novo. A virada foi só simulada.
 3. **Troca de legislatura, antes de 01/02/2027:** planejar o freio da equipe, do contato, do perfil e da moradia e a guarda da carga, com até 54 senadores novos ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
 4. **Horário da rotina:** observar até 05/01 se a linha do dia em [data/atualizacoes.md](../data/atualizacoes.md) sai perto das 4h10 e se o arquivo do Senado continua saindo antes das 3h ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)).
@@ -417,7 +417,7 @@ Na branch `chore/encerramento`, depois do merge dos pull requests #30 e #31:
 
 Também em 04/12/2026: os 3 pendentes da moradia foram olhados de novo com os dados de 04/12 (os mesmos três; a página mensal de dezembro, no começo de janeiro, decide, e a rotina confere sozinha), e o piscar das fotos ao rolar foi dado como resolvido pelo mantenedor.
 
-## Versão 1.1 (28/12/2026)
+## Versão 1.1 (28 a 31/12/2026)
 
 | O quê | Por quê |
 |---|---|
@@ -425,6 +425,11 @@ Também em 04/12/2026: os 3 pendentes da moradia foram olhados de novo com os da
 | Texto do salário diz o que entra, e corrige a frase sobre auxílios | A tela precisa dizer o que o número cobre |
 | Imagens de prova refeitas em 28/12, às 16h10, com os números do dia | Os casos 1 e 4 mudaram desde 04/12 |
 | Despertador na Cloudflare ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)) | O agendamento do GitHub atrasava horas |
+| Rotina começa às 3h43, e não à 0h43 (29/12) | À 0h43 o Senado ainda não tinha gerado o arquivo do dia |
+| Conferências preparadas para a virada do ano ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura), 31/12) | A rotina de 01/01/2027 deixaria de publicar |
+| A página que abre mostra salário, equipe e contato atuais (31/12) | Em janeiro ela é a do ano anterior e perderia esses dados |
+| Quem ainda não está na folha não conta no freio do salário (31/12) | Senadores recém-empossados esconderiam o salário de todos |
+| Resumo de gabinete vazio é falha só daquele senador; o registro do dia tenta o `git push` de novo; actions presas ao código do commit (31/12) | Achados da auditoria antes do release |
 
 A correção foi publicada no mesmo dia pela própria rotina (16h07): 81 senadores, salário para 78.
 
