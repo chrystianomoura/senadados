@@ -55,7 +55,7 @@ Conferências: `npm run typecheck` (tipos) e `npm test` (as funções de formata
 | `src/lib/dados.ts` | Leitura dos JSON (só no build) |
 | `src/lib/formato.ts` | Dinheiro, meses, nomes, partido e datas em português do Brasil, com os testes ao lado |
 | `src/lib/busca.ts` | Busca por nome e filtros da home, com testes |
-| `src/lib/anos.ts` | Quais anos a página do senador oferece e qual abre (o atual, quando a verba dele já tem dois meses), com testes ([D048](../docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)) |
+| `src/lib/anos.ts` | Quais anos a página do senador oferece e qual abre (o atual, quando a verba dele já tem dois meses) e quais mostram o salário, a equipe e o contato, com testes ([D048](../docs/decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador), [D067](../docs/decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)) |
 | `src/lib/comparar.ts` | O resumo de um perfil e as seis guias da comparação de dois senadores (frase, diferença e destaque), com testes ([D050](../docs/decisoes.md#d050-comparação-de-dois-senadores-lado-a-lado)) |
 | `src/lib/historico.ts` | A posição de cada página na visita, para a seta de voltar não sair do site, com testes ([D055](../docs/decisoes.md#d055-seta-de-voltar-no-perfil-e-na-comparação)) |
 | `src/lib/volta.ts` | Para onde a seta de voltar de "Sobre os dados" e "Verificações" leva e o que diz aos leitores de tela, com testes ([D052](../docs/decisoes.md#d052-página-sobre-os-dados-frases-do-senado-onde-existem)) |

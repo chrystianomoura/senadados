@@ -12,7 +12,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 ## O que o Senadados é hoje
 
-A **versão 1 foi entregue** em 04/12/2026, e a **1.1** saiu em 28/12/2026:
+A **versão 1 foi entregue** em 04/12/2026, e a **1.1** saiu em 31/12/2026:
 
 - **Um site no ar**, com uma página para cada um dos 81 senadores em exercício, no ano atual e no anterior, a comparação de dois senadores lado a lado, a página "Verificações" (o que foi conferido e o que ficou de fora) e a página "Sobre os dados" (de onde vem cada número e o que as palavras significam).
 - **Atualização automática, todo dia às 3h43 de Brasília** (um despertador na Cloudflare pede a execução, e o agendamento do GitHub fica de reserva; [D066](docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)): do download dos dados do Senado à publicação, sem ninguém apertar um botão. Se qualquer etapa falhar, nada é publicado e o site continua com os dados do dia anterior. Cada execução fica registrada em [data/atualizacoes.md](data/atualizacoes.md).
@@ -217,7 +217,7 @@ O diferencial do Senadados é a **coerência documental do início ao fim**:
 | **Pipeline e prova real** | Concluída: coleta, limpeza e verificações automáticas |
 | **Banco na nuvem** | Concluída: dados provados no Neon, com permissões mínimas |
 | **Versão 1** | **Entregue em 04/12/2026:** site no ar, atualização diária, prova dos dados e relatório público |
-| **Versão 1.1** | **28/12/2026:** salário não some mais por 13º ou diárias pagos à parte, e a atualização passa a começar no horário |
+| **Versão 1.1** | **31/12/2026:** salário não some mais por 13º ou diárias pagos à parte, a atualização passa a começar no horário e o projeto fica preparado para a virada do ano |
 | **API** | Não feita; fica para uma versão futura, sem data prevista |
 | **Ideias para depois** | Atuação parlamentar (votações, projetos e comissões) e outras fontes públicas, como o TSE. É uma intenção, não uma promessa |
 

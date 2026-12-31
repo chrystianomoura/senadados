@@ -121,7 +121,7 @@ Não há selos como "comprovado" ou "fonte única" na tela. As palavras técnica
 
 ## 6. Regras de exibição
 
-1. **Ano em andamento:** 2026 mostra "dados parciais, até [mês]".
+1. **Ano em andamento:** a página dele avisa que o ano ainda não terminou.
 2. **Anos sem fornecedor:** o bloco "Quem vendeu ou prestou serviço" só existe nos anos processados, o atual e o anterior ([D048](decisoes.md#d048-só-o-ano-atual-e-o-anterior-com-troca-de-ano-na-página-do-senador)). Os anos de 2008 e 2009, em que o dado não existia, saíram do escopo.
 3. **Pessoas físicas:** nunca com nome nem CPF; sempre agrupadas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)).
 4. **Equipe:** só números, nunca nomes ([D007](decisoes.md#d007-equipe-do-gabinete-só-em-números)).
@@ -209,7 +209,7 @@ Não são tarefas abertas do projeto: o dado fica de fora só para quem não pas
 | Cota de outros anos | **Feito em 18/11/2026** ([D035](decisoes.md#d035-verificação-automática-da-cota-por-categoria-na-mesma-foto-dos-dados)): 2010 a 2026 batiam e 2008 e 2009 não (o resumo de 2008 estava vazio e o de 2009 era menor que as despesas); **desde 23/11/2026 esses anos não são mais processados** (D048) | Nenhuma: os anos antigos saíram do escopo |
 | Linhas sem categoria | O Senado não explica por que o resumo as deixa de fora | O site as mostra como "Sem categoria", e a diferença conta como explicada |
 | Internet Archive | Acusa cópia, mas não consegui listar | Não é usado na versão 1 |
-| Virada de 2027 | Até 54 páginas saem de uma vez | Decidido: apagar os dados de quem sair (banco, arquivos brutos, site e API) |
+| Troca de legislatura (fevereiro de 2027) | Até 54 páginas saem de uma vez | Decidido: apagar os dados de quem sair (banco, arquivos brutos, site e API) |
 | Pessoas físicas ([D008](decisoes.md#d008-pessoas-físicas-agrupadas-e-cpf-nunca-exibido)) | Proteções mantidas; risco de LGPD aceito pelo mantenedor, por serem dados públicos | Nenhuma ação |
 | Limites dos planos gratuitos | Neon reconfirmado na página oficial em 19/11/2026 ([D042](decisoes.md#d042-banco-no-neon-só-dados-agregados-dois-esquemas-e-carga-repetível)); Cloudflare Pages relido na página oficial em 30/11 e em 03/12/2026, sem mudança ([D003](decisoes.md#d003-site-em-nextjs-estático-no-cloudflare-pages)); GitHub Actions lido nas páginas oficiais em 03/12/2026 ([D059](decisoes.md#d059-atualização-diária-no-github-actions-com-registro-no-git)); Render segue em fontes secundárias | Reconfirmar o Render antes da API |
 | Foto dos senadores | Carregar a foto do endereço oficial do Senado, com o crédito "Foto oficial publicada pelo Senado Federal" | **Feito.** Decidido em 19/11/2026 ([D045](decisoes.md#d045-foto-e-mandato-do-senador-com-o-endereço-oficial-do-senado-e-verificação-entre-duas-listas)); em 23/11/2026 a lista da home passou a mostrar a foto e o site passou a usar cópias reduzidas do próprio site, com o endereço oficial como reserva ([D047](decisoes.md#d047-cópias-reduzidas-das-fotos-oficiais-com-pillow)) |
