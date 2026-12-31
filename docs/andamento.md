@@ -40,6 +40,7 @@ Apague esta seção quando todas estiverem resolvidas.
 4. **Frases fixas sobre 2026** em `web/src/lib/divergencias.ts`: rever em janeiro se continuam corretas.
 5. **Segurança no GitHub:** a `main` não tem proteção, e a busca de segredos, o bloqueio no push e o Dependabot estão desligados. Ao proteger a `main`, o robô precisa continuar gravando nela.
 6. **Pillow 13.0.0:** há um aviso moderado (GHSA-rr9w-vmjp-9cg9) numa função que o projeto não usa (`ImageMath`), e não havia versão nova em 31/12.
+7. **Segunda revisão dos documentos, depois do release:** conferir contra o código o que não foi relido em 31/12 (seções históricas do andamento, histórico das verificações, decisões e textos das telas). Os prints das divergências são de 28/12; refazê-los é opcional.
 
 **Resolvida em 31/12:** as 6 diferenças na verba entre o site e o portal (P05, 28 e 29/12). A rotina rodava antes de o Senado gerar o arquivo do dia; em 30 e 31/12 o P05 passou com 0 diferenças.
 
