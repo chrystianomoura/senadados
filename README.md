@@ -12,7 +12,7 @@ Ele faz duas coisas: **mostra os valores** e **ajuda a interpretá-los**. Não j
 
 ## O que o Senadados é hoje
 
-A **versão 1 foi entregue** em 04/12/2026, e a **1.1** saiu em 28/12/2026:
+A **versão 1 foi entregue** em 04/12/2026, e a **1.1** saiu em 31/12/2026:
 
 - **Um site no ar**, com uma página para cada um dos 81 senadores em exercício, no ano atual e no anterior, a comparação de dois senadores lado a lado, a página "Verificações" (o que foi conferido e o que ficou de fora) e a página "Sobre os dados" (de onde vem cada número e o que as palavras significam).
 - **Atualização automática, todo dia às 3h43 de Brasília** (um despertador na Cloudflare pede a execução, e o agendamento do GitHub fica de reserva; [D066](docs/decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)): do download dos dados do Senado à publicação, sem ninguém apertar um botão. Se qualquer etapa falhar, nada é publicado e o site continua com os dados do dia anterior. Cada execução fica registrada em [data/atualizacoes.md](data/atualizacoes.md).
