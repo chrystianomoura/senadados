@@ -2,7 +2,7 @@
 
 Resumo do que existe e do que foi provado. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md). Daqui para baixo, as seções com data são o **registro histórico** de como se chegou até aqui.
 
-**Última atualização:** 31/12/2026, com a auditoria antes do release ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
+**Última atualização:** 01/01/2027, com a correção do salário na virada do ano ([D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)). O ensaio numa branch do Neon passou.
 
 ## Em uma frase
 
@@ -35,7 +35,7 @@ Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros:
 Apague esta seção quando todas estiverem resolvidas.
 
 1. **Primeira rotina de 2027:** conferir se a de 01/01 publicou e o que o Senado respondeu para o ano novo. A virada foi só simulada.
-2. **Troca de legislatura, antes de 01/02/2027:** planejar o freio da equipe, do contato, do perfil e da moradia e a guarda da carga, com até 54 senadores novos ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)).
+2. **Troca de legislatura, antes de 01/02/2027:** planejar o freio da equipe, do contato, do perfil e da moradia e a guarda da carga, com até 54 senadores novos ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)). Em 01/01/2027, um senador que ainda só constava na lista legislativa (6021) não tinha o link de subsídios nem em 2027 nem em 2026; quando entrar no escopo, uma falha assim conta no freio ([D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)).
 3. **Horário da rotina:** observar até 05/01 se a linha do dia em [data/atualizacoes.md](../data/atualizacoes.md) sai perto das 4h10 e se o arquivo do Senado continua saindo antes das 3h ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)).
 4. **Frases fixas sobre 2026** em `web/src/lib/divergencias.ts`: rever em janeiro se continuam corretas.
 5. **Segurança no GitHub:** a `main` não tem proteção, e a busca de segredos, o bloqueio no push e o Dependabot estão desligados. Ao proteger a `main`, o robô precisa continuar gravando nela.
