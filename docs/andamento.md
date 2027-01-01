@@ -2,7 +2,7 @@
 
 Resumo do que existe e do que foi provado. É o documento para quem chega agora e quer saber **em que pé o projeto está**. Os detalhes de cada decisão estão em [decisoes.md](decisoes.md), e os de cada conferência, em [verificacoes.md](verificacoes.md). Daqui para baixo, as seções com data são o **registro histórico** de como se chegou até aqui.
 
-**Última atualização:** 01/01/2027, com a correção do salário na virada do ano ([D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)). O ensaio numa branch do Neon passou.
+**Última atualização:** 01/01/2027, com a correção do salário na virada do ano ([D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)). O ensaio numa branch do Neon passou, e o site foi publicado no mesmo dia.
 
 ## Em uma frase
 
@@ -34,13 +34,15 @@ Com os dados de 03/12/2026, todas as etapas do `testar.sh` passaram com 0 erros:
 
 Apague esta seção quando todas estiverem resolvidas.
 
-1. **Primeira rotina de 2027:** conferir se a de 01/01 publicou e o que o Senado respondeu para o ano novo. A virada foi só simulada.
 2. **Troca de legislatura, antes de 01/02/2027:** planejar o freio da equipe, do contato, do perfil e da moradia e a guarda da carga, com até 54 senadores novos ([D067](decisoes.md#d067-a-virada-do-ano-e-a-troca-de-legislatura)). Em 01/01/2027, um senador que ainda só constava na lista legislativa (6021) não tinha o link de subsídios nem em 2027 nem em 2026; quando entrar no escopo, uma falha assim conta no freio ([D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)).
 3. **Horário da rotina:** observar até 05/01 se a linha do dia em [data/atualizacoes.md](../data/atualizacoes.md) sai perto das 4h10 e se o arquivo do Senado continua saindo antes das 3h ([D066](decisoes.md#d066-despertador-da-rotina-diária-na-cloudflare)).
 4. **Frases fixas sobre 2026** em `web/src/lib/divergencias.ts`: rever em janeiro se continuam corretas.
 5. **Segurança no GitHub:** a `main` não tem proteção, e a busca de segredos, o bloqueio no push e o Dependabot estão desligados. Ao proteger a `main`, o robô precisa continuar gravando nela.
 6. **Pillow 13.0.0:** há um aviso moderado (GHSA-rr9w-vmjp-9cg9) numa função que o projeto não usa (`ImageMath`), e não havia versão nova em 31/12.
 7. **Prints das divergências:** refeitos em 31/12/2026. A segunda revisão dos documentos foi feita em 31/12, depois do release; o histórico das verificações ficou como registro, sem conferência nova.
+8. **Um dado secundário trava o site todo:** em 01/01/2027 a falha só do salário barrou também a publicação da verba ([D058](decisoes.md#d058-freio-do-salário-por-causa-da-falha-e-guarda-antes-de-gravar), [D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)). Rever depois de fevereiro se a guarda deve continuar barrando tudo; qualquer mudança altera regra do projeto e pede decisão.
+
+**Resolvida em 01/01/2027:** a primeira rotina de 2027 falhou duas vezes porque a página de 2027 abria sem o link de subsídios; com a correção ([D068](decisoes.md#d068-link-de-subsídios-na-virada-do-ano)), publicou às 19h17. No ano novo, o Senado ainda não tinha verba de 2027, e a página mensal de moradia ainda não tinha meses.
 
 **Resolvida em 31/12:** as 6 diferenças na verba entre o site e o portal (P05, 28 e 29/12). A rotina rodava antes de o Senado gerar o arquivo do dia; em 30 e 31/12 o P05 passou com 0 diferenças.
 
