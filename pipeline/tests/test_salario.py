@@ -491,6 +491,55 @@ def test_fetch_identity_sem_link_vira_erro_do_proprio_senador():
     assert "link" in s.fetch_identity(client, 1, 2026)["erro"]
 
 
+def portal_por_ano(paginas: dict, pedidos: list | None = None) -> httpx.Client:
+    """Um portal em que a página do senador muda com o `ano` (texto, ou um status de erro)."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "detalhe.asp" in request.url.path:
+            return httpx.Response(200, text=ROUTES["detalhe"]["900"])
+        ano = int(request.url.params["ano"])
+        if pedidos is not None:
+            pedidos.append(ano)
+        pagina = paginas[ano]
+        if isinstance(pagina, int):
+            return httpx.Response(pagina)
+        return httpx.Response(200, text=pagina)
+
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+SEM_LINK = "<html>sem link</html>"
+
+
+def test_virada_de_ano_le_o_link_na_pagina_do_ano_anterior():
+    pedidos: list = []
+    client = portal_por_ano({2027: SEM_LINK, 2026: PORTAL}, pedidos)
+    identity = s.fetch_identity(client, 1, 2027)
+    assert identity["nome"] == "FULANA DE TAL" and identity["ano_da_pagina"] == 2026
+    assert pedidos == [2027, 2026]
+
+
+def test_com_o_link_no_ano_corrente_nao_consulta_o_anterior():
+    pedidos: list = []
+    identity = s.fetch_identity(portal_por_ano({2027: PORTAL}, pedidos), 1, 2027)
+    assert identity["ano_da_pagina"] == 2027 and pedidos == [2027]
+
+
+def test_sem_link_nos_dois_anos_vira_erro_do_proprio_senador():
+    client = portal_por_ano({2027: SEM_LINK, 2026: SEM_LINK})
+    assert "link" in s.fetch_identity(client, 1, 2027)["erro"]
+
+
+@pytest.mark.parametrize(
+    ("paginas", "pedidos_esperados"),
+    [({2027: 404, 2026: PORTAL}, [2027]), ({2027: SEM_LINK, 2026: 404}, [2027, 2026])],
+)
+def test_pagina_com_erro_continua_sendo_erro(paginas, pedidos_esperados):
+    pedidos: list = []
+    identity = s.fetch_identity(portal_por_ano(paginas, pedidos), 1, 2027)
+    assert "404" in identity["erro"] and pedidos == pedidos_esperados
+
+
 def make_database(path, reference="2026-11-18"):
     with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute("CREATE TABLE senadores (cod_senador INTEGER, nome TEXT, uf TEXT)")

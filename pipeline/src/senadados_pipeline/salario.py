@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import sqlite3
 import sys
@@ -151,13 +152,20 @@ def parse_identification(page: str) -> dict[str, str]:
 # Coleta
 # ---------------------------------------------------------------------------
 def fetch_identity(client: httpx.Client, code: int, year: int) -> dict:
-    """A identificação do senador pelo código dele. A falha de um só vira `erro`."""
+    """A identificação do senador pelo código dele. A falha de um só vira `erro`.
+
+    No começo do ano, a página do ano corrente abre sem o link de subsídios (D068). Só nesse
+    caso vale a página do ano anterior; página com erro continua sendo erro.
+    """
     try:
-        link = parse_detail_link(get_text(client, f"{PORTAL_URL}/sen/{code}/?ano={year}"))
+        for ano in (year, year - 1):
+            link = parse_detail_link(get_text(client, f"{PORTAL_URL}/sen/{code}/?ano={ano}"))
+            if link is not None:
+                break
         if link is None:
             raise ColetaError("a página do senador não tem o link de subsídios")
         url = f"{DETAIL_URL}?fcodigo={link[0]}&fvinculo={link[1]}"
-        return parse_identification(get_text(client, url))
+        return {**parse_identification(get_text(client, url)), "ano_da_pagina": ano}
     except ColetaError as error:
         return {"erro": f"ColetaError: {error}"}
 
@@ -429,6 +437,12 @@ def main(argv: list[str] | None = None) -> int:
 
     kinds = Counter(r.resultado for r in results)
     print(f"senadores: {len(results)}  (folha de {results[0].mes:02d}/{results[0].ano})")
+    coletado = (args.raw / "salario" / "folha_senadores.json").read_text(encoding="utf-8")
+    anteriores = sum(
+        i.get("ano_da_pagina", date.today().year) < date.today().year
+        for i in json.loads(coletado)["identidades"].values()
+    )
+    print(f"link de subsídios lido na página do ano anterior (D068): {anteriores}")
     print(f"idênticos: {kinds[IDENTICAL]}")
     print(f"sem explicação: {kinds[UNEXPLAINED]}")
     no_freio = sum(r.resultado == UNEXPLAINED and r.conta_no_freio for r in results)

@@ -80,6 +80,7 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 | D065 | Folha suplementar de 13º e diárias não esconde o salário | Aceita (28/12/2026; do mantenedor) |
 | D066 | Despertador da rotina diária na Cloudflare | Aceita (28/12/2026; do mantenedor). Horário mudado para 3h43 em 29/12/2026 |
 | D067 | A virada do ano e a troca de legislatura | Aceita (31/12/2026; do mantenedor). Falta planejar a troca de fevereiro de 2027 |
+| D068 | Link de subsídios na virada do ano | Aceita (01/01/2027; do mantenedor) |
 
 ---
 
@@ -1006,4 +1007,14 @@ Data das decisões iniciais: 11/11/2026. As atualizações trazem a própria dat
 - **Altera:** a D048 (item 4) e a D058 (item 1).
 - **Pendente para janeiro, antes de 01/02/2027:** o que mais muda quando até 54 senadores tomam posse de uma vez. O freio da equipe, do contato, do perfil e da moradia pode disparar com os gabinetes novos, e a guarda, que compara só os que continuam (cerca de 27), passa a travar com 2 perdas.
 - **Não verificado:** o que as APIs e o portal do Senado respondem de fato para 2027 e para senadores novos. A virada foi simulada com os dados de 03/12/2026 alterados.
+- **Status:** aceita.
+
+## D068: Link de subsídios na virada do ano
+
+- **Contexto:** nas duas execuções de 01/01/2027, o salário falhou para todos e a guarda da carga (D058) barrou a publicação (77 de 80 perderiam o dado). A página do senador no ano corrente (`?ano=2027`) abria sem o link "Subsídios do Senador"; a de 2026 tinha o link (conferido em 5 senadores).
+- **Decisão:** quando a página do ano corrente abre **sem o link**, ler o link na página do ano anterior. Página com erro continua sendo erro, sem trocar de ano. Sem link nos dois anos, a falha é do próprio senador e continua contando no freio. A saída do comando diz quantos vieram do ano anterior.
+- **Por quê:** o link só leva à página de identificação, que mostra a situação atual; vínculo, situação e UF continuam sendo conferidos. Tirar o `?ano` da consulta não resolve, porque a rotina não segue o redirecionamento (D040).
+- **Descartado:** `--aceitar-queda`, que publicaria o site sem os salários; afrouxar o freio ou a guarda.
+- **Limite:** não resolve a posse de fevereiro. Quem acaba de entrar pode não ter o link em nenhum dos dois anos (visto em 01/01/2027 com o código 6021, que estava só na lista legislativa e por isso fora do escopo).
+- **Conferido em 01/01/2027:** testes automatizados e ensaio completo numa branch do Neon: coleta a fotos, carga gravada na branch, exportação, site e as dez conferências da rotina com 0 erros (80 senadores; salário para 77). A guarda passou contra os dados publicados em 31/12. **Não verificado:** a publicação, a leitura do portal (P05, que não bloqueia) e os papéis `sd_carga` e `sd_leitura`, porque o ensaio usou o dono do banco.
 - **Status:** aceita.
