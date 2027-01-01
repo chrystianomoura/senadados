@@ -49,3 +49,4 @@ Uma linha por execução da rotina diária ([D059](../docs/decisoes.md#d059-atua
 | 01/01/2027 03:47 | Não publicado: parou na etapa "carga"; o site continua com os dados anteriores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/53102285466) |
 | 01/01/2027 12:28 | Não publicado: parou na etapa "carga"; o site continua com os dados anteriores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/53158408201) |
 | 01/01/2027 18:53 | Não publicado: parou na etapa "carga"; o site continua com os dados anteriores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/53204921442) |
+| 01/01/2027 19:17 | Publicado: dados de 2027-01-01, 80 senadores | [ver](https://github.com/chrystianomoura/senadados/actions/runs/53205148370) |
